@@ -1,2 +1,5 @@
 bin/
 /release/
+.nucloud-logs/
+
+.claude/
