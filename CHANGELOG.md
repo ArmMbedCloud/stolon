@@ -1,3 +1,12 @@
+## [achernar] - 2026-12-24
+
+### Added
+
+* Functional suite under `tests/`: 369 black-box tests of `stolonctl`, `stolon-keeper`, `stolon-sentinel` and `stolon-proxy` on etcd (v2 and v3 API), Consul and Kubernetes. They run in containers against any image that ships the four binaries.
+* `tests/expected/`: the reviewed results of stolon v0.16.0, and `make func-compare` to compare another build with them.
+* `tests/docs/`: the inventory of 122 public operations, the case specifications, 26 discrepancies between stolon and its documentation or evident intent, and the coverage and iteration records.
+* `func-` make targets that start the stack, run the suite, and measure coverage: 82.6 % of statements, 122 of 122 operations.
+
 ### v0.16.0
 
 #### New features
