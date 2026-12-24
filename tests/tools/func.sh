@@ -14,6 +14,8 @@ PROJECT=stolon-func-$ID
 # The engine's own builder keeps built images on the engine; a selected docker-container builder would not.
 BUILDX_BUILDER=$(docker context show)
 export BUILDX_BUILDER FUNC_IMAGE_PREFIX=stolon-func-$ID COMPOSE_PARALLEL_LIMIT=2
+# Marks the containers that this script starts outside of Compose.
+LABEL=stolon.func=$PROJECT
 TARGET=${TARGET:-local}
 # An ignored directory for cases that this repository does not publish.
 PRIVATE=tests/functional/private
@@ -96,6 +98,9 @@ up() {
     runner python3 -m tests.functional.harness.ready
 }
 down() {
+    local left; left=$(dk ps -aq --filter "label=$LABEL") # a dropped connection can leave one behind
+    # shellcheck disable=SC2086
+    [[ -z $left ]] || dk rm -f $left >/dev/null
     COMPOSE_PROFILES=kv,kube,cover compose down --volumes --remove-orphans
     [[ -z $(COMPOSE_PROFILES=kv,kube,cover compose ps -aq) ]] || die "containers remain"
     [[ -z $(dk volume ls -q --filter "name=^${PROJECT}_") ]] || die "volumes remain"
@@ -144,7 +149,7 @@ run_tests() { # [set name for results]
 
 once() { # run a container to its end; every call can be repeated, so a dropped connection loses nothing
     local name=$PROJECT-once-$$ state='' code
-    for _ in 1 2 3; do dk container inspect "$name" >/dev/null 2>&1 || dk create --pull never --name "$name" "$@" >/dev/null || true; done
+    for _ in 1 2 3; do dk container inspect "$name" >/dev/null 2>&1 || dk create --pull never --label "$LABEL" --name "$name" "$@" >/dev/null || true; done
     dk start "$name" >/dev/null
     while [[ $state != exited ]]; do sleep 1; state=$(dk inspect -f '{{.State.Status}}' "$name"); done
     code=$(dk inspect -f '{{.State.ExitCode}}' "$name")
@@ -177,7 +182,7 @@ pytest_in_runner() { # pytest arguments with paths relative to tests/; the JUnit
 
 cover_report() { # <set>[,<set>...] <directory here>
     local tmp; tmp=$(mktemp)
-    dk run --rm -v "${PROJECT}_coverage:/coverage:ro" "$FUNC_IMAGE_PREFIX/covertools:local" "$1" >"$tmp"
+    dk run --rm --label "$LABEL" -v "${PROJECT}_coverage:/coverage:ro" "$FUNC_IMAGE_PREFIX/covertools:local" "$1" >"$tmp"
     rm -rf "$2"; mkdir -p "$2"; tar -C "$2" -xf "$tmp"; rm -f "$tmp"
     cat "$2/packages.txt"; tail -1 "$2/functions.txt"
 }
@@ -210,7 +215,7 @@ case $cmd in
     help-dump)
         bin=${TARGET_IMAGE:-$(source_image)}
         tmp=$(mktemp)
-        dk run --rm --entrypoint sh "$bin" -c 'for b in stolon-keeper stolon-sentinel stolon-proxy stolonctl; do echo "=== $b"; $b --help; done
+        dk run --rm --label "$LABEL" --entrypoint sh "$bin" -c 'for b in stolon-keeper stolon-sentinel stolon-proxy stolonctl; do echo "=== $b"; $b --help; done
             for c in init status spec update promote failkeeper removekeeper clusterdata "clusterdata read" "clusterdata write" register version; do echo "=== stolonctl $c"; stolonctl $c --help; done' >"$tmp"
         cat "$tmp"; rm -f "$tmp" ;;
     inventory-check)
