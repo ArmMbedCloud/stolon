@@ -1,0 +1,126 @@
+# The workloads of examples/kubernetes with one keeper, host storage and the image under test.
+# @NAME@, @NAMESPACE@ and @IMAGE@ are replaced by the case.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: @NAME@}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: @NAME@}
+rules:
+- {apiGroups: [""], resources: [pods, configmaps, events], verbs: ["*"]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: @NAME@}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: @NAME@}
+subjects: [{kind: ServiceAccount, name: @NAME@}]
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: @NAME@}
+stringData: {pg_repl_password: repl-secret, pg_su_password: su-secret}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: @NAME@-proxy}
+spec:
+  type: NodePort
+  selector: {component: stolon-proxy, stolon-cluster: @NAME@}
+  ports: [{name: proxy, port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: @NAME@-keeper}
+spec:
+  serviceName: @NAME@-keeper-headless
+  replicas: 1
+  podManagementPolicy: Parallel
+  selector: {matchLabels: {component: stolon-keeper, stolon-cluster: @NAME@}}
+  template:
+    metadata: {labels: {component: stolon-keeper, stolon-cluster: @NAME@}}
+    spec:
+      serviceAccountName: @NAME@
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 20
+      containers:
+      - name: stolon-keeper
+        image: @IMAGE@
+        imagePullPolicy: Never
+        command:
+        - /bin/bash
+        - -ec
+        - |
+          IFS='-' read -ra ADDR <<< "$(hostname)"
+          export STKEEPER_UID="keeper${ADDR[-1]}"
+          export STKEEPER_PG_LISTEN_ADDRESS=$(hostname -i)
+          export STOLON_DATA=/stolon-data
+          chown stolon:stolon $STOLON_DATA
+          exec gosu stolon stolon-keeper --data-dir $STOLON_DATA
+        env:
+        - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+        - {name: STKEEPER_CLUSTER_NAME, value: @NAME@}
+        - {name: STKEEPER_STORE_BACKEND, value: kubernetes}
+        - {name: STKEEPER_KUBE_RESOURCE_KIND, value: configmap}
+        - {name: STKEEPER_PG_REPL_USERNAME, value: repluser}
+        - {name: STKEEPER_PG_REPL_PASSWORDFILE, value: /etc/secrets/stolon/pg_repl_password}
+        - {name: STKEEPER_PG_SU_USERNAME, value: stolon}
+        - {name: STKEEPER_PG_SU_PASSWORDFILE, value: /etc/secrets/stolon/pg_su_password}
+        - {name: STKEEPER_METRICS_LISTEN_ADDRESS, value: "0.0.0.0:8080"}
+        - {name: STKEEPER_LOG_LEVEL, value: info}
+        volumeMounts:
+        - {name: stolon-data, mountPath: /stolon-data}
+        - {name: stolon-secrets, mountPath: /etc/secrets/stolon}
+      volumes:
+      - {name: stolon-data, hostPath: {path: /var/lib/rancher/k3s/func/@NAMESPACE@, type: DirectoryOrCreate}}
+      - {name: stolon-secrets, secret: {secretName: @NAME@}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: @NAME@-sentinel}
+spec:
+  replicas: 1
+  selector: {matchLabels: {component: stolon-sentinel, stolon-cluster: @NAME@}}
+  template:
+    metadata: {labels: {component: stolon-sentinel, stolon-cluster: @NAME@}}
+    spec:
+      serviceAccountName: @NAME@
+      enableServiceLinks: false
+      containers:
+      - name: stolon-sentinel
+        image: @IMAGE@
+        imagePullPolicy: Never
+        command: [/bin/bash, -ec, "exec gosu stolon stolon-sentinel"]
+        env:
+        - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+        - {name: STSENTINEL_CLUSTER_NAME, value: @NAME@}
+        - {name: STSENTINEL_STORE_BACKEND, value: kubernetes}
+        - {name: STSENTINEL_KUBE_RESOURCE_KIND, value: configmap}
+        - {name: STSENTINEL_METRICS_LISTEN_ADDRESS, value: "0.0.0.0:8080"}
+        - {name: STSENTINEL_LOG_LEVEL, value: info}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: @NAME@-proxy}
+spec:
+  replicas: 1
+  selector: {matchLabels: {component: stolon-proxy, stolon-cluster: @NAME@}}
+  template:
+    metadata: {labels: {component: stolon-proxy, stolon-cluster: @NAME@}}
+    spec:
+      serviceAccountName: @NAME@
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 5
+      containers:
+      - name: stolon-proxy
+        image: @IMAGE@
+        imagePullPolicy: Never
+        command: [/bin/bash, -ec, "exec gosu stolon stolon-proxy"]
+        env:
+        - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+        - {name: STPROXY_CLUSTER_NAME, value: @NAME@}
+        - {name: STPROXY_STORE_BACKEND, value: kubernetes}
+        - {name: STPROXY_KUBE_RESOURCE_KIND, value: configmap}
+        - {name: STPROXY_LISTEN_ADDRESS, value: 0.0.0.0}
+        - {name: STPROXY_METRICS_LISTEN_ADDRESS, value: "0.0.0.0:8080"}
+        - {name: STPROXY_LOG_LEVEL, value: info}

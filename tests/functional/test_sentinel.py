@@ -1,0 +1,172 @@
+"""Family G: the decisions of the sentinel."""
+import json
+import time
+
+import pytest
+
+from .harness.cluster import FAST, gauge, wait
+from .test_keeper import rows, table
+
+pytestmark = [pytest.mark.needs_offline]
+
+
+def leaders(cluster):
+    return [s['uid'] for s in cluster.status()['sentinels'] if s['leader']]
+
+
+def test_sentinel_leader_change(cluster, rec):
+    cluster.start(proxies=0)
+    second = cluster.sentinel()
+    wait(lambda: len(cluster.status()['sentinels']) == 2, 30, 'two sentinels')
+    first = leaders(cluster)
+    assert len(first) == 1 and gauge(second.metrics, 'stolon_sentinel_is_leader') == 0
+    assert cluster.sentinels[0].end() == 0
+    wait(lambda: len(leaders(cluster)) == 1 and leaders(cluster) != first, 60, 'the other leader')
+    wait(lambda: gauge(second.metrics, 'stolon_sentinel_is_leader') == 1, 20, 'the metric')
+    cluster.wait_healthy(1, 'keeper0')
+    rec.record('leader changed', {'leaders': len(leaders(cluster)), 'elections': gauge(second.metrics, 'stolon_sentinel_leader_count')})
+
+
+def test_sentinel_failover_and_rejoin(cluster, rec):
+    cluster.start(keepers=2)
+    table(cluster.via_proxy, 1)
+    wait(lambda: rows(cluster.keepers[1].sql) == [1], 30, 'replication')
+    cluster.keepers[0].crash()
+    st = cluster.wait_healthy(1, 'keeper1')
+    rec.record('after the failure', [[k['uid'], k['healthy'], k['pg_healthy']] for k in st['keepers']])
+    wait(lambda: cluster.served_by() == 'keeper1', 30, 'the new master through the proxy')
+    cluster.via_proxy('INSERT INTO t VALUES (2)')
+    cluster.keeper(0)
+    cluster.wait_healthy(2, 'keeper1')
+    cluster.wait_streaming(1)
+    wait(lambda: rows(cluster.keepers[0].sql) == [1, 2], 40, 'the rows on the old master')
+    cluster.name_uids()
+    rec.record('after the return', cluster.consistent()[0])
+    assert cluster.keepers[0].sql('SELECT pg_is_in_recovery()') == [[True]]
+
+
+def test_sentinel_lag_limit(cluster, rec):
+    cluster.start(keepers=2, proxies=0, spec={'maxStandbyLag': 10000})
+    k = cluster.keepers[0]
+    table(k.sql, 1)
+    cluster.keepers[1].crash()
+    k.sql('INSERT INTO t SELECT generate_series(2, 20000)')
+    time.sleep(4)
+    k.crash()
+    cluster.keeper(1)
+    wait(lambda: [x['healthy'] for x in cluster.status()['keepers']] == [False, True], 60, 'the standby healthy and the master failed')
+    end = time.monotonic() + 15
+    while time.monotonic() < end:
+        assert cluster.status()['cluster']['master_keeper_uid'] == 'keeper0'
+        time.sleep(1)
+    rec.record('lagging standby', 'not elected')
+    k = cluster.keeper(0)
+    cluster.wait_healthy(2, 'keeper0')
+    rec.record('rows', k.sql('SELECT count(*) FROM t'))
+    assert k.sql('SELECT count(*) FROM t') == [[20000]]
+
+
+def test_sentinel_force_fail(cluster, rec):
+    cluster.start(keepers=2)
+    table(cluster.via_proxy, 1)
+    wait(lambda: rows(cluster.keepers[1].sql) == [1], 30, 'replication')
+    rec.record('failkeeper', cluster.ok('failkeeper', 'keeper0').summary())
+    cluster.wait_healthy(2, 'keeper1')
+    wait(lambda: cluster.served_by() == 'keeper1', 30, 'the new master through the proxy')
+    wait(lambda: 'forceFail' not in json.dumps(cluster.clusterdata()['keepers']), 20, 'the mark to clear')
+    rec.record('rows', rows(cluster.via_proxy))
+
+
+def test_sentinel_force_fail_alone(cluster, rec):
+    cluster.start()
+    table(cluster.via_proxy, 1)
+    cluster.ok('failkeeper', 'keeper0')
+    wait(lambda: 'forceFail' not in json.dumps(cluster.clusterdata()['keepers']), 30, 'the mark to clear')
+    cluster.wait_healthy(1, 'keeper0')
+    wait(lambda: rows(cluster.via_proxy) == [1], 30, 'the rows through the proxy')
+    rec.record('master', 'keeper0')
+
+
+def test_sentinel_dead_keeper_removal(cluster, rec):
+    # A spare keeper takes over from the dead standby, which is then removed.
+    cluster.start(keepers=3, proxies=0, spec={'deadKeeperRemovalInterval': '8s'})
+    cluster.patch({'maxStandbysPerSender': 1})
+    owners = lambda: sorted(d['spec']['keeperUID'] for d in cluster.clusterdata()['dbs'].values())
+    wait(lambda: len(owners()) == 2, 60, 'one standby to lose its database')
+    dead = owners()[1]
+    cluster.keepers[int(dead[-1])].crash()
+    wait(lambda: dead not in cluster.clusterdata()['keepers'], 80, 'the removal')
+    left = cluster.clusterdata()
+    assert len(left['keepers']) == 2 and dead not in owners()
+    cluster.keeper(int(dead[-1]))
+    wait(lambda: dead in cluster.clusterdata()['keepers'], 40, 'the keeper to register again')
+    rec.record('keepers', {'left': len(left['keepers']), 'after the return': len(cluster.clusterdata()['keepers'])})
+
+
+def test_sentinel_dead_keeper_kept(cluster, rec):
+    cluster.start(keepers=2, proxies=0, spec={'deadKeeperRemovalInterval': '3s'})
+    cluster.keepers[1].crash()
+    wait(lambda: [k['healthy'] for k in cluster.status()['keepers']] == [True, False], 40, 'the failure')
+    time.sleep(12)
+    cd = cluster.clusterdata()
+    rec.record('remaining', {'keepers': list(cd['keepers']), 'databases': sorted(d['spec']['keeperUID'] for d in cd['dbs'].values())}, discrepancy='D-019')
+
+
+def test_sentinel_remove_live_keeper(cluster, rec):
+    cluster.start(keepers=2, proxies=0)
+    old = {d['spec']['keeperUID']: u for u, d in cluster.clusterdata()['dbs'].items()}
+    rec.record('removekeeper', cluster.ok('removekeeper', 'keeper1').summary())
+
+    def replaced():
+        now = {d['spec']['keeperUID']: u for u, d in cluster.clusterdata()['dbs'].items()}
+        return now.get('keeper1') not in (None, old['keeper1']) and now['keeper0'] == old['keeper0']
+    wait(replaced, 60, 'a new database on keeper1')
+    cluster.wait_healthy(2, 'keeper0')
+    rec.record('new database', True)
+
+
+def test_sentinel_enabled_proxies(cluster, rec):
+    cluster.start()
+    enabled = lambda: len(cluster.clusterdata()['proxy']['spec'].get('enabledProxies') or [])
+    counts = [wait(lambda: enabled() == 1 and [1], 30, 'one proxy')[0]]
+    second = cluster.proxy()
+    counts.append(wait(lambda: enabled() == 2 and [2], 30, 'two proxies')[0])
+    second.end()
+    counts.append(wait(lambda: enabled() == 1 and [1], 60, 'one proxy again')[0])
+    rec.record('enabled proxies', counts)
+    assert cluster.via_proxy('SELECT 1') == [[1]]
+
+
+def test_sentinel_initial_spec(cluster, rec):
+    first, second = cluster.dir / 'first.json', cluster.dir / 'second.json'
+    first.write_text(json.dumps({**FAST, 'initMode': 'new', 'maxStandbys': 6}))
+    second.write_text(json.dumps({**FAST, 'initMode': 'new', 'maxStandbys': 7}))
+    s = cluster.sentinel(options={'initial-cluster-spec': first})
+    cluster.keeper(0)
+    cluster.wait_healthy(1, 'keeper0')
+    before = cluster.clusterdata()['cluster']['uid']
+    assert cluster.spec()['maxStandbys'] == 6 and s.end() == 0
+    cluster.sentinel(options={'initial-cluster-spec': second})
+    wait(lambda: leaders(cluster), 40, 'a leader')
+    time.sleep(3)
+    rec.record('maxStandbys', cluster.spec()['maxStandbys'])
+    assert cluster.spec()['maxStandbys'] == 6 and cluster.clusterdata()['cluster']['uid'] == before
+
+
+def test_sentinel_sync_failover(cluster, rec):
+    cluster.start(keepers=3, spec={'synchronousReplication': True})
+    k = cluster.keepers[0]
+
+    def synchronous():
+        cd = cluster.clusterdata()
+        master = next(d for d in cd['dbs'].values() if d['spec']['role'] == 'master')
+        uids = master['status'].get('synchronousStandbys') or []
+        return len(uids) == 1 and uids == master['spec']['synchronousStandbys'] and [cd['dbs'][uids[0]]['spec']['keeperUID']]
+    table(k.sql, 1)
+    expected = wait(synchronous, 60, 'one synchronous standby')[0]
+    k.crash()
+    wait(lambda: cluster.status()['cluster']['master_keeper_uid'] not in ('', 'keeper0'), 40, 'the election')
+    st = cluster.wait_healthy(2)
+    rec.record('elected the synchronous standby', st['cluster']['master_keeper_uid'] == expected)
+    assert st['cluster']['master_keeper_uid'] == expected
+    wait(lambda: rows(cluster.via_proxy) == [1], 40, 'the row through the proxy')

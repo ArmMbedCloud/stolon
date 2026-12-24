@@ -51,4 +51,38 @@ docker:
 	if [ -z $${PGVERSION} ]; then echo 'PGVERSION is undefined'; exit 1; fi; \
 	if [ -z $${TAG} ]; then echo 'TAG is undefined'; exit 1; fi; \
 	docker build --build-arg PGVERSION=${PGVERSION} -t ${TAG} -f examples/kubernetes/image/docker/Dockerfile .
+
+# Functional suite (tests/README.md). tests/tools/func.sh documents TARGET, TARGET_IMAGE, CASES, K, WORKERS and SIBLINGS.
+FUNC = tests/tools/func.sh
+.PHONY: func-help func-up func-down func-smoke func-test func-compare func-coverage func-ops-coverage func-inventory-sync func-inventory-check
+
+func-help: ## List the functional suite targets
+	@awk -F':.*## ' '/^func-[a-z-]+:.*## /{printf "  %-24s %s\n", $$1, $$2}' Makefile
+
+func-up: ## Build the images and start the local stack
+	$(FUNC) up
+
+func-down: ## Remove the stack's containers, networks and volumes
+	$(FUNC) down
+
+func-smoke: ## Run the harness cases against the running stack
+	$(FUNC) smoke
+
+func-test: ## Run the suite (CASES=ctl,spec K=<expression> TARGET=<name> WORKERS=<n>)
+	$(FUNC) test
+
+func-compare: ## Compare two result sets (A=<dir> B=<dir>; default: tests/expected and tests/results/local)
+	python3 tests/tools/compare.py $(or $(A),tests/expected) $(or $(B),tests/results/local)
+
+func-coverage: ## Run the suite on the instrumented build and report statement coverage
+	$(FUNC) coverage
+
+func-ops-coverage: ## Report operations with a passing case (RESULTS=<dir>)
+	python3 tests/tools/inventory.py ops-coverage --results $(or $(RESULTS),tests/results/local)
+
+func-inventory-sync: ## Fill the inventory's Cases column from tests/docs/cases.tsv
+	python3 tests/tools/inventory.py sync
+
+func-inventory-check: ## Check the inventory against the build and the documentation (LIVE=1: and a running cluster)
+	$(FUNC) inventory-check
 endif

@@ -1,0 +1,21 @@
+package main
+
+import (
+	"os"
+	"os/signal"
+	"runtime/coverage"
+	"syscall"
+)
+
+// stolon-proxy ends by signal, which skips the counter dump that a normal exit
+// writes. This handler writes the counters and then ends by the same signal.
+func init() {
+	sigs := make(chan os.Signal, 1)
+	signal.Notify(sigs, syscall.SIGINT, syscall.SIGTERM)
+	go func() {
+		s := <-sigs
+		_ = coverage.WriteCountersDir(os.Getenv("GOCOVERDIR"))
+		signal.Reset(s)
+		_ = syscall.Kill(os.Getpid(), s.(syscall.Signal))
+	}()
+}

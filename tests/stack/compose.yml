@@ -1,0 +1,93 @@
+# The functional stack. tests/tools/func.sh sets the project name and the image variables.
+x-kv: &kv
+  profiles: [kv]
+  cap_drop: [ALL]
+  depends_on:
+    certs: {condition: service_completed_successfully}
+
+x-runner: &runner
+  init: true
+  networks: [stack]
+  tmpfs: ["/data:size=12g,mode=1777"]
+  shm_size: 1g
+  cpus: 16
+  mem_limit: 24g
+  stop_grace_period: 2s
+  volumes: ["certs:/certs:ro", "kube:/kube:ro", "coverage:/coverage"]
+  depends_on:
+    certs: {condition: service_completed_successfully}
+
+services:
+  certs:
+    image: ${FUNC_IMAGE_PREFIX}/runner:${FUNC_VARIANT:-local}
+    command: ["sh", "/certs.sh"]
+    volumes: ["certs:/certs", "kube:/kube", "coverage:/coverage"]  # the first mount gives each volume the image's owner
+    network_mode: none
+
+  etcd:
+    <<: *kv
+    image: quay.io/coreos/etcd:v3.5.21
+    command: ["etcd", "--enable-v2", "--unsafe-no-fsync", "--data-dir=/tmp/etcd", "--listen-client-urls=http://0.0.0.0:2379", "--advertise-client-urls=http://etcd:2379"]
+    networks: [stack]
+
+  etcdtls:
+    <<: *kv
+    image: quay.io/coreos/etcd:v3.5.21
+    command: ["etcd", "--enable-v2", "--unsafe-no-fsync", "--data-dir=/tmp/etcd", "--listen-client-urls=https://0.0.0.0:2379", "--advertise-client-urls=https://etcdtls:2379",
+              "--cert-file=/certs/server.pem", "--key-file=/certs/server.key", "--trusted-ca-file=/certs/ca.pem", "--client-cert-auth"]
+    networks: [stack]
+    volumes: ["certs:/certs:ro"]
+
+  consul:
+    <<: *kv
+    image: hashicorp/consul:1.16.6
+    entrypoint: ["consul"]
+    command: ["agent", "-dev", "-client=0.0.0.0", "-log-level=warn"]
+    networks: [stack]
+
+  consultls:
+    <<: *kv
+    image: hashicorp/consul:1.16.6
+    entrypoint: ["consul"]
+    command: ["agent", "-dev", "-client=0.0.0.0", "-log-level=warn", "-hcl=ports { https = 8501 http = -1 grpc = -1 grpc_tls = -1 } tls { https { ca_file = \"/certs/ca.pem\" cert_file = \"/certs/server.pem\" key_file = \"/certs/server.key\" verify_incoming = true } }"]
+    networks: [stack]
+    volumes: ["certs:/certs:ro"]
+
+  s3:
+    image: chrislusf/seaweedfs:3.80
+    profiles: [kv]
+    command: ["server", "-dir=/tmp", "-s3", "-master.volumeSizeLimitMB=256", "-ip.bind=0.0.0.0"]
+    networks: [stack]
+
+  k3s:
+    image: ${FUNC_IMAGE_PREFIX}/kube:${FUNC_VARIANT:-local}
+    profiles: [kube]
+    privileged: true
+    hostname: k3s
+    depends_on:
+      certs: {condition: service_completed_successfully}
+    environment: {K3S_KUBECONFIG_OUTPUT: /kube/admin.yaml, K3S_KUBECONFIG_MODE: "644"}
+    command: ["server", "--tls-san=k3s", "--flannel-backend=host-gw", "--disable=traefik,servicelb,metrics-server,local-storage,coredns", "--disable-network-policy",
+              "--disable-helm-controller", "--disable-cloud-controller", "--pause-image=docker.io/rancher/mirrored-pause:3.6", "--kubelet-arg=eviction-hard=nodefs.available<1%"]
+    tmpfs: [/run, /var/run]
+    cpus: 8
+    mem_limit: 8g
+    networks: [stack]
+    volumes: ["k3s:/var/lib/rancher/k3s", "kube:/kube", "coverage:/coverage"]
+
+  runner:
+    <<: *runner
+    image: ${FUNC_IMAGE_PREFIX}/runner:local
+  runner-cover:
+    <<: *runner
+    profiles: [cover]
+    image: ${FUNC_IMAGE_PREFIX}/runner:cover
+
+networks:
+  stack:
+
+volumes:
+  certs:
+  kube:
+  coverage:
+  k3s:

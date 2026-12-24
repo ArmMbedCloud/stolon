@@ -1,0 +1,12 @@
+# The stack that `make func-up` starts. The runner container holds the binaries of TARGET_IMAGE.
+kind = "local"
+
+[stores]
+etcdv2 = "http://etcd:2379"
+etcdv3 = "http://etcd:2379"
+consul = "http://consul:8500"
+etcdv2-tls = "https://etcdtls:2379"
+etcdv3-tls = "https://etcdtls:2379"
+consul-tls = "https://consultls:8501"
+s3 = "http://s3:8333"
+kubeconfig = "/kube/admin.yaml"

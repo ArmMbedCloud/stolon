@@ -1,0 +1,8 @@
+pytest==8.3.4
+pytest-xdist==3.6.1
+pytest-timeout==2.3.1
+pg8000==1.31.2
+scramp==1.4.5
+requests==2.32.3
+PyYAML==6.0.2
+prometheus-client==0.21.1
