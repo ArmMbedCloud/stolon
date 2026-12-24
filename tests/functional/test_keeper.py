@@ -1,4 +1,5 @@
 """Family F: the PostgreSQL instances that keepers manage."""
+import shutil
 import threading
 import time
 
@@ -408,6 +409,33 @@ def test_keeper_restart(cluster, rec):
     after = cluster.clusterdata()
     assert list(after['dbs']) == list(before['dbs']) and after['cluster']['uid'] == before['cluster']['uid']
     rec.record('same database', list(after['dbs']) == list(before['dbs']))
+
+
+def test_keeper_changed_address(cluster, rec):
+    cluster.start(keepers=2)
+    table(cluster.via_proxy, 1)
+    k = cluster.keepers[0]
+    assert k.end() == 0
+    k = cluster.keeper(0, port=k.port + 5)
+    wait(lambda: cluster.status()['keepers'][0]['listen_address'].endswith(f':{k.port}'), 60, 'the new port in the store')
+    cluster.wait_healthy(2, 'keeper0')
+    wait(lambda: cluster.via_proxy('SHOW port') == [[str(k.port)]], 40, 'the new port through the proxy')
+    cluster.via_proxy('INSERT INTO t VALUES (2)')
+    wait(lambda: rows(cluster.keepers[1].sql) == [1, 2], 60, 'the row on the standby')
+    rec.record('rows on the standby', rows(cluster.keepers[1].sql))
+
+
+def test_keeper_lost_data(cluster, rec):
+    cluster.start(keepers=2)
+    table(cluster.via_proxy, 1)
+    k = cluster.keepers[0]
+    wait(lambda: rows(cluster.keepers[1].sql) == [1], 30, 'replication')
+    assert k.end() == 0
+    shutil.rmtree(k.data)
+    k = cluster.keeper(0)
+    cluster.wait_healthy(2, 'keeper1')
+    wait(lambda: rows(k.sql) == [1], 60, 'the row on the keeper with new storage')
+    rec.record('returned as', {'recovery': k.sql('SELECT pg_is_in_recovery()'), 'rows': rows(k.sql)})
 
 
 def test_keeper_advertise(cluster, rec):

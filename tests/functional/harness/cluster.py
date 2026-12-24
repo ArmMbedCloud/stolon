@@ -153,6 +153,17 @@ class Keeper(Process):
                 return
             wait(lambda: not pathlib.Path(f'/proc/{pid}').exists(), 20, 'PostgreSQL to end')
 
+    def freeze(self, sig):
+        """SIGSTOP or SIGCONT to the keeper and to every process of its PostgreSQL."""
+        self.send(sig)
+        pid = self.postmaster()
+        children = subprocess.run(['pgrep', '-P', str(pid)], capture_output=True, text=True).stdout.split()
+        for p in (pid, *map(int, children)):
+            try:
+                os.kill(p, sig)
+            except ProcessLookupError:
+                pass
+
     def sql(self, query, user=SU, password=SU_PASSWORD, database='postgres', **kw):
         return sql(self.address, self.port, query, user, password, database, **kw)
 

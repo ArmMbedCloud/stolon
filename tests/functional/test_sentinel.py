@@ -1,11 +1,12 @@
 """Family G: the decisions of the sentinel."""
 import json
+import signal
 import time
 
 import pytest
 
-from .harness.cluster import FAST, gauge, wait
-from .test_keeper import rows, table
+from .harness.cluster import FAST, REPL, REPL_PASSWORD, gauge, wait
+from .test_keeper import rows, standby_of, table
 
 pytestmark = [pytest.mark.needs_offline]
 
@@ -170,3 +171,74 @@ def test_sentinel_sync_failover(cluster, rec):
     rec.record('elected the synchronous standby', st['cluster']['master_keeper_uid'] == expected)
     assert st['cluster']['master_keeper_uid'] == expected
     wait(lambda: rows(cluster.via_proxy) == [1], 40, 'the row through the proxy')
+
+
+def test_sentinel_initial_election(cluster, rec):
+    cluster.init()
+    cluster.sentinel()
+    cluster.sentinel()
+    for i in range(3):
+        cluster.keeper(i)
+    st = cluster.wait_healthy(3)
+    cd = cluster.clusterdata()
+    rec.record('roles', sorted(d['spec']['role'] for d in cd['dbs'].values()))
+    assert st['cluster']['master_keeper_uid'] in ('keeper0', 'keeper1', 'keeper2') and len(leaders(cluster)) == 1
+
+
+@pytest.mark.parametrize('rewind', [False, True])
+def test_sentinel_partition(cluster, rec, rewind):
+    """The master stops answering without ending, and comes back after another keeper replaced it."""
+    cluster.start(keepers=2, spec={'usePgrewind': rewind})
+    table(cluster.via_proxy, 1)
+    old = cluster.keepers[0]
+    wait(lambda: rows(cluster.keepers[1].sql) == [1], 30, 'replication')
+    old.freeze(signal.SIGSTOP)
+    try:
+        cluster.wait_healthy(1, 'keeper1')
+        wait(lambda: cluster.served_by() == 'keeper1', 30, 'the new master through the proxy')
+        cluster.via_proxy('INSERT INTO t VALUES (2)')
+    finally:
+        old.freeze(signal.SIGCONT)
+    cluster.wait_healthy(2, 'keeper1')
+    wait(lambda: rows(old.sql) == [1, 2], 60, 'the rows on the old master')
+    rec.record('old master', {'recovery': old.sql('SELECT pg_is_in_recovery()'), 'rows': rows(old.sql)})
+    assert old.sql('SELECT pg_is_in_recovery()') == [[True]] and cluster.served_by() == 'keeper1'
+
+
+def test_sentinel_standby_misses_wal(cluster, rec):
+    """A standby whose WAL the new master no longer has gets a new database."""
+    cluster.start(keepers=3, proxies=0, spec={'pgParameters': {'max_wal_size': '64MB', 'min_wal_size': '32MB'}})
+    table(cluster.keepers[0].sql, 1)
+    uid = lambda: next((u for u, d in cluster.clusterdata()['dbs'].items() if d['spec']['keeperUID'] == 'keeper1'), None)
+    before = uid()
+    cluster.keepers[1].crash()
+    k = cluster.keepers[0]
+    for i in range(12):
+        k.sql(f'INSERT INTO t VALUES ({i + 2})')
+        k.sql('SELECT pg_switch_wal()')
+    wait(lambda: len(rows(cluster.keepers[2].sql)) == 13, 40, 'replication to the other standby')
+    cluster.keepers[2].sql('CHECKPOINT')
+    k.crash()
+    wait(lambda: cluster.status()['cluster']['master_keeper_uid'] == 'keeper2', 40, 'the election')
+    cluster.wait_healthy(1, 'keeper2')
+    cluster.keepers[2].sql('CHECKPOINT')
+    cluster.keeper(1)
+    wait(lambda: uid() not in (None, before), 60, 'a new database on keeper1')
+    wait(lambda: len(rows(cluster.keepers[1].sql)) == 13, 60, 'the rows on keeper1')
+    rec.record('new database', True)
+
+
+def test_sentinel_standby_cluster_failover(clusters, rec):
+    primary, c = clusters(), clusters()
+    primary.start(proxies=0)
+    p = primary.keepers[0]
+    table(p.sql, 1)
+    conninfo = f'host={p.address} port={p.port} user={REPL} password={REPL_PASSWORD} sslmode=disable'
+    c.start(keepers=2, proxies=0, spec=standby_of(primary, c, standbySettings={'primaryConninfo': conninfo}))
+    c.keepers[0].crash()
+    c.wait_healthy(1, 'keeper1')
+    p.sql('INSERT INTO t VALUES (2)')
+    k = c.keepers[1]
+    wait(lambda: rows(k.sql) == [1, 2], 60, 'the rows of the primary on the new head of the standby cluster')
+    rec.record('new head', {'recovery': k.sql('SELECT pg_is_in_recovery()'), 'rows': rows(k.sql)})
+    assert k.sql('SELECT pg_is_in_recovery()') == [[True]]

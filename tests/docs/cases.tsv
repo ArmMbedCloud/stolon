@@ -103,6 +103,8 @@ keeper_sync_replication_blocks	test_keeper.py	negative	F10,B15	given synchronous
 keeper_sync_bounds	test_keeper.py	boundary	B15,F10	given two standbys and bounds of two, when synchronous replication runs, then both are synchronous
 keeper_restart	test_keeper.py	restore	F01,C08	given a running cluster, when the keeper restarts, then the same UID, master and rows return
 keeper_advertise	test_keeper.py	success	C13	given advertised values that differ from the listen values, when the keeper runs, then status and the store carry the advertised ones
+keeper_changed_address	test_keeper.py	restore	F09,C13,E02	given a master with a standby, when it returns on another port, then the proxy and the standby follow the new address
+keeper_lost_data	test_keeper.py	interrupted	F11,G04	given a master that stopped, when it returns with an empty data directory, then the standby is master and the keeper joins as a new standby
 keeper_pg_rewind	test_keeper.py	restore	F11,B18	given usePgrewind, when the old master returns, then it rejoins as a standby, keeps its system files and wal_log_hints is on
 keeper_pg_rewind_after_crash	test_keeper.py	interrupted	F11,B18	given usePgrewind, when the old master crashed before it returns, then it copies the new master in full
 keeper_standby_cluster	test_keeper.py	success	F12,B27	given a primary cluster, when a standby cluster is initialized from it, then it follows new rows, refuses writes, and promotion opens it
@@ -118,6 +120,10 @@ sentinel_remove_live_keeper	test_sentinel.py	restore	A18,G06	given a live standb
 sentinel_enabled_proxies	test_sentinel.py	success	G07,E04	given running proxies, when one is added and one ends, then the enabled list follows
 sentinel_initial_spec	test_sentinel.py	success	C17	given --initial-cluster-spec and an empty store, when the sentinel starts, then it initializes the cluster, and a later start with another file changes nothing
 sentinel_sync_failover	test_sentinel.py	success	G08	given synchronous replication with two standbys, when the master fails, then the synchronous standby becomes master
+sentinel_initial_election	test_sentinel.py	success	G02,F01	given three keepers and two sentinels started together, when the cluster initializes, then one keeper is master and the others are standbys
+sentinel_partition	test_sentinel.py	interrupted	G02,G04,F11	given a master whose processes stop answering, when another keeper replaced it and it answers again, then it becomes a standby with the rows of the new master
+sentinel_standby_misses_wal	test_sentinel.py	boundary	G04,F11	given a standby whose WAL the new master no longer has, when it returns, then it gets a new database
+sentinel_standby_cluster_failover	test_sentinel.py	restore	G02,F12	given a standby cluster of two keepers, when its head fails, then the other keeper follows the primary cluster
 stores_lifecycle	test_stores.py	restore	H04,H01,H02,H03	given each backend, when a cluster initializes, takes a standby and fails over, then rows survive and the store holds the recorded layout
 stores_records_expire	test_stores.py	boundary	H02,H03	given running components on each backend, when they end, then their records and the leader record leave the store within their lifetime
 stores_kubernetes_layout	test_stores.py	success	H05	given the kubernetes store, when a cluster runs, then the ConfigMap, its annotations and the pod annotations hold the recorded shape

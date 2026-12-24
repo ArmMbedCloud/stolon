@@ -52,9 +52,9 @@ docker:
 	if [ -z $${TAG} ]; then echo 'TAG is undefined'; exit 1; fi; \
 	docker build --build-arg PGVERSION=${PGVERSION} -t ${TAG} -f examples/kubernetes/image/docker/Dockerfile .
 
-# Functional suite (tests/README.md). tests/tools/func.sh documents TARGET, TARGET_IMAGE, CASES, K, WORKERS and SIBLINGS.
+# Functional suite (tests/README.md). tests/tools/func.sh documents TARGET, TARGET_IMAGE, CASES, K and WORKERS.
 FUNC = tests/tools/func.sh
-.PHONY: func-help func-up func-down func-smoke func-test func-compare func-coverage func-ops-coverage func-inventory-sync func-inventory-check
+.PHONY: func-help func-up func-down func-smoke func-test func-compare func-coverage func-ops-coverage func-inventory-sync func-inventory-check func-baseline func-discrepancy-check
 
 func-help: ## List the functional suite targets
 	@awk -F':.*## ' '/^func-[a-z-]+:.*## /{printf "  %-24s %s\n", $$1, $$2}' Makefile
@@ -73,6 +73,12 @@ func-test: ## Run the suite (CASES=ctl,spec K=<expression> TARGET=<name> WORKERS
 
 func-compare: ## Compare two result sets (A=<dir> B=<dir>; default: tests/expected and tests/results/local)
 	python3 tests/tools/compare.py $(or $(A),tests/expected) $(or $(B),tests/results/local)
+
+func-baseline: ## Run the suite and compare with tests/expected (UPDATE=1: replace tests/expected with the results)
+	$(FUNC) baseline
+
+func-discrepancy-check: ## Check tests/docs/discrepancies.md against tests/expected
+	python3 tests/tools/discrepancies.py
 
 func-coverage: ## Run the suite on the instrumented build and report statement coverage
 	$(FUNC) coverage

@@ -9,7 +9,8 @@ from . import stores
 class Target:
     def __init__(self, name=None):
         self.name = name or os.environ.get('TARGET', 'local')
-        path = pathlib.Path(__file__).resolve().parents[2] / 'targets' / f'{self.name}.toml'
+        root = pathlib.Path(__file__).resolve().parents[2]
+        path = next(p for d in ('targets', 'functional/private/targets') if (p := root / d / f'{self.name}.toml').exists())
         self.config = tomllib.loads(path.read_text())
         self.kind = self.config['kind']
         self.stores = self.config.get('stores', {})

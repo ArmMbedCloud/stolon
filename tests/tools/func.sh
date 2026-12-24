@@ -190,6 +190,15 @@ case $cmd in
     smoke) CASES=harness run_tests smoke ;;
     test)
         if [[ $TARGET == local ]]; then run_tests; else exec "$PRIVATE/live.sh" "$TARGET"; fi ;;
+    baseline)
+        run_tests
+        if [[ -n ${UPDATE:-} ]]; then
+            # An unpublished case leaves no expected result.
+            python3 tests/tools/baseline.py "$RESULTS/$TARGET" tests/expected
+        fi
+        python3 tests/tools/compare.py tests/expected "$RESULTS/$TARGET" --all ;;
+    test-attached) # the captured reads of an attached target; every other case reports why it is skipped
+        TARGET=$LIVE_TARGET run_tests "$LIVE_TARGET" ;;
     help-dump)
         bin=${TARGET_IMAGE:-$(source_image)}
         tmp=$(mktemp)
