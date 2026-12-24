@@ -1,0 +1,20 @@
+{
+ "case": "ctl_init_answers_yes",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec.",
+     "Are you sure you want to continue? [yes/no] Please enter 'yes' or 'no'",
+     "Are you sure you want to continue? [yes/no] Please enter 'yes' or 'no'",
+     "Are you sure you want to continue? [yes/no] "
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

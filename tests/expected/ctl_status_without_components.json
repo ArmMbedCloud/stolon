@@ -1,0 +1,42 @@
+{
+ "case": "ctl_status_without_components",
+ "observations": {
+  "json": {
+   "value": {
+    "cluster": {
+     "available": true,
+     "master_db_uid": "",
+     "master_keeper_uid": ""
+    },
+    "keepers": [],
+    "proxies": [],
+    "sentinels": []
+   }
+  },
+  "text": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "=== Active sentinels ===",
+     "",
+     "No active sentinels",
+     "",
+     "=== Active proxies ===",
+     "",
+     "No active proxies",
+     "",
+     "=== Keepers ===",
+     "",
+     "No keepers available",
+     "",
+     "No cluster available",
+     ""
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,24 @@
+{
+ "case": "stores_records_expire",
+ "observations": {
+  "records left": {
+   "discrepancy": "D-025",
+   "value": [
+    "clusterdata",
+    "sentinel-leader"
+   ]
+  },
+  "status": {
+   "value": {
+    "keepers": [
+     "keeper0"
+    ],
+    "proxies": [],
+    "sentinels": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "consul",
+ "target": "local"
+}

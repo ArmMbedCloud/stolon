@@ -1,0 +1,17 @@
+{
+ "case": "ctl_store_endpoints",
+ "observations": {
+  "spec": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot get cluster data: <detail>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "unreachable-consul",
+ "target": "local"
+}

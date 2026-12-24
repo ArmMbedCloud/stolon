@@ -1,0 +1,11 @@
+{
+ "case": "keeper_restart",
+ "observations": {
+  "same database": {
+   "value": true
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

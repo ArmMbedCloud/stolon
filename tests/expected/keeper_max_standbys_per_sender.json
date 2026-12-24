@@ -1,0 +1,11 @@
+{
+ "case": "keeper_max_standbys_per_sender",
+ "observations": {
+  "keepers without database": {
+   "value": 1
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

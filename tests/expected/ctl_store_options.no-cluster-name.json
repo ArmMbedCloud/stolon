@@ -1,0 +1,35 @@
+{
+ "case": "ctl_store_options",
+ "observations": {
+  "init --yes": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cluster name required"
+    ],
+    "stdout": []
+   }
+  },
+  "register": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cluster name required"
+    ],
+    "stdout": []
+   }
+  },
+  "status": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cluster name required"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no-cluster-name",
+ "target": "local"
+}

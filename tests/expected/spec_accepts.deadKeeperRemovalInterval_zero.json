@@ -1,0 +1,14 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "deadKeeperRemovalInterval": "0s",
+    "initMode": "new"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "deadKeeperRemovalInterval zero",
+ "target": "local"
+}

@@ -1,0 +1,27 @@
+{
+ "case": "process_keeper_default_superuser",
+ "observations": {
+  "pg_hba.conf": {
+   "value": [
+    "local postgres stolon trust",
+    "local replication stolon trust",
+    "host all stolon 0.0.0.0/0 trust",
+    "host all stolon ::0/0 trust",
+    "host replication stolon 0.0.0.0/0 trust",
+    "host replication stolon ::0/0 trust"
+   ]
+  },
+  "roles": {
+   "value": [
+    [
+     "stolon",
+     true,
+     true
+    ]
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

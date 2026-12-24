@@ -1,0 +1,23 @@
+{
+ "case": "process_proxy_keepalive",
+ "observations": {
+  "negative": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: tcp keepalive idle value must be greater or equal to 0"
+    ]
+   }
+  },
+  "positive": {
+   "value": {
+    "keepalive minutes": [
+     "4"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "idle",
+ "target": "local"
+}

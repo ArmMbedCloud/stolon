@@ -1,0 +1,25 @@
+{
+ "case": "stores_outage",
+ "observations": {
+  "after the outage": {
+   "value": {
+    "PostgreSQL restarted": false,
+    "master": "keeper0",
+    "rows": [
+     1,
+     2
+    ]
+   }
+  },
+  "sentinel survives the outage": {
+   "discrepancy": "D-022",
+   "value": false
+  },
+  "status during the outage": {
+   "value": 1
+  }
+ },
+ "outcome": "passed",
+ "params": "consul",
+ "target": "local"
+}

@@ -1,0 +1,11 @@
+{
+ "case": "process_signals",
+ "observations": {
+  "exit": {
+   "value": 0
+  }
+ },
+ "outcome": "passed",
+ "params": "SIGTERM-keeper",
+ "target": "local"
+}

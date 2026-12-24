@@ -1,0 +1,15 @@
+{
+ "case": "e2e_three_keepers",
+ "observations": {
+  "rows on every keeper": {
+   "value": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

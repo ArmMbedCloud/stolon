@@ -1,0 +1,40 @@
+{
+ "case": "keeper_hba_custom",
+ "observations": {
+  "empty list": {
+   "value": {
+    "login": false,
+    "rules": []
+   }
+  },
+  "md5 rule": {
+   "value": {
+    "login": true,
+    "rules": [
+     "host postgres app 127.0.0.0/8 md5"
+    ]
+   }
+  },
+  "null": {
+   "value": {
+    "login": true,
+    "rules": [
+     "host all all 0.0.0.0/0 md5",
+     "host all all ::0/0 md5"
+    ]
+   }
+  },
+  "reject rule": {
+   "value": {
+    "login": false,
+    "rules": [
+     "host all app 0.0.0.0/0 reject",
+     "host all all 0.0.0.0/0 md5"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

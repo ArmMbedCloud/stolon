@@ -1,0 +1,18 @@
+{
+ "case": "sentinel_remove_live_keeper",
+ "observations": {
+  "new database": {
+   "value": true
+  },
+  "removekeeper": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

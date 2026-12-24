@@ -1,0 +1,14 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "syncTimeout": "0s"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "syncTimeout zero",
+ "target": "local"
+}

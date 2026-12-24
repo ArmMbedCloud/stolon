@@ -1,0 +1,15 @@
+{
+ "case": "process_metrics_address_in_use",
+ "observations": {
+  "exit": {
+   "value": 1
+  },
+  "message": {
+   "discrepancy": "D-011",
+   "value": "FATAL: metrics http server error %!(EXTRA …)"
+  }
+ },
+ "outcome": "passed",
+ "params": "proxy",
+ "target": "local"
+}

@@ -1,0 +1,49 @@
+{
+ "case": "ctl_promote_standby",
+ "observations": {
+  "answered no": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "Are you sure you want to continue? [yes/no] exiting"
+    ]
+   }
+  },
+  "answered yes": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "Are you sure you want to continue? [yes/no] "
+    ]
+   }
+  },
+  "back to standby": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Cannot update cluster spec: cannot update a cluster from master role to standby role"
+    ],
+    "stdout": []
+   }
+  },
+  "spec": {
+   "value": {
+    "initMode": "pitr",
+    "pitrConfig": {
+     "dataRestoreCommand": "true"
+    },
+    "role": "master",
+    "standbyConfig": {
+     "standbySettings": {
+      "primaryConninfo": "host=192.0.2.1"
+     }
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

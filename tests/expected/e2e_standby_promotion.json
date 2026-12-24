@@ -1,0 +1,22 @@
+{
+ "case": "e2e_standby_promotion",
+ "observations": {
+  "promote": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  },
+  "rows": {
+   "value": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

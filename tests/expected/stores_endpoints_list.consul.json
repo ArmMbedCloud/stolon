@@ -1,0 +1,28 @@
+{
+ "case": "stores_endpoints_list",
+ "observations": {
+  "dead and live": {
+   "discrepancy": "D-016",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot create kv store: consul does not support multiple endpoints"
+    ]
+   }
+  },
+  "without a scheme": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "{",
+     "\t\"initMode\": \"new\"",
+     "}"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "consul",
+ "target": "local"
+}

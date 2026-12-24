@@ -1,0 +1,11 @@
+{
+ "case": "stores_tls_cluster",
+ "observations": {
+  "master": {
+   "value": "keeper0"
+  }
+ },
+ "outcome": "passed",
+ "params": "etcdv3",
+ "target": "local"
+}

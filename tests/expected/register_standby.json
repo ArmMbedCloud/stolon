@@ -1,0 +1,30 @@
+{
+ "case": "register_standby",
+ "observations": {
+  "checks": {
+   "value": [
+    {
+     "Name": "Service '<cluster>' check",
+     "ServiceName": "<cluster>",
+     "Type": "tcp"
+    }
+   ]
+  },
+  "services": {
+   "value": [
+    {
+     "address": "<address:keeper1>",
+     "id": "<db:keeper1>",
+     "name": "<cluster>",
+     "port": "<port>",
+     "tags": [
+      "slave"
+     ]
+    }
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,17 @@
+{
+ "case": "process_keeper_bin_path",
+ "observations": {
+  "program": {
+   "value": "/usr/lib/postgresql/12/bin/postgres"
+  },
+  "wrong path": {
+   "value": {
+    "level": "WARN",
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

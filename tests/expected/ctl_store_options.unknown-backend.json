@@ -1,0 +1,38 @@
+{
+ "case": "ctl_store_options",
+ "observations": {
+  "init --yes": {
+   "discrepancy": "D-006",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Unknown store backend: \"zookeeper\""
+    ],
+    "stdout": []
+   }
+  },
+  "register": {
+   "discrepancy": "D-006",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Unknown store backend: \"zookeeper\""
+    ],
+    "stdout": []
+   }
+  },
+  "status": {
+   "discrepancy": "D-006",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Unknown store backend: \"zookeeper\""
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "unknown-backend",
+ "target": "local"
+}

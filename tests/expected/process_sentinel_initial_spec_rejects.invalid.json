@@ -1,0 +1,15 @@
+{
+ "case": "process_sentinel_initial_spec_rejects",
+ "observations": {
+  "outcome": {
+   "value": {
+    "level": "FATAL",
+    "records": [],
+    "running": false
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "invalid",
+ "target": "local"
+}

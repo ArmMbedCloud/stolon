@@ -61,6 +61,7 @@ process_keeper_password_files	test_process.py	success	C15,C16	given password fil
 process_keeper_password_file_rejects	test_process.py	invalid	C15,C16	given a missing or an effectively empty password file, when the keeper starts, then it exits 1
 process_keeper_bin_path	test_process.py	boundary	C14	given the real and a wrong --pg-bin-path, when the keeper starts, then the first runs PostgreSQL and the second ends or reports no database
 process_keeper_trust	test_process.py	success	C15,C16	given the trust methods without passwords, when the cluster starts, then the rules carry trust and a standby streams
+process_keeper_default_superuser	test_process.py	boundary	C15,C16	given no superuser name, and one role with the trust method for superuser and replication, when the cluster starts, then the role is the user the keeper runs as and it holds the replication attribute
 process_sentinel_initial_spec_rejects	test_process.py	invalid	C17	given a missing, malformed or invalid initial specification, when the sentinel starts, then its recorded outcome holds
 process_proxy_keepalive	test_process.py	boundary	C19	given negative, zero and positive keepalive values, when the proxy starts, then negatives exit 1 and the socket carries the positive ones
 process_proxy_address	test_process.py	boundary	C18	given a listen address and port, a busy port and an unresolvable address, when the proxy starts, then it listens on the first and never on the others
@@ -78,6 +79,7 @@ proxy_store_loss_listens	test_proxy.py	error	E05	given --stop-listening false, w
 proxy_wrong_password	test_proxy.py	auth	E01,F04	given a wrong password or an unknown role, when a client connects through the proxy, then PostgreSQL refuses it
 keeper_init_new	test_keeper.py	success	F01,B23	given newConfig with locale, encoding and checksums, when the cluster initializes, then PostgreSQL reports them and the data is in <data-dir>/postgres
 keeper_init_new_invalid_locale	test_keeper.py	error	F01,B23	given a locale initdb refuses, when the cluster initializes, then no master becomes healthy
+keeper_init_timeout	test_keeper.py	boundary	B04,F01	given a keeper that cannot create a database, when initTimeout passes, then the sentinel tries again with a new database, and a working keeper that joins becomes master
 keeper_merge_parameters	test_keeper.py	success	B21,F06	given mergePgParameters true and false, when the cluster initializes, then pgParameters holds initdb's values and stays as given
 keeper_init_existing	test_keeper.py	success	F02,B20	given a keeper with data and a wiped store, when init names it with existing, then its rows remain and it is master
 keeper_init_pitr	test_keeper.py	success	F03,B24,B25	given a base backup and an archive, when init runs with pitr, then the restored cluster holds every archived row and is writable
@@ -100,7 +102,7 @@ keeper_max_standbys_per_sender	test_keeper.py	boundary	B12	given two standbys an
 keeper_standby	test_keeper.py	success	F09	given a master with rows, when a standby joins, then it holds them, follows new ones and refuses writes
 keeper_sync_replication	test_keeper.py	success	F10,B14	given a standby, when synchronous replication turns on and off, then synchronous_standby_names and sync_state follow
 keeper_sync_replication_blocks	test_keeper.py	negative	F10,B15	given synchronous replication, when the only standby stops, then a commit waits until the standby returns
-keeper_sync_bounds	test_keeper.py	boundary	B15,F10	given two standbys and bounds of two, when synchronous replication runs, then both are synchronous
+keeper_sync_bounds	test_keeper.py	boundary	B15,F10	given two standbys and bounds of two, when synchronous replication runs, then both are synchronous, and lower bounds leave one
 keeper_restart	test_keeper.py	restore	F01,C08	given a running cluster, when the keeper restarts, then the same UID, master and rows return
 keeper_advertise	test_keeper.py	success	C13	given advertised values that differ from the listen values, when the keeper runs, then status and the store carry the advertised ones
 keeper_changed_address	test_keeper.py	restore	F09,C13,E02	given a master with a standby, when it returns on another port, then the proxy and the standby follow the new address
@@ -112,6 +114,7 @@ keeper_standby_cluster_archive	test_keeper.py	success	F12,B28	given an archive w
 sentinel_leader_change	test_sentinel.py	restore	G01,H03	given two sentinels, when the leader ends, then the other becomes leader and status shows one leader
 sentinel_failover_and_rejoin	test_sentinel.py	restore	G02,G04,F11	given a master and a standby, when the master is killed and returns, then the standby is master and the old master follows it with all rows
 sentinel_lag_limit	test_sentinel.py	boundary	G03,B13	given a standby behind by more than maxStandbyLag, when the master fails, then no new master is elected
+sentinel_choice_of_standby	test_sentinel.py	boundary	G02,G03	given a standby that is behind and one that is current, both within maxStandbyLag, when the master fails, then the recorded one becomes master
 sentinel_force_fail	test_sentinel.py	success	G05,A17	given a master and a standby, when failkeeper names the master, then the standby becomes master
 sentinel_force_fail_alone	test_sentinel.py	negative	G05,A17	given a single keeper, when failkeeper names it, then it is master again and serves its rows
 sentinel_dead_keeper_removal	test_sentinel.py	boundary	G06,B08	given a short removal interval and a spare keeper, when a standby stays silent, then the spare takes its place and its keeper leaves clusterdata

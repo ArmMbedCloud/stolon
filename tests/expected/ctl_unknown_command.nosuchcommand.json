@@ -1,0 +1,19 @@
+{
+ "case": "ctl_unknown_command",
+ "observations": {
+  "output": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Error: unknown command \"nosuchcommand\" for \"stolonctl\"",
+     "Run 'stolonctl --help' for usage.",
+     "FATAL: unknown command \"nosuchcommand\" for \"stolonctl\""
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "nosuchcommand",
+ "target": "local"
+}

@@ -1,0 +1,20 @@
+{
+ "case": "register_master_and_tags",
+ "observations": {
+  "tags": {
+   "value": {
+    "<address:keeper0>": [
+     "primary",
+     "write"
+    ],
+    "<address:keeper1>": [
+     "read",
+     "replica"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,12 @@
+{
+ "case": "keeper_pg_rewind_after_crash",
+ "observations": {
+  "data directory kept": {
+   "discrepancy": "D-020",
+   "value": false
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,27 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "pitr",
+    "pitrConfig": {
+     "dataRestoreCommand": "true"
+    },
+    "role": "standby",
+    "standbyConfig": {
+     "archiveRecoverySettings": {
+      "restoreCommand": "false"
+     },
+     "standbySettings": {
+      "primaryConninfo": "host=h",
+      "primarySlotName": "s",
+      "recoveryMinApplyDelay": "1min"
+     }
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "standby",
+ "target": "local"
+}

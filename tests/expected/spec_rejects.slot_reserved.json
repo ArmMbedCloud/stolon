@@ -1,0 +1,28 @@
+{
+ "case": "spec_rejects",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "invalid cluster spec: replication slot name is reserved: \"stolon_a\""
+    ],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  },
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Cannot update cluster spec: invalid cluster spec: replication slot name is reserved: \"stolon_a\""
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "slot reserved",
+ "target": "local"
+}

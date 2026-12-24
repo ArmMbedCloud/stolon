@@ -1,0 +1,16 @@
+{
+ "case": "process_keeper_required",
+ "observations": {
+  "replication method": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: --pg-repl-auth-method must be one of: md5, trust"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "replication method",
+ "target": "local"
+}

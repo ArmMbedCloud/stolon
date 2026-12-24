@@ -1,0 +1,14 @@
+{
+ "case": "keeper_automatic_restart",
+ "observations": {
+  "max_connections": {
+   "value": [
+    "100",
+    "160"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

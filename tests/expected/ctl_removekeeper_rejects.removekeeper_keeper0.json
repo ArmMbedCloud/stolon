@@ -1,0 +1,17 @@
+{
+ "case": "ctl_removekeeper_rejects",
+ "observations": {
+  "output": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "keeper assigned db is the current cluster master db."
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "removekeeper keeper0",
+ "target": "local"
+}

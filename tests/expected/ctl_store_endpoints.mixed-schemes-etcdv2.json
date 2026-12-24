@@ -1,0 +1,17 @@
+{
+ "case": "ctl_store_endpoints",
+ "observations": {
+  "spec": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot create kv store: all the endpoints must have the same scheme"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "mixed-schemes-etcdv2",
+ "target": "local"
+}

@@ -1,0 +1,16 @@
+{
+ "case": "process_proxy_keepalive",
+ "observations": {
+  "negative": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: tcp keepalive count value must be greater or equal to 0"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "count",
+ "target": "local"
+}

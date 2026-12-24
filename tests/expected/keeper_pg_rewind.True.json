@@ -1,0 +1,14 @@
+{
+ "case": "keeper_pg_rewind",
+ "observations": {
+  "data directory kept": {
+   "value": true
+  },
+  "wal_log_hints": {
+   "value": "on"
+  }
+ },
+ "outcome": "passed",
+ "params": "True",
+ "target": "local"
+}

@@ -1,0 +1,15 @@
+{
+ "case": "register_ends",
+ "observations": {
+  "entries left in the catalog": {
+   "discrepancy": "D-017",
+   "value": 1
+  },
+  "exit": {
+   "value": 0
+  }
+ },
+ "outcome": "passed",
+ "params": "SIGINT",
+ "target": "local"
+}

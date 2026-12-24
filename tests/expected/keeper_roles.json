@@ -1,0 +1,41 @@
+{
+ "case": "keeper_roles",
+ "observations": {
+  "replication": {
+   "value": "28P01"
+  },
+  "roles": {
+   "value": [
+    [
+     "repluser",
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     "md5"
+    ],
+    [
+     "stolon",
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     "md5"
+    ]
+   ]
+  },
+  "superuser": {
+   "value": "28P01"
+  },
+  "unprivileged replication": {
+   "value": "28000"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

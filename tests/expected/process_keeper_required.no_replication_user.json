@@ -1,0 +1,16 @@
+{
+ "case": "process_keeper_required",
+ "observations": {
+  "no replication user": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: --pg-repl-username is required"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no replication user",
+ "target": "local"
+}

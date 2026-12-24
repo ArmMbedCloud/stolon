@@ -1,0 +1,330 @@
+{
+ "case": "stores_lifecycle",
+ "observations": {
+  "layout": {
+   "value": {
+    "clusterdata": {
+     "changeTime": "<time>",
+     "cluster": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {
+       "additionalMasterReplicationSlots": null,
+       "additionalWalSenders": null,
+       "automaticPgRestart": null,
+       "failInterval": "5s",
+       "initMode": "new",
+       "pgHBA": null,
+       "pgParameters": {
+        "datestyle": "iso, mdy",
+        "default_text_search_config": "pg_catalog.english",
+        "dynamic_shared_memory_type": "posix",
+        "lc_messages": "en_US.utf8",
+        "lc_monetary": "en_US.utf8",
+        "lc_numeric": "en_US.utf8",
+        "lc_time": "en_US.utf8",
+        "log_timezone": "Etc/UTC",
+        "max_connections": "100",
+        "max_wal_size": "1GB",
+        "min_wal_size": "80MB",
+        "shared_buffers": "128MB",
+        "timezone": "Etc/UTC",
+        "wal_level": "replica"
+       },
+       "proxyCheckInterval": "1s",
+       "proxyTimeout": "4s",
+       "requestTimeout": "5s",
+       "sleepInterval": "1s"
+      },
+      "status": {
+       "master": "<db:keeper0>",
+       "phase": "normal"
+      },
+      "uid": "<cluster-uid>"
+     },
+     "dbs": {
+      "<db:keeper0>": {
+       "changeTime": "<time>",
+       "generation": "<generation>",
+       "spec": {
+        "additionalReplicationSlots": null,
+        "additionalWalSenders": 5,
+        "externalSynchronousStandbys": null,
+        "followers": [
+         "<db:keeper1>"
+        ],
+        "initMode": "none",
+        "keeperUID": "keeper0",
+        "maxStandbys": 20,
+        "pgHBA": null,
+        "pgParameters": {
+         "datestyle": "iso, mdy",
+         "default_text_search_config": "pg_catalog.english",
+         "dynamic_shared_memory_type": "posix",
+         "lc_messages": "en_US.utf8",
+         "lc_monetary": "en_US.utf8",
+         "lc_numeric": "en_US.utf8",
+         "lc_time": "en_US.utf8",
+         "log_timezone": "Etc/UTC",
+         "max_connections": "100",
+         "max_wal_size": "1GB",
+         "min_wal_size": "80MB",
+         "shared_buffers": "128MB",
+         "timezone": "Etc/UTC",
+         "wal_level": "replica"
+        },
+        "requestTimeout": "5s",
+        "role": "master",
+        "synchronousStandbys": null
+       },
+       "status": {
+        "currentGeneration": "<generation>",
+        "healthy": true,
+        "listenAddress": "<address:keeper0>",
+        "olderWalFile": "<wal-file>",
+        "pgParameters": {
+         "datestyle": "iso, mdy",
+         "default_text_search_config": "pg_catalog.english",
+         "dynamic_shared_memory_type": "posix",
+         "lc_messages": "en_US.utf8",
+         "lc_monetary": "en_US.utf8",
+         "lc_numeric": "en_US.utf8",
+         "lc_time": "en_US.utf8",
+         "log_timezone": "Etc/UTC",
+         "max_connections": "100",
+         "max_wal_size": "1GB",
+         "min_wal_size": "80MB",
+         "shared_buffers": "128MB",
+         "timezone": "Etc/UTC",
+         "wal_level": "replica"
+        },
+        "port": "<port>",
+        "synchronousStandbys": null,
+        "systemdID": "<system-id>",
+        "timelineID": 1,
+        "xLogPos": "<wal-position>"
+       },
+       "uid": "<db:keeper0>"
+      },
+      "<db:keeper1>": {
+       "changeTime": "<time>",
+       "generation": "<generation>",
+       "spec": {
+        "additionalReplicationSlots": null,
+        "additionalWalSenders": 5,
+        "externalSynchronousStandbys": null,
+        "followConfig": {
+         "dbuid": "<db:keeper0>",
+         "type": "internal"
+        },
+        "followers": [],
+        "initMode": "none",
+        "keeperUID": "keeper1",
+        "maxStandbys": 20,
+        "pgHBA": null,
+        "pgParameters": {
+         "datestyle": "iso, mdy",
+         "default_text_search_config": "pg_catalog.english",
+         "dynamic_shared_memory_type": "posix",
+         "lc_messages": "en_US.utf8",
+         "lc_monetary": "en_US.utf8",
+         "lc_numeric": "en_US.utf8",
+         "lc_time": "en_US.utf8",
+         "log_timezone": "Etc/UTC",
+         "max_connections": "100",
+         "max_wal_size": "1GB",
+         "min_wal_size": "80MB",
+         "shared_buffers": "128MB",
+         "timezone": "Etc/UTC",
+         "wal_level": "replica"
+        },
+        "requestTimeout": "5s",
+        "role": "standby",
+        "synchronousStandbys": null
+       },
+       "status": {
+        "currentGeneration": "<generation>",
+        "healthy": true,
+        "listenAddress": "<address:keeper1>",
+        "olderWalFile": "<wal-file>",
+        "pgParameters": {
+         "datestyle": "iso, mdy",
+         "default_text_search_config": "pg_catalog.english",
+         "dynamic_shared_memory_type": "posix",
+         "lc_messages": "en_US.utf8",
+         "lc_monetary": "en_US.utf8",
+         "lc_numeric": "en_US.utf8",
+         "lc_time": "en_US.utf8",
+         "log_timezone": "Etc/UTC",
+         "max_connections": "100",
+         "max_wal_size": "1GB",
+         "min_wal_size": "80MB",
+         "shared_buffers": "128MB",
+         "timezone": "Etc/UTC",
+         "wal_level": "replica"
+        },
+        "port": "<port>",
+        "synchronousStandbys": null,
+        "systemdID": "<system-id>",
+        "timelineID": 1,
+        "xLogPos": "<wal-position>"
+       },
+       "uid": "<db:keeper1>"
+      }
+     },
+     "formatVersion": 1,
+     "keepers": {
+      "keeper0": {
+       "changeTime": "<time>",
+       "generation": "<generation>",
+       "spec": {},
+       "status": {
+        "bootUUID": "<boot-uuid>",
+        "healthy": true,
+        "lastHealthyTime": "<time>",
+        "postgresBinaryVersion": {
+         "Maj": 12,
+         "Min": 8
+        }
+       },
+       "uid": "keeper0"
+      },
+      "keeper1": {
+       "changeTime": "<time>",
+       "generation": "<generation>",
+       "spec": {},
+       "status": {
+        "bootUUID": "<boot-uuid>",
+        "healthy": true,
+        "lastHealthyTime": "<time>",
+        "postgresBinaryVersion": {
+         "Maj": 12,
+         "Min": 8
+        }
+       },
+       "uid": "keeper1"
+      }
+     },
+     "proxy": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {
+       "enabledProxies": [
+        "<proxy:0>"
+       ],
+       "masterDbUid": "<db:keeper0>"
+      },
+      "status": {}
+     }
+    },
+    "keepers/info/keeper0": {
+     "bootUUID": "<boot-uuid>",
+     "clusterUID": "<cluster-uid>",
+     "infoUID": "<uid>",
+     "postgresBinaryVersion": {
+      "Maj": 12,
+      "Min": 8
+     },
+     "postgresState": {
+      "generation": "<generation>",
+      "healthy": true,
+      "listenAddress": "<address:keeper0>",
+      "olderWalFile": "<wal-file>",
+      "pgParameters": {
+       "datestyle": "iso, mdy",
+       "default_text_search_config": "pg_catalog.english",
+       "dynamic_shared_memory_type": "posix",
+       "lc_messages": "en_US.utf8",
+       "lc_monetary": "en_US.utf8",
+       "lc_numeric": "en_US.utf8",
+       "lc_time": "en_US.utf8",
+       "log_timezone": "Etc/UTC",
+       "max_connections": "100",
+       "max_wal_size": "1GB",
+       "min_wal_size": "80MB",
+       "shared_buffers": "128MB",
+       "timezone": "Etc/UTC",
+       "wal_level": "replica"
+      },
+      "port": "<port>",
+      "synchronousStandbys": [],
+      "systemID": "<system-id>",
+      "timelineID": 1,
+      "uid": "<db:keeper0>",
+      "xLogPos": "<wal-position>"
+     },
+     "uid": "keeper0"
+    },
+    "keepers/info/keeper1": {
+     "bootUUID": "<boot-uuid>",
+     "clusterUID": "<cluster-uid>",
+     "infoUID": "<uid>",
+     "postgresBinaryVersion": {
+      "Maj": 12,
+      "Min": 8
+     },
+     "postgresState": {
+      "generation": "<generation>",
+      "healthy": true,
+      "listenAddress": "<address:keeper1>",
+      "olderWalFile": "<wal-file>",
+      "pgParameters": {
+       "datestyle": "iso, mdy",
+       "default_text_search_config": "pg_catalog.english",
+       "dynamic_shared_memory_type": "posix",
+       "lc_messages": "en_US.utf8",
+       "lc_monetary": "en_US.utf8",
+       "lc_numeric": "en_US.utf8",
+       "lc_time": "en_US.utf8",
+       "log_timezone": "Etc/UTC",
+       "max_connections": "100",
+       "max_wal_size": "1GB",
+       "min_wal_size": "80MB",
+       "shared_buffers": "128MB",
+       "timezone": "Etc/UTC",
+       "wal_level": "replica"
+      },
+      "port": "<port>",
+      "synchronousStandbys": [],
+      "systemID": "<system-id>",
+      "timelineID": 1,
+      "uid": "<db:keeper1>",
+      "xLogPos": "<wal-position>"
+     },
+     "uid": "keeper1"
+    },
+    "proxies/info/<proxy:0>": {
+     "Generation": "<generation>",
+     "ProxyTimeout": 4000000000,
+     "UID": "<proxy:0>",
+     "infoUID": "<uid>"
+    },
+    "sentinel-leader": "<sentinel:leader>",
+    "sentinels/info/<sentinel:leader>": {
+     "UID": "<sentinel:leader>"
+    }
+   }
+  },
+  "rows": {
+   "value": [
+    1,
+    2
+   ]
+  },
+  "status": {
+   "value": [
+    [
+     "keeper0",
+     false
+    ],
+    [
+     "keeper1",
+     true
+    ]
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "etcd",
+ "target": "local"
+}

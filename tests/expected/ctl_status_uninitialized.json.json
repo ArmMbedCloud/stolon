@@ -1,0 +1,18 @@
+{
+ "case": "ctl_status_uninitialized",
+ "observations": {
+  "status": {
+   "discrepancy": "D-003",
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "{}"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "json",
+ "target": "local"
+}

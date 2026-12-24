@@ -1,0 +1,17 @@
+{
+ "case": "ctl_update_rejects",
+ "observations": {
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Cannot update cluster spec: invalid cluster spec: sleepInterval must be positive"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "invalid",
+ "target": "local"
+}

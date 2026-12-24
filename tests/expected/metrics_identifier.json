@@ -1,0 +1,41 @@
+{
+ "case": "metrics_identifier",
+ "observations": {
+  "keeper": {
+   "value": [
+    [
+     {
+      "cluster_name": "<cluster>",
+      "component": "keeper"
+     },
+     1.0
+    ]
+   ]
+  },
+  "proxy": {
+   "value": [
+    [
+     {
+      "cluster_name": "<cluster>",
+      "component": "proxy"
+     },
+     1.0
+    ]
+   ]
+  },
+  "sentinel": {
+   "value": [
+    [
+     {
+      "cluster_name": "<cluster>",
+      "component": "sentinel"
+     },
+     1.0
+    ]
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

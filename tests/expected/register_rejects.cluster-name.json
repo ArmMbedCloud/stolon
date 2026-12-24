@@ -1,0 +1,16 @@
+{
+ "case": "register_rejects",
+ "observations": {
+  "refusal": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cluster name required"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "cluster-name",
+ "target": "local"
+}

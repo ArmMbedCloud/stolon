@@ -1,0 +1,46 @@
+{
+ "case": "ctl_spec_defaults",
+ "observations": {
+  "defaults": {
+   "raw": "{\n\t\"sleepInterval\": \"5s\",\n\t\"requestTimeout\": \"10s\",\n\t\"convergenceTimeout\": \"30s\",\n\t\"initTimeout\": \"5m0s\",\n\t\"syncTimeout\": \"0s\",\n\t\"dbWaitReadyTimeout\": \"1m0s\",\n\t\"failInterval\": \"20s\",\n\t\"deadKeeperRemovalInterval\": \"48h0m0s\",\n\t\"proxyCheckInterval\": \"5s\",\n\t\"proxyTimeout\": \"15s\",\n\t\"maxStandbys\": 20,\n\t\"maxStandbysPerSender\": 3,\n\t\"maxStandbyLag\": 1232896,\n\t\"synchronousReplication\": false,\n\t\"minSynchronousStandbys\": 1,\n\t\"maxSynchronousStandbys\": 1,\n\t\"additionalWalSenders\": 5,\n\t\"additionalMasterReplicationSlots\": null,\n\t\"usePgrewind\": false,\n\t\"initMode\": \"new\",\n\t\"mergePgParameters\": true,\n\t\"role\": \"master\",\n\t\"newConfig\": null,\n\t\"pitrConfig\": null,\n\t\"existingConfig\": null,\n\t\"standbyConfig\": null,\n\t\"defaultSUReplAccessMode\": \"all\",\n\t\"pgParameters\": null,\n\t\"pgHBA\": null,\n\t\"automaticPgRestart\": false\n}\n",
+   "value": {
+    "additionalMasterReplicationSlots": null,
+    "additionalWalSenders": 5,
+    "automaticPgRestart": false,
+    "convergenceTimeout": "30s",
+    "dbWaitReadyTimeout": "1m0s",
+    "deadKeeperRemovalInterval": "48h0m0s",
+    "defaultSUReplAccessMode": "all",
+    "existingConfig": null,
+    "failInterval": "20s",
+    "initMode": "new",
+    "initTimeout": "5m0s",
+    "maxStandbys": 20,
+    "maxStandbysPerSender": 3,
+    "maxSynchronousStandbys": 1,
+    "mergePgParameters": true,
+    "minSynchronousStandbys": 1,
+    "newConfig": null,
+    "pgHBA": null,
+    "pgParameters": null,
+    "pitrConfig": null,
+    "proxyCheckInterval": "5s",
+    "proxyTimeout": "15s",
+    "requestTimeout": "10s",
+    "role": "master",
+    "sleepInterval": "5s",
+    "standbyConfig": null,
+    "syncTimeout": "0s",
+    "synchronousReplication": false,
+    "usePgrewind": false
+   }
+  },
+  "maxStandbyLag": {
+   "discrepancy": "D-004",
+   "value": 1232896
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

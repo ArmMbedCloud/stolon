@@ -1,0 +1,20 @@
+{
+ "case": "keeper_init_pitr_target",
+ "observations": {
+  "rows": {
+   "value": [
+    1,
+    2
+   ]
+  },
+  "signal files": {
+   "discrepancy": "D-018",
+   "value": [
+    "recovery.signal"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

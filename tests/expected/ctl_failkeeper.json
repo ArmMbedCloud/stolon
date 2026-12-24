@@ -1,0 +1,15 @@
+{
+ "case": "ctl_failkeeper",
+ "observations": {
+  "failkeeper": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

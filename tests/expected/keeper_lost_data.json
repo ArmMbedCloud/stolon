@@ -1,0 +1,20 @@
+{
+ "case": "keeper_lost_data",
+ "observations": {
+  "returned as": {
+   "value": {
+    "recovery": [
+     [
+      true
+     ]
+    ],
+    "rows": [
+     1
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,17 @@
+{
+ "case": "ctl_init_rejects",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot read file: <detail>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "missing-file",
+ "target": "local"
+}

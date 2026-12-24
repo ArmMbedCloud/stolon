@@ -1,0 +1,28 @@
+{
+ "case": "spec_rejects",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "invalid cluster spec: proxyCheckInterval must be positive"
+    ],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  },
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Cannot update cluster spec: invalid cluster spec: proxyCheckInterval must be positive"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "proxyCheckInterval negative",
+ "target": "local"
+}

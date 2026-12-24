@@ -1,0 +1,21 @@
+{
+ "case": "sentinel_standby_cluster_failover",
+ "observations": {
+  "new head": {
+   "value": {
+    "recovery": [
+     [
+      true
+     ]
+    ],
+    "rows": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,45 @@
+{
+ "case": "ctl_init_default",
+ "observations": {
+  "clusterdata": {
+   "value": {
+    "changeTime": "<zero-time>",
+    "cluster": {
+     "changeTime": "<time>",
+     "generation": "<generation>",
+     "spec": {
+      "additionalMasterReplicationSlots": null,
+      "additionalWalSenders": null,
+      "automaticPgRestart": null,
+      "initMode": "new",
+      "pgHBA": null
+     },
+     "status": {
+      "phase": "initializing"
+     },
+     "uid": "<cluster-uid>"
+    },
+    "dbs": {},
+    "formatVersion": 1,
+    "keepers": {},
+    "proxy": {
+     "changeTime": "<zero-time>",
+     "spec": {},
+     "status": {}
+    }
+   }
+  },
+  "init": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

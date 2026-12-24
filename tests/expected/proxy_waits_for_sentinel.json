@@ -1,0 +1,14 @@
+{
+ "case": "proxy_waits_for_sentinel",
+ "observations": {
+  "with sentinel": {
+   "value": 1
+  },
+  "without sentinel": {
+   "value": "closed"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

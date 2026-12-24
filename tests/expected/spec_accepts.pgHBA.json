@@ -1,0 +1,17 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "pgHBA": [
+     "host all all 0.0.0.0/0 md5",
+     "not a rule"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "pgHBA",
+ "target": "local"
+}

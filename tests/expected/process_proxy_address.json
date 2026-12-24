@@ -1,0 +1,21 @@
+{
+ "case": "process_proxy_address",
+ "observations": {
+  "port in use": {
+   "value": {
+    "address in message": true,
+    "running": true
+   }
+  },
+  "unresolvable": {
+   "discrepancy": "D-015",
+   "value": {
+    "address in message": "<nil>",
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

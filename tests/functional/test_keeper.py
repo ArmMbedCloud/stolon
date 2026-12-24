@@ -56,7 +56,8 @@ def never_ready(c, rec, seconds=10):
     while time.monotonic() < end:
         assert not [k for k in c.status()['keepers'] if k['pg_current_generation']]
         time.sleep(1)
-    rec.record('status of the keeper', {k: v for k, v in c.status()['keepers'][0].items() if k in ('listen_address', 'healthy', 'pg_healthy')}, discrepancy='D-018')
+    wait(lambda: not c.status()['keepers'][0]['pg_healthy'], 20, 'the database to count as failed')
+    rec.record('status of the keeper', {k: v for k, v in c.status()['keepers'][0].items() if k in ('healthy', 'pg_healthy')})
     rec.record('phase', c.clusterdata()['cluster']['status']['phase'])
 
 
@@ -77,6 +78,22 @@ def test_keeper_init_new_invalid_locale(cluster, rec):
     wait(lambda: 'invalid locale name' in k.text(), 60, 'initdb to refuse')
     never_ready(cluster, rec)
     assert k.alive()
+
+
+def test_keeper_init_timeout(cluster, rec):
+    # The sentinel gives up a database that does not start within initTimeout, and it may try the same keeper again.
+    cluster.init({'initTimeout': '5s'})
+    cluster.sentinel()
+    cluster.keeper(0, options={'pg-bin-path': '/nonexistent'})
+
+    def database():
+        return [uid for uid, db in (cluster.clusterdata().get('dbs') or {}).items() if db['spec']['role'] == 'master']
+    first = wait(database, 30, 'a database for keeper0')
+    wait(lambda: database() and database() != first, 60, 'another database')
+    rec.record('phase', cluster.clusterdata()['cluster']['status']['phase'])
+    cluster.keeper(1)
+    cluster.wait_healthy(1, 'keeper1')
+    rec.record('phase with a working keeper', cluster.clusterdata()['cluster']['status']['phase'])
 
 
 @pytest.mark.parametrize('merge', [True, False])
@@ -136,7 +153,7 @@ def restore(clusters, rec, target, expected):
     assert rows(k.sql) == expected
     k.sql('INSERT INTO t VALUES (10)')
     left = sorted(p.name for p in (k.data / 'postgres').glob('*.signal'))
-    rec.record('signal files', left)
+    rec.record('signal files', left, discrepancy='D-018' if left else None)
     return c
 
 
@@ -394,6 +411,12 @@ def test_keeper_sync_bounds(cluster, rec):
     wait(lambda: k.sql('SELECT sync_state FROM pg_stat_replication') == [['sync'], ['sync']], 80, 'two synchronous standbys')
     names = show(k, 'synchronous_standby_names')
     rec.record('synchronous_standby_names', {'count': names.split(' ')[0], 'members': sorted(rec.text(x.strip()) for x in names[names.index('(') + 1:-1].split(','))})
+    cluster.patch({'minSynchronousStandbys': 1, 'maxSynchronousStandbys': 1})
+    wait(lambda: k.sql('SELECT sync_state FROM pg_stat_replication ORDER BY 1') == [['async'], ['sync']], 60, 'one synchronous standby')
+    # Either standby can stay.
+    left = rec.text(show(k, 'synchronous_standby_names'))
+    assert left in ('stolon_<db:keeper1>', 'stolon_<db:keeper2>')
+    rec.record('lower bounds', {'names': 1})
 
 
 def test_keeper_restart(cluster, rec):

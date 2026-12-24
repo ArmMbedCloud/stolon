@@ -1,0 +1,17 @@
+{
+ "case": "ctl_failkeeper_rejects",
+ "observations": {
+  "output": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "too many arguments"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "failkeeper keeper0 keeper1",
+ "target": "local"
+}

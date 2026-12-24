@@ -1,0 +1,19 @@
+{
+ "case": "ctl_init_answers_no",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "WARNING: The current cluster data will be removed",
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec.",
+     "Are you sure you want to continue? [yes/no] exiting"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

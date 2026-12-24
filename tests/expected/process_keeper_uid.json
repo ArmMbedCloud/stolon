@@ -1,0 +1,24 @@
+{
+ "case": "process_keeper_uid",
+ "observations": {
+  "different": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: saved uid \"keeper1\" differs from configuration uid: \"keeper2\""
+    ]
+   }
+  },
+  "invalid": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: keeper uid \"Keeper-0\" not valid. It can contain only lower-case letters, numbers and the underscore character"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

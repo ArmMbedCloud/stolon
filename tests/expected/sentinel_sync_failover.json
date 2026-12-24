@@ -1,0 +1,11 @@
+{
+ "case": "sentinel_sync_failover",
+ "observations": {
+  "elected the synchronous standby": {
+   "value": true
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,19 @@
+{
+ "case": "spec_rejects",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "invalid cluster spec: existingConfig.keeperUID undefined"
+    ],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "existing without keeper",
+ "target": "local"
+}

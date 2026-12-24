@@ -1,0 +1,17 @@
+{
+ "case": "keeper_wal_level",
+ "observations": {
+  "wal_level": {
+   "value": {
+    "logical": "logical",
+    "minimal": "replica",
+    "nonsense": "replica",
+    "replica": "replica",
+    "unset": "replica"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

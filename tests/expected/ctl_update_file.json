@@ -1,0 +1,22 @@
+{
+ "case": "ctl_update_file",
+ "observations": {
+  "file": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  },
+  "stdin": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

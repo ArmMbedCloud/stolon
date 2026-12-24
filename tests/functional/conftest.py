@@ -1,5 +1,6 @@
 import os
 import pathlib
+import re
 
 import pytest
 
@@ -13,6 +14,11 @@ LOGS = pathlib.Path(os.environ.get('RESULTS_DIR', ROOT / 'tests/results')) / 'lo
 @pytest.fixture(scope='session')
 def target():
     return Target()
+
+
+def pytest_make_parametrize_id(val):
+    """Ids without spaces: a test runner that lists node ids one per line can use them."""
+    return re.sub(r'[^\w.-]+', '_', val) if isinstance(val, str) else None
 
 
 def pytest_collection_modifyitems(items):

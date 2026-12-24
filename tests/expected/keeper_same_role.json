@@ -1,0 +1,17 @@
+{
+ "case": "keeper_same_role",
+ "observations": {
+  "roles": {
+   "value": [
+    [
+     "stolon",
+     true,
+     true
+    ]
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,14 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "usePgrewind": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "usePgrewind",
+ "target": "local"
+}

@@ -1,0 +1,22 @@
+{
+ "case": "keeper_sync_bounds",
+ "observations": {
+  "lower bounds": {
+   "value": {
+    "names": 1
+   }
+  },
+  "synchronous_standby_names": {
+   "value": {
+    "count": "2",
+    "members": [
+     "stolon_<db:keeper1>",
+     "stolon_<db:keeper2>"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

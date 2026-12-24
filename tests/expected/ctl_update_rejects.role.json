@@ -1,0 +1,17 @@
+{
+ "case": "ctl_update_rejects",
+ "observations": {
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Cannot update cluster spec: cannot change cluster init mode"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "role",
+ "target": "local"
+}

@@ -1,0 +1,12 @@
+{
+ "case": "process_signals",
+ "observations": {
+  "exit": {
+   "discrepancy": "D-012",
+   "value": "SIGINT"
+  }
+ },
+ "outcome": "passed",
+ "params": "SIGINT-proxy",
+ "target": "local"
+}

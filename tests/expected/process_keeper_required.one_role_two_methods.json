@@ -1,0 +1,16 @@
+{
+ "case": "process_keeper_required",
+ "observations": {
+  "one role, two methods": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: do not support different auth methods when utilizing superuser for replication."
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "one role, two methods",
+ "target": "local"
+}

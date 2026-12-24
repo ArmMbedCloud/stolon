@@ -1,0 +1,16 @@
+{
+ "case": "process_sentinel_initial_spec_rejects",
+ "observations": {
+  "malformed": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: cannot create sentinel: cannot parse provided initial cluster config: <detail>"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "malformed",
+ "target": "local"
+}

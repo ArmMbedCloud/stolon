@@ -1,0 +1,17 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "pgParameters": {
+     "listen_addresses": "ignored",
+     "log_line_prefix": "it's %m"
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "pgParameters",
+ "target": "local"
+}

@@ -1,0 +1,17 @@
+{
+ "case": "ctl_store_endpoints",
+ "observations": {
+  "spec": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot create kv store: endpoints scheme must be http or https"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "bad-scheme-consul",
+ "target": "local"
+}

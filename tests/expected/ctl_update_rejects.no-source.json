@@ -1,0 +1,17 @@
+{
+ "case": "ctl_update_rejects",
+ "observations": {
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "no cluster spec provided as argument and no file provided (--file/-f option)"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no-source",
+ "target": "local"
+}

@@ -1,0 +1,14 @@
+{
+ "case": "keeper_init_timeout",
+ "observations": {
+  "phase": {
+   "value": "initializing"
+  },
+  "phase with a working keeper": {
+   "value": "normal"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

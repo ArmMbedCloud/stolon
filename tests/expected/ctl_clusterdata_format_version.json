@@ -1,0 +1,45 @@
+{
+ "case": "ctl_clusterdata_format_version",
+ "observations": {
+  "spec": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "unsupported cluster data format version 99"
+    ],
+    "stdout": []
+   }
+  },
+  "status": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "unsupported cluster data format version 99"
+    ],
+    "stdout": []
+   }
+  },
+  "update --patch {}": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "unsupported cluster data format version 99"
+    ],
+    "stdout": []
+   }
+  },
+  "write": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "WARNING: The current cluster data will be removed",
+     "successfully wrote cluster data into the new store"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

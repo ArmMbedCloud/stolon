@@ -1,0 +1,18 @@
+{
+ "case": "ctl_status_uninitialized",
+ "observations": {
+  "status": {
+   "discrepancy": "D-002",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "nil cluster data: <nil>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "text",
+ "target": "local"
+}

@@ -1,0 +1,17 @@
+{
+ "case": "ctl_environment_invalid",
+ "observations": {
+  "output": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: invalid value \"maybe\" for STOLONCTL_STORE_SKIP_TLS_VERIFY: <detail>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

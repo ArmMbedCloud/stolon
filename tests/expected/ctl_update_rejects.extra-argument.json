@@ -1,0 +1,17 @@
+{
+ "case": "ctl_update_rejects",
+ "observations": {
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "too many arguments"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "extra-argument",
+ "target": "local"
+}

@@ -1,0 +1,18 @@
+{
+ "case": "sentinel_lag_limit",
+ "observations": {
+  "lagging standby": {
+   "value": "not elected"
+  },
+  "rows": {
+   "value": [
+    [
+     20000
+    ]
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,18 @@
+{
+ "case": "ctl_uninitialized",
+ "observations": {
+  "output": {
+   "discrepancy": "D-002",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot get cluster data: nil cluster data: <nil>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "removekeeper keeper0",
+ "target": "local"
+}

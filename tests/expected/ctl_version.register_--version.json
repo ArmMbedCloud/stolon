@@ -1,0 +1,17 @@
+{
+ "case": "ctl_version",
+ "observations": {
+  "version": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "register version v0.16.0"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "register --version",
+ "target": "local"
+}

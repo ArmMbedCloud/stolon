@@ -1,0 +1,15 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "maxSynchronousStandbys": 65535,
+    "minSynchronousStandbys": 1
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "synchronous standbys high",
+ "target": "local"
+}

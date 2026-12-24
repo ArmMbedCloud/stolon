@@ -1,0 +1,25 @@
+{
+ "case": "register_follows_change",
+ "observations": {
+  "after the failure": {
+   "value": {
+    "<address:keeper1>": [
+     "master"
+    ]
+   }
+  },
+  "after the return": {
+   "value": {
+    "<address:keeper0>": [
+     "slave"
+    ],
+    "<address:keeper1>": [
+     "master"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

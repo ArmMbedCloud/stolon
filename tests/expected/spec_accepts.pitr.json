@@ -1,0 +1,27 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "pitr",
+    "pitrConfig": {
+     "archiveRecoverySettings": {
+      "restoreCommand": "cp /archive/%f %p"
+     },
+     "dataRestoreCommand": "cp -r /backup %d; echo 100%%",
+     "recoveryTargetSettings": {
+      "recoveryTarget": "immediate",
+      "recoveryTargetLsn": "0/1",
+      "recoveryTargetName": "n",
+      "recoveryTargetTime": "2026-01-01 00:00:00",
+      "recoveryTargetTimeline": "latest",
+      "recoveryTargetXid": "1"
+     }
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "pitr",
+ "target": "local"
+}

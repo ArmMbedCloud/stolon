@@ -1,0 +1,35 @@
+{
+ "case": "ctl_store_options",
+ "observations": {
+  "init --yes": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "wrong kubernetes resource kind: \"secret\""
+    ],
+    "stdout": []
+   }
+  },
+  "register": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "wrong kubernetes resource kind: \"secret\""
+    ],
+    "stdout": []
+   }
+  },
+  "status": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "wrong kubernetes resource kind: \"secret\""
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "wrong-resource-kind",
+ "target": "local"
+}

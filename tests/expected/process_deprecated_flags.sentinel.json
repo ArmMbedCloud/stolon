@@ -1,0 +1,16 @@
+{
+ "case": "process_deprecated_flags",
+ "observations": {
+  "--debug": {
+   "value": {
+    "debug log": true,
+    "notice": [
+     "Flag --debug has been deprecated, use --log-level=debug instead"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "sentinel",
+ "target": "local"
+}

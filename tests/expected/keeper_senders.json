@@ -1,0 +1,14 @@
+{
+ "case": "keeper_senders",
+ "observations": {
+  "settings": {
+   "value": {
+    "max_replication_slots": "6",
+    "max_wal_senders": "23"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

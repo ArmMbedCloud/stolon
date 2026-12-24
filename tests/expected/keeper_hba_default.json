@@ -1,0 +1,20 @@
+{
+ "case": "keeper_hba_default",
+ "observations": {
+  "pg_hba.conf": {
+   "value": [
+    "local postgres stolon md5",
+    "local replication repluser md5",
+    "host all stolon 0.0.0.0/0 md5",
+    "host all stolon ::0/0 md5",
+    "host replication repluser 0.0.0.0/0 md5",
+    "host replication repluser ::0/0 md5",
+    "host all all 0.0.0.0/0 md5",
+    "host all all ::0/0 md5"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

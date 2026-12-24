@@ -1,0 +1,35 @@
+{
+ "case": "ctl_clusterdata_write",
+ "observations": {
+  "dash": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "successfully wrote cluster data into the new store"
+    ]
+   }
+  },
+  "file": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "successfully wrote cluster data into the new store"
+    ]
+   }
+  },
+  "stdin": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "successfully wrote cluster data into the new store"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

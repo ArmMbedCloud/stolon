@@ -1,0 +1,57 @@
+{
+ "case": "process_store_options",
+ "observations": {
+  "mixed schemes": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: cannot create keeper: cannot create store: cannot create kv store: all the endpoints must have the same scheme"
+    ]
+   }
+  },
+  "no backend": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: store backend type required"
+    ]
+   }
+  },
+  "no cluster name": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: cluster name required"
+    ]
+   }
+  },
+  "no resource kind": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: unspecified kubernetes resource kind"
+    ]
+   }
+  },
+  "unknown backend": {
+   "discrepancy": "D-006",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: Unknown store backend: \"zookeeper\""
+    ]
+   }
+  },
+  "wrong resource kind": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: wrong kubernetes resource kind: \"secret\""
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "keeper",
+ "target": "local"
+}

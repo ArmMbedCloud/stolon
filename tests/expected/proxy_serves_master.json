@@ -1,0 +1,23 @@
+{
+ "case": "proxy_serves_master",
+ "observations": {
+  "session": {
+   "value": {
+    "keeper": "keeper0",
+    "recovery": [
+     [
+      false
+     ]
+    ],
+    "rows": [
+     [
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

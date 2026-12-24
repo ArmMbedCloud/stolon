@@ -1,0 +1,15 @@
+{
+ "case": "sentinel_initial_election",
+ "observations": {
+  "roles": {
+   "value": [
+    "master",
+    "standby",
+    "standby"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

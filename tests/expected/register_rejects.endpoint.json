@@ -1,0 +1,16 @@
+{
+ "case": "register_rejects",
+ "observations": {
+  "refusal": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "consul does not support multiple endpoints: http://a:1,https://b:2"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "endpoint",
+ "target": "local"
+}

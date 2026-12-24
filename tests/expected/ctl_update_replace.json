@@ -1,0 +1,31 @@
+{
+ "case": "ctl_update_replace",
+ "observations": {
+  "documented example": {
+   "discrepancy": "D-005",
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Cannot update cluster spec: invalid cluster spec: initMode undefined"
+    ],
+    "stdout": []
+   }
+  },
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "sleepInterval": "7s"
+   }
+  },
+  "update": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

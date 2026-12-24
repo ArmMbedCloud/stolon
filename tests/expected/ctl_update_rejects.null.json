@@ -1,0 +1,19 @@
+{
+ "case": "ctl_update_rejects",
+ "observations": {
+  "update": {
+   "discrepancy": "D-001",
+   "value": {
+    "exit": 2,
+    "stderr": [
+     "panic: runtime error: invalid memory address or nil pointer dereference",
+     "<stack trace>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "null",
+ "target": "local"
+}

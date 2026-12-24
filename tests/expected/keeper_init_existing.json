@@ -1,0 +1,17 @@
+{
+ "case": "keeper_init_existing",
+ "observations": {
+  "merged archive_timeout": {
+   "value": "77"
+  },
+  "rows": {
+   "value": [
+    1,
+    2
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

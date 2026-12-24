@@ -1,0 +1,25 @@
+{
+ "case": "stores_outage",
+ "observations": {
+  "after the outage": {
+   "value": {
+    "PostgreSQL restarted": false,
+    "master": "keeper0",
+    "rows": [
+     1,
+     2
+    ]
+   }
+  },
+  "sentinel survives the outage": {
+   "value": true
+  },
+  "status during the outage": {
+   "discrepancy": "D-024",
+   "value": "no answer"
+  }
+ },
+ "outcome": "passed",
+ "params": "etcdv3",
+ "target": "local"
+}

@@ -1,0 +1,15 @@
+{
+ "case": "stores_isolation",
+ "observations": {
+  "maxStandbys": {
+   "value": [
+    null,
+    31,
+    32
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "etcdv3",
+ "target": "local"
+}

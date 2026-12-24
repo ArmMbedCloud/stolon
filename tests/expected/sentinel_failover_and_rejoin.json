@@ -1,0 +1,61 @@
+{
+ "case": "sentinel_failover_and_rejoin",
+ "observations": {
+  "after the failure": {
+   "value": [
+    [
+     "keeper0",
+     false,
+     false
+    ],
+    [
+     "keeper1",
+     true,
+     true
+    ]
+   ]
+  },
+  "after the return": {
+   "value": {
+    "cluster": {
+     "available": true,
+     "master_db_uid": "<db:keeper1>",
+     "master_keeper_uid": "keeper1"
+    },
+    "keepers": [
+     {
+      "healthy": true,
+      "listen_address": "<address:keeper0>:<port>",
+      "pg_current_generation": "<generation>",
+      "pg_healthy": true,
+      "pg_wanted_generation": "<generation>",
+      "uid": "keeper0"
+     },
+     {
+      "healthy": true,
+      "listen_address": "<address:keeper1>:<port>",
+      "pg_current_generation": "<generation>",
+      "pg_healthy": true,
+      "pg_wanted_generation": "<generation>",
+      "uid": "keeper1"
+     }
+    ],
+    "proxies": [
+     {
+      "generation": "<generation>",
+      "uid": "<proxy:0>"
+     }
+    ],
+    "sentinels": [
+     {
+      "leader": true,
+      "uid": "<sentinel:leader>"
+     }
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

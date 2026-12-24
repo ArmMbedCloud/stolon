@@ -1,0 +1,17 @@
+{
+ "case": "ctl_init_rejects",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "too many arguments"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "extra-argument",
+ "target": "local"
+}

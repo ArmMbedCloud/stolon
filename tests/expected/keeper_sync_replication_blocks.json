@@ -1,0 +1,14 @@
+{
+ "case": "keeper_sync_replication_blocks",
+ "observations": {
+  "commit after the standby returned": {
+   "value": "finished"
+  },
+  "commit without a standby": {
+   "value": "waits"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,26 @@
+{
+ "case": "metrics_reload_restart",
+ "observations": {
+  "after the restart": {
+   "value": {
+    "reload": 0.0,
+    "restart": 0.0
+   }
+  },
+  "before": {
+   "value": {
+    "reload": 0.0,
+    "restart": 0.0
+   }
+  },
+  "pending": {
+   "value": {
+    "reload": 0.0,
+    "restart": 1.0
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

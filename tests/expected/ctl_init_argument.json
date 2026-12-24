@@ -1,0 +1,26 @@
+{
+ "case": "ctl_init_argument",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  },
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "maxStandbys": 7,
+    "pgParameters": {
+     "log_min_messages": "info"
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

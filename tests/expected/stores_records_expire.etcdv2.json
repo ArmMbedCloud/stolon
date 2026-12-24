@@ -1,0 +1,22 @@
+{
+ "case": "stores_records_expire",
+ "observations": {
+  "records left": {
+   "value": [
+    "clusterdata"
+   ]
+  },
+  "status": {
+   "value": {
+    "keepers": [
+     "keeper0"
+    ],
+    "proxies": [],
+    "sentinels": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "etcdv2",
+ "target": "local"
+}

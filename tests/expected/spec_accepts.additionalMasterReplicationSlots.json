@@ -1,0 +1,17 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "additionalMasterReplicationSlots": [
+     "a",
+     "slot_01"
+    ],
+    "initMode": "new"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "additionalMasterReplicationSlots",
+ "target": "local"
+}

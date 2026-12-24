@@ -1,0 +1,14 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "maxStandbys": 65535
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "maxStandbys high",
+ "target": "local"
+}

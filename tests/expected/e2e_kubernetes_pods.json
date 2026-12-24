@@ -1,0 +1,289 @@
+{
+ "case": "e2e_kubernetes_pods",
+ "observations": {
+  "metrics of stolon-keeper": {
+   "value": [
+    "stolon_cluster_identifier",
+    "stolon_keeper_clusterdata_last_valid_update_seconds",
+    "stolon_keeper_last_sync_success_seconds",
+    "stolon_keeper_local_role",
+    "stolon_keeper_needs_reload",
+    "stolon_keeper_needs_restart",
+    "stolon_keeper_shutdown_seconds",
+    "stolon_keeper_sleep_interval",
+    "stolon_keeper_target_role"
+   ]
+  },
+  "metrics of stolon-proxy": {
+   "value": [
+    "stolon_cluster_identifier"
+   ]
+  },
+  "metrics of stolon-sentinel": {
+   "value": [
+    "stolon_cluster_identifier",
+    "stolon_sentinel_is_leader",
+    "stolon_sentinel_last_cluster_check_success_seconds",
+    "stolon_sentinel_leader_count"
+   ]
+  },
+  "rows": {
+   "value": [
+    1,
+    2
+   ]
+  },
+  "shape of clusterdata": {
+   "value": {
+    "changeTime": "string",
+    "cluster": {
+     "changeTime": "string",
+     "generation": "number",
+     "spec": {
+      "additionalMasterReplicationSlots": "null",
+      "additionalWalSenders": "null",
+      "automaticPgRestart": "boolean",
+      "failInterval": "string",
+      "initMode": "string",
+      "pgHBA": "null",
+      "pgParameters": {
+       "datestyle": "string",
+       "default_text_search_config": "string",
+       "dynamic_shared_memory_type": "string",
+       "lc_messages": "string",
+       "lc_monetary": "string",
+       "lc_numeric": "string",
+       "lc_time": "string",
+       "log_statement": "string",
+       "log_timezone": "string",
+       "max_connections": "string",
+       "max_wal_size": "string",
+       "min_wal_size": "string",
+       "shared_buffers": "string",
+       "timezone": "string",
+       "wal_level": "string"
+      },
+      "proxyCheckInterval": "string",
+      "proxyTimeout": "string",
+      "requestTimeout": "string",
+      "sleepInterval": "string",
+      "usePgrewind": "boolean"
+     },
+     "status": {
+      "master": "string",
+      "phase": "string"
+     },
+     "uid": "string"
+    },
+    "dbs": {
+     "<db>": {
+      "changeTime": "string",
+      "generation": "number",
+      "spec": {
+       "additionalReplicationSlots": "null",
+       "additionalWalSenders": "number",
+       "externalSynchronousStandbys": "null",
+       "followers": [],
+       "initMode": "string",
+       "keeperUID": "string",
+       "maxStandbys": "number",
+       "pgHBA": "null",
+       "pgParameters": {
+        "datestyle": "string",
+        "default_text_search_config": "string",
+        "dynamic_shared_memory_type": "string",
+        "lc_messages": "string",
+        "lc_monetary": "string",
+        "lc_numeric": "string",
+        "lc_time": "string",
+        "log_statement": "string",
+        "log_timezone": "string",
+        "max_connections": "string",
+        "max_wal_size": "string",
+        "min_wal_size": "string",
+        "shared_buffers": "string",
+        "timezone": "string",
+        "wal_level": "string"
+       },
+       "requestTimeout": "string",
+       "role": "string",
+       "synchronousStandbys": "null",
+       "usePgrewind": "boolean"
+      },
+      "status": {
+       "currentGeneration": "number",
+       "healthy": "boolean",
+       "listenAddress": "string",
+       "olderWalFile": "string",
+       "pgParameters": {
+        "datestyle": "string",
+        "default_text_search_config": "string",
+        "dynamic_shared_memory_type": "string",
+        "lc_messages": "string",
+        "lc_monetary": "string",
+        "lc_numeric": "string",
+        "lc_time": "string",
+        "log_statement": "string",
+        "log_timezone": "string",
+        "max_connections": "string",
+        "max_wal_size": "string",
+        "min_wal_size": "string",
+        "shared_buffers": "string",
+        "timezone": "string",
+        "wal_level": "string"
+       },
+       "port": "string",
+       "synchronousStandbys": "null",
+       "systemdID": "string",
+       "timelineID": "number",
+       "xLogPos": "number"
+      },
+      "uid": "string"
+     }
+    },
+    "formatVersion": "number",
+    "keepers": {
+     "<keeper>": {
+      "changeTime": "string",
+      "generation": "number",
+      "spec": {},
+      "status": {
+       "bootUUID": "string",
+       "healthy": "boolean",
+       "lastHealthyTime": "string",
+       "postgresBinaryVersion": {
+        "Maj": "number",
+        "Min": "number"
+       }
+      },
+      "uid": "string"
+     }
+    },
+    "proxy": {
+     "changeTime": "string",
+     "generation": "number",
+     "spec": {
+      "enabledProxies": [
+       "string"
+      ],
+      "masterDbUid": "string"
+     },
+     "status": {}
+    }
+   }
+  },
+  "shape of spec": {
+   "value": {
+    "automaticPgRestart": "boolean",
+    "failInterval": "string",
+    "initMode": "string",
+    "pgParameters": {
+     "datestyle": "string",
+     "default_text_search_config": "string",
+     "dynamic_shared_memory_type": "string",
+     "lc_messages": "string",
+     "lc_monetary": "string",
+     "lc_numeric": "string",
+     "lc_time": "string",
+     "log_statement": "string",
+     "log_timezone": "string",
+     "max_connections": "string",
+     "max_wal_size": "string",
+     "min_wal_size": "string",
+     "shared_buffers": "string",
+     "timezone": "string",
+     "wal_level": "string"
+    },
+    "proxyCheckInterval": "string",
+    "proxyTimeout": "string",
+    "requestTimeout": "string",
+    "sleepInterval": "string",
+    "usePgrewind": "boolean"
+   }
+  },
+  "shape of spec --defaults": {
+   "value": {
+    "additionalMasterReplicationSlots": "null",
+    "additionalWalSenders": "number",
+    "automaticPgRestart": "boolean",
+    "convergenceTimeout": "string",
+    "dbWaitReadyTimeout": "string",
+    "deadKeeperRemovalInterval": "string",
+    "defaultSUReplAccessMode": "string",
+    "existingConfig": "null",
+    "failInterval": "string",
+    "initMode": "string",
+    "initTimeout": "string",
+    "maxStandbyLag": "number",
+    "maxStandbys": "number",
+    "maxStandbysPerSender": "number",
+    "maxSynchronousStandbys": "number",
+    "mergePgParameters": "boolean",
+    "minSynchronousStandbys": "number",
+    "newConfig": "null",
+    "pgHBA": "null",
+    "pgParameters": {
+     "datestyle": "string",
+     "default_text_search_config": "string",
+     "dynamic_shared_memory_type": "string",
+     "lc_messages": "string",
+     "lc_monetary": "string",
+     "lc_numeric": "string",
+     "lc_time": "string",
+     "log_statement": "string",
+     "log_timezone": "string",
+     "max_connections": "string",
+     "max_wal_size": "string",
+     "min_wal_size": "string",
+     "shared_buffers": "string",
+     "timezone": "string",
+     "wal_level": "string"
+    },
+    "pitrConfig": "null",
+    "proxyCheckInterval": "string",
+    "proxyTimeout": "string",
+    "requestTimeout": "string",
+    "role": "string",
+    "sleepInterval": "string",
+    "standbyConfig": "null",
+    "syncTimeout": "string",
+    "synchronousReplication": "boolean",
+    "usePgrewind": "boolean"
+   }
+  },
+  "shape of status": {
+   "value": {
+    "cluster": {
+     "available": "boolean",
+     "master_db_uid": "string",
+     "master_keeper_uid": "string"
+    },
+    "keepers": [
+     {
+      "healthy": "boolean",
+      "listen_address": "string",
+      "pg_current_generation": "number",
+      "pg_healthy": "boolean",
+      "pg_wanted_generation": "number",
+      "uid": "string"
+     }
+    ],
+    "proxies": [
+     {
+      "generation": "number",
+      "uid": "string"
+     }
+    ],
+    "sentinels": [
+     {
+      "leader": "boolean",
+      "uid": "string"
+     }
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

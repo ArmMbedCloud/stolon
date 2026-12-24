@@ -1,0 +1,81 @@
+{
+ "case": "ctl_status_healthy",
+ "observations": {
+  "json": {
+   "raw": "{\n\t\"sentinels\": [\n\t\t{\n\t\t\t\"uid\": \"<sentinel:leader>\",\n\t\t\t\"leader\": true\n\t\t}\n\t],\n\t\"proxies\": [\n\t\t{\n\t\t\t\"uid\": \"<proxy:0>\",\n\t\t\t\"generation\": 3\n\t\t}\n\t],\n\t\"keepers\": [\n\t\t{\n\t\t\t\"uid\": \"keeper0\",\n\t\t\t\"listen_address\": \"<address:keeper0>:<port>\",\n\t\t\t\"healthy\": true,\n\t\t\t\"pg_healthy\": true,\n\t\t\t\"pg_wanted_generation\": 3,\n\t\t\t\"pg_current_generation\": 3\n\t\t},\n\t\t{\n\t\t\t\"uid\": \"keeper1\",\n\t\t\t\"listen_address\": \"<address:keeper1>:<port>\",\n\t\t\t\"healthy\": true,\n\t\t\t\"pg_healthy\": true,\n\t\t\t\"pg_wanted_generation\": 2,\n\t\t\t\"pg_current_generation\": 2\n\t\t}\n\t],\n\t\"cluster\": {\n\t\t\"available\": true,\n\t\t\"master_keeper_uid\": \"keeper0\",\n\t\t\"master_db_uid\": \"<db:keeper0>\"\n\t}\n}\n",
+   "value": {
+    "cluster": {
+     "available": true,
+     "master_db_uid": "<db:keeper0>",
+     "master_keeper_uid": "keeper0"
+    },
+    "keepers": [
+     {
+      "healthy": true,
+      "listen_address": "<address:keeper0>:<port>",
+      "pg_current_generation": "<generation>",
+      "pg_healthy": true,
+      "pg_wanted_generation": "<generation>",
+      "uid": "keeper0"
+     },
+     {
+      "healthy": true,
+      "listen_address": "<address:keeper1>:<port>",
+      "pg_current_generation": "<generation>",
+      "pg_healthy": true,
+      "pg_wanted_generation": "<generation>",
+      "uid": "keeper1"
+     }
+    ],
+    "proxies": [
+     {
+      "generation": "<generation>",
+      "uid": "<proxy:0>"
+     }
+    ],
+    "sentinels": [
+     {
+      "leader": true,
+      "uid": "<sentinel:leader>"
+     }
+    ]
+   }
+  },
+  "text": {
+   "value": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": [
+     "=== Active sentinels ===",
+     "",
+     "ID LEADER",
+     "<sentinel:leader> true",
+     "",
+     "=== Active proxies ===",
+     "",
+     "ID",
+     "<proxy:0>",
+     "",
+     "=== Keepers ===",
+     "",
+     "UID HEALTHY PG LISTENADDRESS PG HEALTHY PG WANTEDGENERATION PG CURRENTGENERATION",
+     "keeper0 true <address:keeper0>:<port> true <generation> <generation>",
+     "keeper1 true <address:keeper1>:<port> true <generation> <generation>",
+     "",
+     "=== Cluster Info ===",
+     "",
+     "Master Keeper: keeper0",
+     "",
+     "===== Keepers/DB tree =====",
+     "",
+     "keeper0 (master)",
+     "└─keeper1",
+     ""
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

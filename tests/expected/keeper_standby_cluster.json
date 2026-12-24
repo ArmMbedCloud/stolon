@@ -1,0 +1,38 @@
+{
+ "case": "keeper_standby_cluster",
+ "observations": {
+  "follows": {
+   "value": [
+    "standby",
+    "external"
+   ]
+  },
+  "promoted": {
+   "value": {
+    "primary": [
+     1,
+     2
+    ],
+    "rows": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "standby": {
+   "value": {
+    "delay": "1ms",
+    "recovery": [
+     [
+      true
+     ]
+    ],
+    "slot": "stolon_remote"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

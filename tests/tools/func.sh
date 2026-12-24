@@ -22,7 +22,7 @@ RESULTS=tests/results
 die() { echo "error: $*" >&2; exit 1; }
 say() { echo "==> $*" >&2; }
 
-REFUSED='Session open refused|error during connect|failed to dial gRPC|failed to list workers|client version .* is too new'
+REFUSED='Session open refused|error during connect|failed to dial gRPC|failed to list workers|client version .* is too new|no active session for'
 # The engine is reached over SSH, and its server refuses sessions past a limit. A refused session never ran the command.
 dk() {
     local err rc try
@@ -45,8 +45,9 @@ runner_in() { # stdin is a file, so a retry reads it again
     DK_STDIN=$file dk exec -i "$PROJECT-${RUNNER:-runner}-1" "$@"
 }
 
+listed() { git ls-files -co --exclude-standard -- "$@" | while read -r f; do [[ ! -e $f ]] || echo "$f"; done; }
 context() { # the files an image build needs, as a tar on stdout: committed or not, never ignored ones
-    git ls-files -co --exclude-standard -- "$@" | COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs -cf - -T - 2>/dev/null
+    listed "$@" | COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs -cf - -T - 2>/dev/null
 }
 build() { # <dockerfile> <target> <tag> <paths> [build args]
     local file=$1 target=$2 tag=$3 paths=$4 ctx; shift 4
@@ -81,7 +82,7 @@ cover_images() {
 sync_suite() { # copy the suite into the runner
     local tmp; tmp=$(mktemp -d)
     mkdir "$tmp/suite"
-    git ls-files -co --exclude-standard -- tests doc/cluster_spec.md | grep -vE '^tests/(integration|expected|reports)/' | COPYFILE_DISABLE=1 tar -cf - -T - | tar -C "$tmp/suite" -xf -
+    listed tests doc/cluster_spec.md | grep -vE '^tests/(integration|expected|reports)/' | COPYFILE_DISABLE=1 tar -cf - -T - | tar -C "$tmp/suite" -xf -
     [[ ! -f $PRIVATE/env.sh ]] || private_files "$tmp/suite"
     COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs -C "$tmp/suite" -cf "$tmp/suite.tar" .
     runner_in "$tmp/suite.tar" sh -c 'rm -rf /suite/* && tar -C /suite -xmf -'
@@ -132,7 +133,7 @@ run_tests() { # [set name for results]
     [[ -z ${K:-} ]] || k="-k \"$K\""
     sync_suite
     runner mkdir -p "${COVERDIR:-/coverage/functional}"
-    detached "cd /suite && rm -rf tests/results && GOCOVERDIR=${COVERDIR:-/coverage/functional} TARGET=$TARGET python3 -m pytest -c tests/pytest.ini -n ${WORKERS:-4} $k $(selection)" || rc=$?
+    detached "cd /suite && rm -rf tests/results && GOCOVERDIR=${COVERDIR:-/coverage/functional} TARGET=$TARGET python3 -m pytest -q -c tests/pytest.ini -n ${WORKERS:-4} $k $(selection)" || rc=$?
     if [[ -n ${CASES:-}${K:-} ]]; then # a partial run replaces only its own results
         local tmp; tmp=$(mktemp -d); fetch /suite/tests/results "$tmp/new"; mkdir -p "$RESULTS/$name"; cp -R "$tmp/new/." "$RESULTS/$name/"; rm -rf "$tmp"
     else
@@ -154,7 +155,7 @@ once() { # run a container to its end; every call can be repeated, so a dropped 
 go_test() { # the go command of the root Dockerfile's toolchain, on this source; paths in its output name this checkout
     local files='tests/stack/go.Dockerfile go.mod go.sum cmd internal' image
     # shellcheck disable=SC2086
-    image=$FUNC_IMAGE_PREFIX/go:$(git ls-files -co --exclude-standard -- $files | sort | xargs cat | cksum | cut -d" " -f1)
+    image=$FUNC_IMAGE_PREFIX/go:$(listed $files | sort | xargs cat | cksum | cut -d" " -f1)
     dk image inspect "$image" >/dev/null 2>&1 || build tests/stack/go.Dockerfile '' "$image" "$files"
     once "$image" go "$@" | sed "s|/src/|$ROOT/|g"
 }
@@ -174,14 +175,21 @@ pytest_in_runner() { # pytest arguments with paths relative to tests/; the JUnit
     return $rc
 }
 
+cover_report() { # <set>[,<set>...] <directory here>
+    local tmp; tmp=$(mktemp)
+    dk run --rm -v "${PROJECT}_coverage:/coverage:ro" "$FUNC_IMAGE_PREFIX/covertools:local" "$1" >"$tmp"
+    rm -rf "$2"; mkdir -p "$2"; tar -C "$2" -xf "$tmp"; rm -f "$tmp"
+    cat "$2/packages.txt"; tail -1 "$2/functions.txt"
+}
+
 # shellcheck source=/dev/null
 [[ ! -f $PRIVATE/env.sh ]] || source "$PRIVATE/env.sh"
 
 main() { # a function, so that an edit of this file cannot reach a run in progress
-local cmd=${1:-} tmp rc args bin out
+local cmd=${1:-} tmp rc args bin
 [[ $# -eq 0 ]] || shift
 case $cmd in
-    up | down | images) "$cmd" ;;
+    up | down | images | cover_images) "$cmd" ;;
     ready) sync_suite; runner python3 -m tests.functional.harness.ready ;;
     sync) sync_suite ;;
     exec) runner "$@" ;;
@@ -222,11 +230,9 @@ case $cmd in
         export RUNNER=runner-cover COVERDIR=/coverage/${COVERSET:-functional}
         runner rm -rf "$COVERDIR"
         rc=0; run_tests coverage || rc=$?
-        out=tests/reports/coverage${COVERSET:+-$COVERSET}; tmp=$(mktemp)
-        dk run --rm -v "${PROJECT}_coverage:/coverage:ro" "$FUNC_IMAGE_PREFIX/covertools:local" "${COVERSET:-functional}" >"$tmp"
-        rm -rf "$out"; mkdir -p "$out"; tar -C "$out" -xf "$tmp"; rm -f "$tmp"
-        cat "$out/packages.txt"; tail -1 "$out/functions.txt"
+        cover_report "${COVERSET:-functional}" "tests/reports/coverage${COVERSET:+-$COVERSET}"
         exit $rc ;;
+    coverage-report) cover_report "$@" ;; # <set>[,<set>...] <directory>: the merged report of earlier runs
     *) die "unknown command '$cmd'" ;;
 esac
 }

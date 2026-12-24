@@ -1,0 +1,17 @@
+{
+ "case": "ctl_update_rejects",
+ "observations": {
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot read file: <detail>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "missing-file",
+ "target": "local"
+}

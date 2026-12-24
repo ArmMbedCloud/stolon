@@ -1,0 +1,28 @@
+{
+ "case": "spec_rejects",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "invalid cluster spec: minSynchronousStandbys must be at least 1"
+    ],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  },
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Cannot update cluster spec: invalid cluster spec: minSynchronousStandbys must be at least 1"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "minSynchronousStandbys zero",
+ "target": "local"
+}

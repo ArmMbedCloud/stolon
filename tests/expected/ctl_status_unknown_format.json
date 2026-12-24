@@ -1,0 +1,17 @@
+{
+ "case": "ctl_status_unknown_format",
+ "observations": {
+  "status": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "unrecognised output format yaml"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

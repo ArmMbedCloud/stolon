@@ -1,0 +1,14 @@
+{
+ "case": "keeper_sync_replication",
+ "observations": {
+  "off": {
+   "value": ""
+  },
+  "on": {
+   "value": "stolon_<db:keeper1>"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

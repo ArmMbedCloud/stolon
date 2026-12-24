@@ -1,0 +1,13 @@
+{
+ "case": "keeper_merge_parameters",
+ "observations": {
+  "pgParameters": {
+   "value": {
+    "log_min_messages": "info"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "False",
+ "target": "local"
+}

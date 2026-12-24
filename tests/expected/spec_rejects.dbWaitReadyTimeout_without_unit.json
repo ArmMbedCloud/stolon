@@ -1,0 +1,28 @@
+{
+ "case": "spec_rejects",
+ "observations": {
+  "init": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "failed to unmarshal cluster spec: <detail>"
+    ],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  },
+  "update": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "failed to patch cluster spec: <detail>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "dbWaitReadyTimeout without unit",
+ "target": "local"
+}

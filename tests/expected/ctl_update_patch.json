@@ -1,0 +1,30 @@
+{
+ "case": "ctl_update_patch",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "maxStandbys": 7,
+    "pgHBA": [
+     "host all all all md5"
+    ],
+    "pgParameters": {
+     "a": "1",
+     "b": "3",
+     "c": "4"
+    },
+    "sleepInterval": "7s"
+   }
+  },
+  "update": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

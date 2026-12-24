@@ -1,0 +1,58 @@
+{
+ "case": "metrics_role_change",
+ "observations": {
+  "after": {
+   "value": {
+    "keeper1": [
+     {
+      "master": 1.0,
+      "standby": 0.0,
+      "undefined": 0.0
+     },
+     {
+      "master": 1.0,
+      "standby": 0.0,
+      "undefined": 0.0
+     }
+    ]
+   }
+  },
+  "before": {
+   "value": {
+    "keeper0": [
+     {
+      "master": 1.0,
+      "standby": 0.0,
+      "undefined": 0.0
+     },
+     {
+      "master": 1.0,
+      "standby": 0.0,
+      "undefined": 0.0
+     }
+    ],
+    "keeper1": [
+     {
+      "master": 0.0,
+      "standby": 1.0,
+      "undefined": 0.0
+     },
+     {
+      "master": 0.0,
+      "standby": 1.0,
+      "undefined": 0.0
+     }
+    ]
+   }
+  },
+  "sentinel": {
+   "value": {
+    "is_leader": 1.0,
+    "leader_count": 1.0
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

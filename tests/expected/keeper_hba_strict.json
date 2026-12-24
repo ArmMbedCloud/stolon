@@ -1,0 +1,24 @@
+{
+ "case": "keeper_hba_strict",
+ "observations": {
+  "master": {
+   "value": [
+    "local postgres stolon md5",
+    "local replication repluser md5",
+    "host all stolon <address:keeper0>/32 md5",
+    "host replication repluser <address:keeper0>/32 md5",
+    "host all app 127.0.0.0/8 md5"
+   ]
+  },
+  "standby": {
+   "value": [
+    "local postgres stolon md5",
+    "local replication repluser md5",
+    "host all app 127.0.0.0/8 md5"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

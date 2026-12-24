@@ -1,0 +1,24 @@
+{
+ "case": "process_deprecated_flags",
+ "observations": {
+  "--debug": {
+   "value": {
+    "debug log": true,
+    "notice": [
+     "Flag --debug has been deprecated, use --log-level=debug instead"
+    ]
+   }
+  },
+  "--id=keeper7": {
+   "value": {
+    "debug log": null,
+    "notice": [
+     "Flag --id has been deprecated, please use --uid"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "keeper",
+ "target": "local"
+}

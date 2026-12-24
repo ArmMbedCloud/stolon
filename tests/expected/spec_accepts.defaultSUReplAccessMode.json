@@ -1,0 +1,14 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "defaultSUReplAccessMode": "strict",
+    "initMode": "new"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "defaultSUReplAccessMode",
+ "target": "local"
+}

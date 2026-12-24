@@ -1,0 +1,20 @@
+{
+ "case": "register_tls",
+ "observations": {
+  "certificates": {
+   "value": "registered"
+  },
+  "skip verification": {
+   "value": "registered"
+  },
+  "without certificates": {
+   "value": {
+    "entries": 0,
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

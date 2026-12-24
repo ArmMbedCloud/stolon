@@ -1,0 +1,14 @@
+{
+ "case": "keeper_changed_address",
+ "observations": {
+  "rows on the standby": {
+   "value": [
+    1,
+    2
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,97 @@
+{
+ "case": "ctl_removekeeper",
+ "observations": {
+  "clusterdata": {
+   "value": {
+    "changeTime": "<zero-time>",
+    "cluster": {
+     "changeTime": "<time>",
+     "generation": "<generation>",
+     "spec": {
+      "additionalMasterReplicationSlots": null,
+      "additionalWalSenders": null,
+      "automaticPgRestart": null,
+      "failInterval": "5s",
+      "initMode": "new",
+      "maxStandbys": 5,
+      "pgHBA": null,
+      "proxyCheckInterval": "1s",
+      "proxyTimeout": "4s",
+      "requestTimeout": "5s",
+      "sleepInterval": "1s"
+     },
+     "status": {
+      "currentGeneration": "<generation>",
+      "master": "<db:keeper0>",
+      "phase": "normal"
+     },
+     "uid": "<cluster-uid>"
+    },
+    "dbs": {
+     "<db:keeper0>": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {
+       "additionalReplicationSlots": null,
+       "additionalWalSenders": 5,
+       "externalSynchronousStandbys": null,
+       "followers": [
+        "<db:keeper1>"
+       ],
+       "initMode": "none",
+       "keeperUID": "keeper0",
+       "maxStandbys": 5,
+       "pgHBA": null,
+       "requestTimeout": "10s",
+       "role": "master",
+       "synchronousStandbys": null
+      },
+      "status": {
+       "currentGeneration": "<generation>",
+       "healthy": true,
+       "listenAddress": "192.0.2.0",
+       "port": "5432",
+       "synchronousStandbys": null
+      },
+      "uid": "<db:keeper0>"
+     }
+    },
+    "formatVersion": 1,
+    "keepers": {
+     "keeper0": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {},
+      "status": {
+       "healthy": true,
+       "lastHealthyTime": "<time>",
+       "postgresBinaryVersion": {
+        "Maj": 12,
+        "Min": 8
+       }
+      },
+      "uid": "keeper0"
+     }
+    },
+    "proxy": {
+     "changeTime": "<time>",
+     "generation": "<generation>",
+     "spec": {
+      "masterDbUid": "<db:keeper0>"
+     },
+     "status": {}
+    }
+   }
+  },
+  "removekeeper": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

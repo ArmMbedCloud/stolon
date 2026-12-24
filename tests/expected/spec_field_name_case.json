@@ -1,0 +1,23 @@
+{
+ "case": "spec_field_name_case",
+ "observations": {
+  "spec": {
+   "discrepancy": "D-008",
+   "value": {
+    "initMode": "pitr",
+    "pitrConfig": {
+     "dataRestoreCommand": "true"
+    },
+    "role": "standby",
+    "standbyConfig": {
+     "standbySettings": {
+      "primaryConninfo": "host=h"
+     }
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

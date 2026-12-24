@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Merge the counters under /coverage/<set> and print the report files as a tar stream.
+# Merge the counters under /coverage/<set>[,<set>...] and print the report files as a tar stream.
 set -euo pipefail
-set=$1 out=/tmp/report
+sets=/coverage/${1//,/,/coverage/} out=/tmp/report
 mkdir -p "$out"
 cd /src
-go tool covdata textfmt -i="/coverage/$set" -o /tmp/all.txt
-# The overlay file and the test doubles are outside the scope.
+go tool covdata textfmt -i="$sets" -o /tmp/all.txt
+# The flush file and the test doubles are outside the scope.
 grep -vE '/zz_coverage_flush\.go:|/internal/mock/' /tmp/all.txt > "$out/profile.txt"
 go tool cover -func="$out/profile.txt" > "$out/functions.txt"
 go tool cover -html="$out/profile.txt" -o "$out/coverage.html"

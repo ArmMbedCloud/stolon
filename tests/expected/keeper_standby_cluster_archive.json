@@ -1,0 +1,30 @@
+{
+ "case": "keeper_standby_cluster_archive",
+ "observations": {
+  "promoted": {
+   "value": [
+    1,
+    2,
+    3
+   ]
+  },
+  "standby": {
+   "value": {
+    "primary_conninfo": "",
+    "recovery": [
+     [
+      true
+     ]
+    ],
+    "streams": [
+     [
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

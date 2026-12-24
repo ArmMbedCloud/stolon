@@ -1,0 +1,21 @@
+{
+ "case": "proxy_master_change",
+ "observations": {
+  "old session ended": {
+   "value": true
+  },
+  "rows": {
+   "value": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

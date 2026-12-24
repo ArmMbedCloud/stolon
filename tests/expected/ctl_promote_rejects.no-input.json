@@ -1,0 +1,19 @@
+{
+ "case": "ctl_promote_rejects",
+ "observations": {
+  "promote": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "error reading input: EOF"
+    ],
+    "stdout": [
+     "Are you sure you want to continue? [yes/no] "
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no-input",
+ "target": "local"
+}

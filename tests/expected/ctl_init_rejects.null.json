@@ -1,0 +1,21 @@
+{
+ "case": "ctl_init_rejects",
+ "observations": {
+  "init": {
+   "discrepancy": "D-001",
+   "value": {
+    "exit": 2,
+    "stderr": [
+     "panic: runtime error: invalid memory address or nil pointer dereference",
+     "<stack trace>"
+    ],
+    "stdout": [
+     "WARNING: The databases managed by the keepers will be overwritten depending on the provided cluster spec."
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "null",
+ "target": "local"
+}

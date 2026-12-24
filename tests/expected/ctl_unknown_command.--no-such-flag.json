@@ -1,0 +1,55 @@
+{
+ "case": "ctl_unknown_command",
+ "observations": {
+  "output": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Error: unknown flag: --no-such-flag",
+     "Usage:",
+     "  stolonctl [flags]",
+     "  stolonctl [command]",
+     "",
+     "Available Commands:",
+     "  clusterdata  Manage current cluster data",
+     "  failkeeper   Force keeper as \"temporarily\" failed. The sentinel will compute a new clusterdata considering it as failed and then restore its state to the real one.",
+     "  help         Help about any command",
+     "  init         Initialize a new cluster",
+     "  promote      Promotes a standby cluster to a primary cluster",
+     "  register     Register stolon keepers for service discovery",
+     "  removekeeper Removes keeper from cluster data",
+     "  spec         Retrieve the current cluster specification",
+     "  status       Display the current cluster status",
+     "  update       Update a cluster specification",
+     "  version      Display the version",
+     "",
+     "Flags:",
+     "      --cluster-name string             cluster name",
+     "  -h, --help                            help for stolonctl",
+     "      --kube-context string             name of the kubeconfig context to use",
+     "      --kube-namespace string           name of the kubernetes namespace to use",
+     "      --kube-resource-kind string       the k8s resource kind to be used to store stolon clusterdata and do sentinel leader election (only \"configmap\" is currently supported)",
+     "      --kubeconfig string               path to kubeconfig file. Overrides $KUBECONFIG",
+     "      --log-level string                debug, info (default), warn or error (default \"info\")",
+     "      --metrics-listen-address string   metrics listen address i.e \"0.0.0.0:8080\" (disabled by default)",
+     "      --store-backend string            store backend type (etcdv2/etcd, etcdv3, consul or kubernetes)",
+     "      --store-ca-file string            verify certificates of HTTPS-enabled store servers using this CA bundle",
+     "      --store-cert-file string          certificate file for client identification to the store",
+     "      --store-endpoints string          a comma-delimited list of store endpoints (use https scheme for tls communication) (defaults: http://127.0.0.1:2379 for etcd, http://127.0.0.1:8500 for consul)",
+     "      --store-key string                private key file for client identification to the store",
+     "      --store-prefix string             the store base prefix (default \"stolon/cluster\")",
+     "      --store-skip-tls-verify           skip store certificate verification (insecure!!!)",
+     "      --version                         version for stolonctl",
+     "",
+     "Use \"stolonctl [command] --help\" for more information about a command.",
+     "",
+     "FATAL: unknown flag: --no-such-flag"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "--no-such-flag",
+ "target": "local"
+}

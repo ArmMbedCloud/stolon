@@ -1,0 +1,18 @@
+{
+ "case": "process_keeper_trust",
+ "observations": {
+  "pg_hba.conf": {
+   "value": [
+    "local postgres stolon trust",
+    "local replication repluser trust",
+    "host all stolon 0.0.0.0/0 trust",
+    "host all stolon ::0/0 trust",
+    "host replication repluser 0.0.0.0/0 trust",
+    "host replication repluser ::0/0 trust"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

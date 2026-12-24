@@ -1,0 +1,23 @@
+{
+ "case": "stores_tls",
+ "observations": {
+  "exit codes": {
+   "value": {
+    "another CA": 1,
+    "certificate without key": 1,
+    "client certificate of another CA": 1,
+    "complete": 0,
+    "missing file": 1,
+    "no CA": 1,
+    "no CA, skip": 0,
+    "no client certificate": 1,
+    "nothing": 1,
+    "wrong server name": 1,
+    "wrong server name, skip": 0
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "etcdv3",
+ "target": "local"
+}

@@ -1,0 +1,20 @@
+{
+ "case": "sentinel_force_fail",
+ "observations": {
+  "failkeeper": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": []
+   }
+  },
+  "rows": {
+   "value": [
+    1
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

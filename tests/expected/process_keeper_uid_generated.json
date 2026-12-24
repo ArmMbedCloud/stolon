@@ -1,0 +1,11 @@
+{
+ "case": "process_keeper_uid_generated",
+ "observations": {
+  "format": {
+   "value": true
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

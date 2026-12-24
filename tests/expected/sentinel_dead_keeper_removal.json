@@ -1,0 +1,14 @@
+{
+ "case": "sentinel_dead_keeper_removal",
+ "observations": {
+  "keepers": {
+   "value": {
+    "after the return": 3,
+    "left": 2
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

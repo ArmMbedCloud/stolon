@@ -1,0 +1,23 @@
+{
+ "case": "keeper_slots",
+ "observations": {
+  "changed": {
+   "value": [
+    "foreign_slot",
+    "stolon_<db:keeper1>",
+    "stolon_extra2",
+    "stolon_extra3"
+   ]
+  },
+  "initial": {
+   "value": [
+    "stolon_<db:keeper1>",
+    "stolon_extra1",
+    "stolon_extra2"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

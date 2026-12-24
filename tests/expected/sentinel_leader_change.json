@@ -1,0 +1,14 @@
+{
+ "case": "sentinel_leader_change",
+ "observations": {
+  "leader changed": {
+   "value": {
+    "elections": 1.0,
+    "leaders": 1
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

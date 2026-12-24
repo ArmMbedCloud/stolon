@@ -1,0 +1,11 @@
+{
+ "case": "keeper_parameters_reload",
+ "observations": {
+  "default": {
+   "value": "4MB"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

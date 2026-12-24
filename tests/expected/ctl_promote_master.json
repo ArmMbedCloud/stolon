@@ -1,0 +1,17 @@
+{
+ "case": "ctl_promote_master",
+ "observations": {
+  "promote": {
+   "value": {
+    "exit": 0,
+    "stderr": [
+     "cluster spec role already set to master"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

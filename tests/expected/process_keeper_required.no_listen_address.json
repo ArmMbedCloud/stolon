@@ -1,0 +1,16 @@
+{
+ "case": "process_keeper_required",
+ "observations": {
+  "no listen address": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: --pg-listen-address is required"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no listen address",
+ "target": "local"
+}

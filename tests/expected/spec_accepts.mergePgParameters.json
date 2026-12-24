@@ -1,0 +1,14 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "mergePgParameters": false
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "mergePgParameters",
+ "target": "local"
+}

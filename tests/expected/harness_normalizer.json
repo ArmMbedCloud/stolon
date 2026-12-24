@@ -1,0 +1,11 @@
+{
+ "case": "harness_normalizer",
+ "observations": {
+  "refused": {
+   "value": "wrong relationships, times, generations, identifiers and unknown UIDs"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

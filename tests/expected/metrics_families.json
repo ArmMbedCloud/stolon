@@ -1,0 +1,103 @@
+{
+ "case": "metrics_families",
+ "observations": {
+  "keeper": {
+   "value": {
+    "stolon_cluster_identifier": {
+     "help": "Set to 1, is labelled with the cluster_name and component",
+     "labels": [
+      "cluster_name",
+      "component"
+     ],
+     "type": "gauge"
+    },
+    "stolon_keeper_clusterdata_last_valid_update_seconds": {
+     "help": "Last time we received a valid clusterdata from our store as seconds since unix epoch",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_keeper_last_sync_success_seconds": {
+     "help": "Last time we successfully synced our keeper",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_keeper_local_role": {
+     "help": "Keeper current local role",
+     "labels": [
+      "role"
+     ],
+     "type": "gauge"
+    },
+    "stolon_keeper_needs_reload": {
+     "help": "Set to 1 if Postgres requires reload",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_keeper_needs_restart": {
+     "help": "Set to 1 if Postgres requires restart",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_keeper_shutdown_seconds": {
+     "help": "Shutdown time (received termination signal) since unix epoch in seconds",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_keeper_sleep_interval": {
+     "help": "Seconds to sleep between sync loops",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_keeper_target_role": {
+     "help": "Keeper last requested target role",
+     "labels": [
+      "role"
+     ],
+     "type": "gauge"
+    }
+   }
+  },
+  "proxy": {
+   "value": {
+    "stolon_cluster_identifier": {
+     "help": "Set to 1, is labelled with the cluster_name and component",
+     "labels": [
+      "cluster_name",
+      "component"
+     ],
+     "type": "gauge"
+    }
+   }
+  },
+  "sentinel": {
+   "value": {
+    "stolon_cluster_identifier": {
+     "help": "Set to 1, is labelled with the cluster_name and component",
+     "labels": [
+      "cluster_name",
+      "component"
+     ],
+     "type": "gauge"
+    },
+    "stolon_sentinel_is_leader": {
+     "help": "Set to 1 if the sentinel is currently a leader",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_sentinel_last_cluster_check_success_seconds": {
+     "help": "Last time we successfully performed a cluster check as seconds since unix epoch",
+     "labels": [],
+     "type": "gauge"
+    },
+    "stolon_sentinel_leader_count": {
+     "help": "Number of times this sentinel has been elected as leader",
+     "labels": [],
+     "type": "gauge"
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

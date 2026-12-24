@@ -1,0 +1,16 @@
+{
+ "case": "keeper_wal_keep_segments",
+ "observations": {
+  "wal_keep_segments": {
+   "value": {
+    "20": "20",
+    "5": "8",
+    "nonsense": "8",
+    "unset": "8"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

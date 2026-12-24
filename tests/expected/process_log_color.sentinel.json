@@ -1,0 +1,14 @@
+{
+ "case": "process_log_color",
+ "observations": {
+  "color codes": {
+   "value": {
+    "--log-color": true,
+    "default": false
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "sentinel",
+ "target": "local"
+}

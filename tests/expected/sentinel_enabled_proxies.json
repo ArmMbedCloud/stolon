@@ -1,0 +1,15 @@
+{
+ "case": "sentinel_enabled_proxies",
+ "observations": {
+  "enabled proxies": {
+   "value": [
+    1,
+    2,
+    1
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

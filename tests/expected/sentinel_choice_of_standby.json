@@ -1,0 +1,15 @@
+{
+ "case": "sentinel_choice_of_standby",
+ "observations": {
+  "choice": {
+   "discrepancy": "D-026",
+   "value": {
+    "elected": "the standby that is behind",
+    "rows of 2000": 1
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

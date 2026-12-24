@@ -2,18 +2,21 @@
 """Compare two result sets: compare.py <expected dir> <actual dir> [--all].
 
 A difference in an observation that carries a discrepancy ID on either side is a known discrepancy.
-Cases missing from the actual set are differences only with --all. Exit 1 on any other difference.
+Cases missing from the actual set are differences only with --all; cases that this repository does not publish are left out. Exit 1 on any other difference.
 """
 import json
 import pathlib
 import sys
 
+import inventory
+
 
 def load(directory):
-    out = {}
+    out, unpublished = {}, set(inventory.cases()) - set(inventory.cases(published=True))
     for path in sorted(pathlib.Path(directory).glob('*.json')):
         r = json.loads(path.read_text())
-        out[path.stem] = r
+        if r['case'] not in unpublished:
+            out[path.stem] = r
     if not out:
         raise SystemExit(f'error: no results in {directory}')
     return out

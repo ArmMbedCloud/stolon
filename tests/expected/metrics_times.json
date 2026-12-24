@@ -1,0 +1,14 @@
+{
+ "case": "metrics_times",
+ "observations": {
+  "shutdown_seconds": {
+   "value": 0.0
+  },
+  "sleep_interval": {
+   "value": 2.0
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

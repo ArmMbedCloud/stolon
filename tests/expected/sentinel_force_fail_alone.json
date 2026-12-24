@@ -1,0 +1,11 @@
+{
+ "case": "sentinel_force_fail_alone",
+ "observations": {
+  "master": {
+   "value": "keeper0"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

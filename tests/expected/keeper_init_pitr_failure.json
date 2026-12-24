@@ -1,0 +1,17 @@
+{
+ "case": "keeper_init_pitr_failure",
+ "observations": {
+  "phase": {
+   "value": "initializing"
+  },
+  "status of the keeper": {
+   "value": {
+    "healthy": true,
+    "pg_healthy": false
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

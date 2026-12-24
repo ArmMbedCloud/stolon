@@ -1,0 +1,24 @@
+{
+ "case": "process_environment",
+ "observations": {
+  "flags win": {
+   "value": [
+    "keeper",
+    "sentinel",
+    "proxy"
+   ]
+  },
+  "records": {
+   "value": [
+    "clusterdata",
+    "keepers/info/keeper0",
+    "proxies/info/<uid>",
+    "sentinel-leader/<lease>",
+    "sentinels/info/<uid>"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

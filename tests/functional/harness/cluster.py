@@ -68,7 +68,7 @@ class Result:
 
 
 # What follows these prefixes is the text of a library or of the operating system, not of stolon.
-LIBRARY = re.compile(r'(failed to unmarshal cluster spec|failed to patch cluster spec|invalid cluster data|cannot read file|cannot parse initial cluster spec|'
+LIBRARY = re.compile(r'(failed to unmarshal cluster spec|failed to patch cluster spec|invalid cluster data|cannot read file|cannot parse provided initial cluster config|'
                      r'cannot read provided initial cluster config file|invalid value ".*?" for \w+|invalid argument ".*?" for "[^"]+" flag|cannot read pg \w+(?: user)? password|'
                      r'cannot create store tls config|metrics http server error|cannot get cluster data(?=: (?!nil|unsupported|clusterdata)))(: .+)$')
 
@@ -85,6 +85,8 @@ def messages(text):
     """The lines of stderr; a structured log line is reduced to its level and message."""
     out = []
     for line in text.splitlines():
+        if line.startswith('{"level":'):  # a log line of the etcd client library
+            continue
         m = re.match(r'^\d{4}-\d\d-\d\dT\S+\t(\w+)\t\S+?:\d+\t(.*)$', line)
         out.append(f'{m.group(1)}: {m.group(2)}' if m else line)
     return out

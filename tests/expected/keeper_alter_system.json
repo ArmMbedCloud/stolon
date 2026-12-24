@@ -1,0 +1,14 @@
+{
+ "case": "keeper_alter_system",
+ "observations": {
+  "error": {
+   "value": "XX000"
+  },
+  "postgresql.auto.conf": {
+   "value": "/dev/null"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

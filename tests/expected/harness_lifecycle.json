@@ -1,0 +1,39 @@
+{
+ "case": "harness_lifecycle",
+ "observations": {
+  "status": {
+   "value": {
+    "cluster": {
+     "available": true,
+     "master_db_uid": "<db:keeper0>",
+     "master_keeper_uid": "keeper0"
+    },
+    "keepers": [
+     {
+      "healthy": true,
+      "listen_address": "<address:keeper0>:<port>",
+      "pg_current_generation": "<generation>",
+      "pg_healthy": true,
+      "pg_wanted_generation": "<generation>",
+      "uid": "keeper0"
+     }
+    ],
+    "proxies": [
+     {
+      "generation": "<generation>",
+      "uid": "<proxy:0>"
+     }
+    ],
+    "sentinels": [
+     {
+      "leader": true,
+      "uid": "<sentinel:leader>"
+     }
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

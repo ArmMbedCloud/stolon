@@ -1,0 +1,62 @@
+{
+ "case": "stores_kubernetes_layout",
+ "observations": {
+  "configmap": {
+   "value": {
+    "annotations": [
+     "control-plane.alpha.kubernetes.io/leader",
+     "stolon-clusterdata"
+    ],
+    "data": null,
+    "labels": null,
+    "name": "stolon-cluster-<cluster>"
+   }
+  },
+  "leader": {
+   "value": {
+    "acquireTime": "<time>",
+    "holderIdentity": "<sentinel:leader>",
+    "leaderTransitions": 1,
+    "leaseDurationSeconds": 15,
+    "renewTime": "<time>"
+   }
+  },
+  "pods": {
+   "value": [
+    {
+     "annotations": [
+      "stolon-status"
+     ],
+     "labels": {
+      "component": "stolon-keeper",
+      "stolon-cluster": "<cluster>"
+     },
+     "name": "<cluster>-keeper-0"
+    },
+    {
+     "annotations": [
+      "stolon-status"
+     ],
+     "labels": {
+      "component": "stolon-proxy",
+      "stolon-cluster": "<cluster>"
+     },
+     "name": "<cluster>-proxy-0"
+    },
+    {
+     "annotations": [
+      "stolon-status"
+     ],
+     "labels": {
+      "component": "stolon-sentinel",
+      "stolon-cluster": "<cluster>"
+     },
+     "name": "<cluster>-sentinel-0"
+    }
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,35 @@
+{
+ "case": "keeper_parameters_managed",
+ "observations": {
+  "settings": {
+   "value": {
+    "hot_standby": "on",
+    "listen_addresses": "<address:keeper0>",
+    "max_replication_slots": "4",
+    "max_wal_senders": "15",
+    "port": "<port>",
+    "synchronous_standby_names": "",
+    "unix_socket_directories": "/tmp"
+   }
+  },
+  "specification": {
+   "value": {
+    "hot_standby": null,
+    "listen_addresses": null,
+    "max_replication_slots": null,
+    "max_wal_senders": null,
+    "port": null,
+    "synchronous_standby_names": null,
+    "unix_socket_directories": null,
+    "wal_log_hints": null
+   }
+  },
+  "wal_log_hints": {
+   "discrepancy": "D-021",
+   "value": "on"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,21 @@
+{
+ "case": "keeper_init_new",
+ "observations": {
+  "phase": {
+   "value": "normal"
+  },
+  "settings": {
+   "value": {
+    "data_checksums": "on",
+    "data_directory": "<dir>/data0/postgres",
+    "lc_collate": "C",
+    "lc_ctype": "C",
+    "server_encoding": "UTF8",
+    "server_version_num": "120008"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

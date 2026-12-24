@@ -1,0 +1,15 @@
+{
+ "case": "process_metrics_address_in_use",
+ "observations": {
+  "exit": {
+   "discrepancy": "D-010",
+   "value": 0
+  },
+  "message": {
+   "value": "ERROR: metrics http server error"
+  }
+ },
+ "outcome": "passed",
+ "params": "keeper",
+ "target": "local"
+}

@@ -1,0 +1,29 @@
+{
+ "case": "keeper_standby",
+ "observations": {
+  "replication": {
+   "value": [
+    [
+     "stolon_<db:keeper1>",
+     "streaming",
+     "async",
+     "repluser"
+    ]
+   ]
+  },
+  "standby": {
+   "value": {
+    "insert": "25006",
+    "recovery": [
+     [
+      true
+     ]
+    ],
+    "signal": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

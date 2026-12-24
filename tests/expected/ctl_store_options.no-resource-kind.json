@@ -1,0 +1,35 @@
+{
+ "case": "ctl_store_options",
+ "observations": {
+  "init --yes": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "unspecified kubernetes resource kind"
+    ],
+    "stdout": []
+   }
+  },
+  "register": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "unspecified kubernetes resource kind"
+    ],
+    "stdout": []
+   }
+  },
+  "status": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "unspecified kubernetes resource kind"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no-resource-kind",
+ "target": "local"
+}

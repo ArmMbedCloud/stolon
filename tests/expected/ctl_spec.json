@@ -1,0 +1,18 @@
+{
+ "case": "ctl_spec",
+ "observations": {
+  "spec": {
+   "raw": "{\n\t\"synchronousReplication\": true,\n\t\"initMode\": \"new\",\n\t\"pgHBA\": [\n\t\t\"host all all 0.0.0.0/0 md5\"\n\t]\n}\n",
+   "value": {
+    "initMode": "new",
+    "pgHBA": [
+     "host all all 0.0.0.0/0 md5"
+    ],
+    "synchronousReplication": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

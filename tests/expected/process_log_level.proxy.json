@@ -1,0 +1,29 @@
+{
+ "case": "process_log_level",
+ "observations": {
+  "levels": {
+   "value": {
+    "debug": [
+     "DEBUG",
+     "INFO"
+    ],
+    "error": [],
+    "info": [
+     "INFO"
+    ],
+    "warn": []
+   }
+  },
+  "unknown level": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: invalid log level: loud"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "proxy",
+ "target": "local"
+}

@@ -1,0 +1,24 @@
+{
+ "case": "process_environment_invalid",
+ "observations": {
+  "store-skip-tls-verify": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: invalid value \"maybe\" for STPROXY_STORE_SKIP_TLS_VERIFY: <detail>"
+    ]
+   }
+  },
+  "tcp-keepalive-idle": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: invalid value \"x\" for STPROXY_TCP_KEEPALIVE_IDLE: <detail>"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "proxy",
+ "target": "local"
+}

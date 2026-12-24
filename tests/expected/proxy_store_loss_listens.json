@@ -1,0 +1,17 @@
+{
+ "case": "proxy_store_loss_listens",
+ "observations": {
+  "store lost": {
+   "value": {
+    "connection": "closed",
+    "session ended": true
+   }
+  },
+  "store returned": {
+   "value": "keeper0"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -251,6 +251,15 @@ def test_process_keeper_trust(cluster, rec):
     assert k.sql('SELECT 1', password=None) == [[1]]
 
 
+def test_process_keeper_default_superuser(cluster, rec):
+    # The keeper runs as the user stolon. Without --pg-su-username that user is the superuser, here for replication too.
+    one = {'pg-su-username': None, 'pg-repl-username': SU, 'pg-su-auth-method': 'trust', 'pg-repl-auth-method': 'trust', 'pg-su-password': None, 'pg-repl-password': None}
+    cluster.start(keepers=2, proxies=0, options=one, spec={'pgHBA': []})
+    k = cluster.keepers[0]
+    rec.record('roles', k.sql("SELECT rolname, rolsuper, rolreplication FROM pg_roles WHERE rolname NOT LIKE 'pg\\_%' ORDER BY 1", password=None))
+    rec.record('pg_hba.conf', (k.data / 'postgres/pg_hba.conf').read_text().splitlines())
+
+
 @pytest.mark.parametrize('problem', ['missing', 'malformed', 'invalid'])
 def test_process_sentinel_initial_spec_rejects(cluster, rec, problem):
     path = cluster.dir / 'initial.json'

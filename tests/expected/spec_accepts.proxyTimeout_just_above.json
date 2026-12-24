@@ -1,0 +1,15 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "proxyCheckInterval": "4s",
+    "proxyTimeout": "4.001s"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "proxyTimeout just above",
+ "target": "local"
+}

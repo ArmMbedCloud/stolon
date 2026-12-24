@@ -1,0 +1,134 @@
+{
+ "case": "ctl_clusterdata_read",
+ "observations": {
+  "clusterdata": {
+   "raw": "{\n\t\"formatVersion\": 1,\n\t\"changeTime\": \"<time>\",\n\t\"cluster\": {\n\t\t\"uid\": \"<cluster-uid>\",\n\t\t\"generation\": 1,\n\t\t\"changeTime\": \"<time>\",\n\t\t\"spec\": {\n\t\t\t\"sleepInterval\": \"1s\",\n\t\t\t\"requestTimeout\": \"5s\",\n\t\t\t\"failInterval\": \"5s\",\n\t\t\t\"proxyCheckInterval\": \"1s\",\n\t\t\t\"proxyTimeout\": \"4s\",\n\t\t\t\"maxStandbys\": 5,\n\t\t\t\"additionalWalSenders\": null,\n\t\t\t\"additionalMasterReplicationSlots\": null,\n\t\t\t\"initMode\": \"new\",\n\t\t\t\"pgHBA\": null,\n\t\t\t\"automaticPgRestart\": null\n\t\t},\n\t\t\"status\": {\n\t\t\t\"currentGeneration\": 1,\n\t\t\t\"phase\": \"normal\",\n\t\t\t\"master\": \"<db:keeper0>\"\n\t\t}\n\t},\n\t\"keepers\": {\n\t\t\"keeper0\": {\n\t\t\t\"uid\": \"keeper0\",\n\t\t\t\"generation\": 1,\n\t\t\t\"changeTime\": \"<time>\",\n\t\t\t\"spec\": {},\n\t\t\t\"status\": {\n\t\t\t\t\"healthy\": true,\n\t\t\t\t\"lastHealthyTime\": \"<time>\",\n\t\t\t\t\"postgresBinaryVersion\": {\n\t\t\t\t\t\"Maj\": 12,\n\t\t\t\t\t\"Min\": 8\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t\"keeper1\": {\n\t\t\t\"uid\": \"keeper1\",\n\t\t\t\"generation\": 1,\n\t\t\t\"changeTime\": \"<time>\",\n\t\t\t\"spec\": {},\n\t\t\t\"status\": {\n\t\t\t\t\"healthy\": true,\n\t\t\t\t\"lastHealthyTime\": \"<time>\",\n\t\t\t\t\"postgresBinaryVersion\": {\n\t\t\t\t\t\"Maj\": 12,\n\t\t\t\t\t\"Min\": 8\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t},\n\t\"dbs\": {\n\t\t\"<db:keeper0>\": {\n\t\t\t\"uid\": \"<db:keeper0>\",\n\t\t\t\"generation\": 1,\n\t\t\t\"changeTime\": \"<time>\",\n\t\t\t\"spec\": {\n\t\t\t\t\"keeperUID\": \"keeper0\",\n\t\t\t\t\"requestTimeout\": \"10s\",\n\t\t\t\t\"maxStandbys\": 5,\n\t\t\t\t\"additionalWalSenders\": 5,\n\t\t\t\t\"additionalReplicationSlots\": null,\n\t\t\t\t\"initMode\": \"none\",\n\t\t\t\t\"pgHBA\": null,\n\t\t\t\t\"role\": \"master\",\n\t\t\t\t\"followers\": [\n\t\t\t\t\t\"<db:keeper1>\"\n\t\t\t\t],\n\t\t\t\t\"synchronousStandbys\": null,\n\t\t\t\t\"externalSynchronousStandbys\": null\n\t\t\t},\n\t\t\t\"status\": {\n\t\t\t\t\"healthy\": true,\n\t\t\t\t\"currentGeneration\": 1,\n\t\t\t\t\"listenAddress\": \"192.0.2.0\",\n\t\t\t\t\"port\": \"5432\",\n\t\t\t\t\"synchronousStandbys\": null\n\t\t\t}\n\t\t},\n\t\t\"<db:keeper1>\": {\n\t\t\t\"uid\": \"<db:keeper1>\",\n\t\t\t\"generation\": 1,\n\t\t\t\"changeTime\": \"<time>\",\n\t\t\t\"spec\": {\n\t\t\t\t\"keeperUID\": \"keeper1\",\n\t\t\t\t\"requestTimeout\": \"10s\",\n\t\t\t\t\"maxStandbys\": 5,\n\t\t\t\t\"additionalWalSenders\": 5,\n\t\t\t\t\"additionalReplicationSlots\": null,\n\t\t\t\t\"initMode\": \"none\",\n\t\t\t\t\"pgHBA\": null,\n\t\t\t\t\"role\": \"standby\",\n\t\t\t\t\"followConfig\": {\n\t\t\t\t\t\"type\": \"internal\",\n\t\t\t\t\t\"dbuid\": \"<db:keeper0>\"\n\t\t\t\t},\n\t\t\t\t\"followers\": [],\n\t\t\t\t\"synchronousStandbys\": null,\n\t\t\t\t\"externalSynchronousStandbys\": null\n\t\t\t},\n\t\t\t\"status\": {\n\t\t\t\t\"healthy\": true,\n\t\t\t\t\"currentGeneration\": 1,\n\t\t\t\t\"listenAddress\": \"192.0.2.1\",\n\t\t\t\t\"port\": \"5432\",\n\t\t\t\t\"synchronousStandbys\": null\n\t\t\t}\n\t\t}\n\t},\n\t\"proxy\": {\n\t\t\"generation\": 1,\n\t\t\"changeTime\": \"<time>\",\n\t\t\"spec\": {\n\t\t\t\"masterDbUid\": \"<db:keeper0>\"\n\t\t},\n\t\t\"status\": {}\n\t}\n}\n",
+   "value": {
+    "changeTime": "<zero-time>",
+    "cluster": {
+     "changeTime": "<time>",
+     "generation": "<generation>",
+     "spec": {
+      "additionalMasterReplicationSlots": null,
+      "additionalWalSenders": null,
+      "automaticPgRestart": null,
+      "failInterval": "5s",
+      "initMode": "new",
+      "maxStandbys": 5,
+      "pgHBA": null,
+      "proxyCheckInterval": "1s",
+      "proxyTimeout": "4s",
+      "requestTimeout": "5s",
+      "sleepInterval": "1s"
+     },
+     "status": {
+      "currentGeneration": "<generation>",
+      "master": "<db:keeper0>",
+      "phase": "normal"
+     },
+     "uid": "<cluster-uid>"
+    },
+    "dbs": {
+     "<db:keeper0>": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {
+       "additionalReplicationSlots": null,
+       "additionalWalSenders": 5,
+       "externalSynchronousStandbys": null,
+       "followers": [
+        "<db:keeper1>"
+       ],
+       "initMode": "none",
+       "keeperUID": "keeper0",
+       "maxStandbys": 5,
+       "pgHBA": null,
+       "requestTimeout": "10s",
+       "role": "master",
+       "synchronousStandbys": null
+      },
+      "status": {
+       "currentGeneration": "<generation>",
+       "healthy": true,
+       "listenAddress": "192.0.2.0",
+       "port": "5432",
+       "synchronousStandbys": null
+      },
+      "uid": "<db:keeper0>"
+     },
+     "<db:keeper1>": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {
+       "additionalReplicationSlots": null,
+       "additionalWalSenders": 5,
+       "externalSynchronousStandbys": null,
+       "followConfig": {
+        "dbuid": "<db:keeper0>",
+        "type": "internal"
+       },
+       "followers": [],
+       "initMode": "none",
+       "keeperUID": "keeper1",
+       "maxStandbys": 5,
+       "pgHBA": null,
+       "requestTimeout": "10s",
+       "role": "standby",
+       "synchronousStandbys": null
+      },
+      "status": {
+       "currentGeneration": "<generation>",
+       "healthy": true,
+       "listenAddress": "192.0.2.1",
+       "port": "5432",
+       "synchronousStandbys": null
+      },
+      "uid": "<db:keeper1>"
+     }
+    },
+    "formatVersion": 1,
+    "keepers": {
+     "keeper0": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {},
+      "status": {
+       "healthy": true,
+       "lastHealthyTime": "<time>",
+       "postgresBinaryVersion": {
+        "Maj": 12,
+        "Min": 8
+       }
+      },
+      "uid": "keeper0"
+     },
+     "keeper1": {
+      "changeTime": "<time>",
+      "generation": "<generation>",
+      "spec": {},
+      "status": {
+       "healthy": true,
+       "lastHealthyTime": "<time>",
+       "postgresBinaryVersion": {
+        "Maj": 12,
+        "Min": 8
+       }
+      },
+      "uid": "keeper1"
+     }
+    },
+    "proxy": {
+     "changeTime": "<time>",
+     "generation": "<generation>",
+     "spec": {
+      "masterDbUid": "<db:keeper0>"
+     },
+     "status": {}
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

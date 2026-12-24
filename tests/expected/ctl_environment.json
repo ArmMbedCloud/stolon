@@ -1,0 +1,32 @@
+{
+ "case": "ctl_environment",
+ "observations": {
+  "flags win": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "{",
+     "\t\"maxStandbys\": 14,",
+     "\t\"initMode\": \"new\"",
+     "}"
+    ]
+   }
+  },
+  "variables": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "{",
+     "\t\"maxStandbys\": 13,",
+     "\t\"initMode\": \"new\"",
+     "}"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

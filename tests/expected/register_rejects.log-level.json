@@ -1,0 +1,16 @@
+{
+ "case": "register_rejects",
+ "observations": {
+  "refusal": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "invalid log level: loud"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "log-level",
+ "target": "local"
+}

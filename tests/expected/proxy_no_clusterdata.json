@@ -1,0 +1,14 @@
+{
+ "case": "proxy_no_clusterdata",
+ "observations": {
+  "initialized": {
+   "value": "keeper0"
+  },
+  "uninitialized": {
+   "value": "closed"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,16 @@
+{
+ "case": "process_environment_invalid",
+ "observations": {
+  "store-skip-tls-verify": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: invalid value \"maybe\" for STKEEPER_STORE_SKIP_TLS_VERIFY: <detail>"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "keeper",
+ "target": "local"
+}

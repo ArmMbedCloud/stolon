@@ -1,0 +1,11 @@
+{
+ "case": "sentinel_standby_misses_wal",
+ "observations": {
+  "new database": {
+   "value": true
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

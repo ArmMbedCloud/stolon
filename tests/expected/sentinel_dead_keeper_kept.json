@@ -1,0 +1,21 @@
+{
+ "case": "sentinel_dead_keeper_kept",
+ "observations": {
+  "remaining": {
+   "discrepancy": "D-019",
+   "value": {
+    "databases": [
+     "keeper0",
+     "keeper1"
+    ],
+    "keepers": [
+     "keeper0",
+     "keeper1"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

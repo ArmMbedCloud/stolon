@@ -1,0 +1,18 @@
+{
+ "case": "spec_accepts",
+ "observations": {
+  "spec": {
+   "value": {
+    "initMode": "new",
+    "newConfig": {
+     "dataChecksums": true,
+     "encoding": "UTF8",
+     "locale": "C"
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "newConfig",
+ "target": "local"
+}

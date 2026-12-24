@@ -1,0 +1,35 @@
+{
+ "case": "ctl_store_options",
+ "observations": {
+  "init --yes": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "store backend type required"
+    ],
+    "stdout": []
+   }
+  },
+  "register": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "store backend type required"
+    ],
+    "stdout": []
+   }
+  },
+  "status": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "store backend type required"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no-backend",
+ "target": "local"
+}

@@ -1,0 +1,27 @@
+{
+ "case": "ctl_clusterdata_write_existing",
+ "observations": {
+  "with --yes": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "WARNING: The current cluster data will be removed",
+     "successfully wrote cluster data into the new store"
+    ]
+   }
+  },
+  "without --yes": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "WARNING: cluster data already available use --yes to override"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

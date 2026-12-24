@@ -1,0 +1,25 @@
+{
+ "case": "stores_endpoints_list",
+ "observations": {
+  "dead and live": {
+   "value": {
+    "exit": 0,
+    "stderr": []
+   }
+  },
+  "without a scheme": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "{",
+     "\t\"initMode\": \"new\"",
+     "}"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "etcdv3",
+ "target": "local"
+}

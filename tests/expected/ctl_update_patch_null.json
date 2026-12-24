@@ -1,0 +1,22 @@
+{
+ "case": "ctl_update_patch_null",
+ "observations": {
+  "all removed": {
+   "value": {
+    "initMode": "new"
+   }
+  },
+  "one removed": {
+   "value": {
+    "initMode": "new",
+    "maxStandbys": 7,
+    "pgParameters": {
+     "b": "2"
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

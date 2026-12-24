@@ -1,0 +1,24 @@
+{
+ "case": "process_keeper_lock",
+ "observations": {
+  "data directory": {
+   "value": [
+    "dbstate",
+    "keeperstate",
+    "lock",
+    "postgres"
+   ]
+  },
+  "second keeper": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: cannot take exclusive lock on data dir \"<dir>/data0/lock\": resource temporarily unavailable"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,16 @@
+{
+ "case": "process_keeper_required",
+ "observations": {
+  "no data dir": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "FATAL: data dir required"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "no data dir",
+ "target": "local"
+}

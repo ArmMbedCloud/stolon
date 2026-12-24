@@ -1,0 +1,17 @@
+{
+ "case": "keeper_advertise",
+ "observations": {
+  "status": {
+   "value": "<address:advertised>:<port>"
+  },
+  "store": {
+   "value": [
+    "<address:advertised>",
+    "<port>"
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

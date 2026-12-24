@@ -1,0 +1,17 @@
+{
+ "case": "ctl_clusterdata_write_rejects",
+ "observations": {
+  "write": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "cannot read file: <detail>"
+    ],
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "missing-file",
+ "target": "local"
+}

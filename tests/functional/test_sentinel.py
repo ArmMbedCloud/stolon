@@ -1,5 +1,6 @@
 """Family G: the decisions of the sentinel."""
 import json
+import os
 import signal
 import time
 
@@ -65,6 +66,34 @@ def test_sentinel_lag_limit(cluster, rec):
     cluster.wait_healthy(2, 'keeper0')
     rec.record('rows', k.sql('SELECT count(*) FROM t'))
     assert k.sql('SELECT count(*) FROM t') == [[20000]]
+
+
+def test_sentinel_choice_of_standby(cluster, rec):
+    cluster.start(keepers=3, proxies=0)
+    master, behind, current = (cluster.keepers[i] for i in range(3))
+    table(master.sql, 1)
+    wait(lambda: rows(behind.sql) == [1] and rows(current.sql) == [1], 30, 'replication')
+    # The master's sender to keeper1 stops, so that standby stays in service without the later rows.
+    dbs = {db['spec']['keeperUID']: uid for uid, db in cluster.clusterdata()['dbs'].items()}
+    sender = master.sql(f"SELECT pid FROM pg_stat_replication WHERE application_name LIKE '%{dbs['keeper1']}'")[0][0]
+    os.kill(sender, signal.SIGSTOP)
+    try:
+        master.sql('INSERT INTO t SELECT generate_series(2, 2000)')
+        wait(lambda: current.sql('SELECT count(*) FROM t') == [[2000]], 30, 'the rows on the current standby')
+
+        def reported():
+            at = {db['spec']['keeperUID']: db['status']['xLogPos'] for db in cluster.clusterdata()['dbs'].values()}
+            return 0 < at['keeper0'] - at['keeper1'] < 1232896 and at['keeper2'] == at['keeper0']
+        wait(reported, 30, 'the positions in clusterdata')
+        assert behind.sql('SELECT count(*) FROM t') == [[1]]
+        master.crash()
+    finally:
+        os.kill(sender, signal.SIGKILL)
+    uid = wait(lambda: cluster.status()['cluster']['master_keeper_uid'].replace('keeper0', ''), 60, 'a new master')
+    cluster.wait_healthy(2, uid)
+    k = cluster.keepers[int(uid[-1])]
+    rec.record('choice', {'elected': 'the standby that is behind' if k is behind else 'the current standby',
+                          'rows of 2000': k.sql('SELECT count(*) FROM t')[0][0]}, discrepancy='D-026')
 
 
 def test_sentinel_force_fail(cluster, rec):

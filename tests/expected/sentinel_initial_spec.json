@@ -1,0 +1,11 @@
+{
+ "case": "sentinel_initial_spec",
+ "observations": {
+  "maxStandbys": {
+   "value": 6
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,16 @@
+{
+ "case": "stores_kubernetes_pod_name",
+ "observations": {
+  "missing pod": {
+   "value": {
+    "running": true
+   }
+  },
+  "without POD_NAME": {
+   "value": 1
+  }
+ },
+ "outcome": "passed",
+ "params": "sentinel",
+ "target": "local"
+}

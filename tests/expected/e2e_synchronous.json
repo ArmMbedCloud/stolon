@@ -1,0 +1,14 @@
+{
+ "case": "e2e_synchronous",
+ "observations": {
+  "rows": {
+   "value": [
+    1,
+    2
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,17 @@
+{
+ "case": "ctl_version",
+ "observations": {
+  "version": {
+   "value": {
+    "exit": 0,
+    "stderr": [],
+    "stdout": [
+     "stolonctl version v0.16.0"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "version",
+ "target": "local"
+}
