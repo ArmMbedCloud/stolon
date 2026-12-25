@@ -1,0 +1,19 @@
+{
+ "case": "process_malformed_address",
+ "observations": {
+  "keeper": {
+   "discrepancy": "D-010",
+   "value": 0
+  },
+  "proxy": {
+   "value": 1
+  },
+  "sentinel": {
+   "discrepancy": "D-010",
+   "value": 0
+  }
+ },
+ "outcome": "passed",
+ "params": "metrics-listen-address",
+ "target": "local"
+}

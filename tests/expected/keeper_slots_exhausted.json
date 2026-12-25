@@ -1,0 +1,22 @@
+{
+ "case": "keeper_slots_exhausted",
+ "observations": {
+  "slots that fit": {
+   "value": {
+    "slots": 2,
+    "work_mem": "9MB"
+   }
+  },
+  "too many slots": {
+   "discrepancy": "D-029",
+   "value": {
+    "healthy": true,
+    "slots": 2,
+    "work_mem": "4MB"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

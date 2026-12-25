@@ -1,0 +1,21 @@
+{
+ "case": "ctl_store_unreachable",
+ "observations": {
+  "status": {
+   "value": {
+    "exit": 1,
+    "stdout": []
+   }
+  },
+  "status --format json": {
+   "discrepancy": "D-028",
+   "value": {
+    "exit": 0,
+    "status": false
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "status",
+ "target": "local"
+}

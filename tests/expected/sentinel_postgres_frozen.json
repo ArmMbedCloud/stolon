@@ -1,0 +1,34 @@
+{
+ "case": "sentinel_postgres_frozen",
+ "observations": {
+  "keeper and PostgreSQL healthy": {
+   "discrepancy": "D-030",
+   "value": {
+    "keeper0": [
+     false,
+     false
+    ],
+    "keeper1": [
+     true,
+     true
+    ]
+   }
+  },
+  "old master": {
+   "value": {
+    "recovery": [
+     [
+      true
+     ]
+    ],
+    "rows": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,4 +1,5 @@
 """Family D: the /metrics endpoints."""
+import signal
 import time
 
 import pytest
@@ -77,3 +78,23 @@ def test_metrics_times(cluster, rec):
     rec.record('sleep_interval', gauge(keeper, 'stolon_keeper_sleep_interval'))
     rec.record('shutdown_seconds', gauge(keeper, 'stolon_keeper_shutdown_seconds'))
     assert gauge(keeper, 'stolon_keeper_sleep_interval') == 2 and not gauge(keeper, 'stolon_keeper_shutdown_seconds')
+
+
+def test_metrics_shutdown(cluster, rec):
+    """A PostgreSQL that does not stop keeps the keeper in its shutdown, where the metric tells when it began."""
+    cluster.start(proxies=0, spec={'sleepInterval': '4s'})
+    k = cluster.keepers[0]
+    assert not gauge(k.metrics, 'stolon_keeper_shutdown_seconds')
+    size = len(k.text())
+    wait(lambda: 'postgres hba entries not changed' in k.text()[size:], 30, 'the end of a pass', 0.05)
+    k.freeze_postgres(signal.SIGSTOP)
+    try:
+        sent = time.time()
+        k.send(signal.SIGTERM)
+        at = wait(lambda: gauge(k.metrics, 'stolon_keeper_shutdown_seconds'), 20, 'the shutdown time')
+        rec.record('during the shutdown', {'running': k.alive(), 'seconds after the signal': round(abs(at - sent) // 5)})
+        assert abs(at - sent) < 5 and k.alive()
+    finally:
+        k.freeze_postgres(signal.SIGCONT)
+    rec.record('exit', k.p.wait(60))
+    assert k.p.returncode == 0 and k.postmaster() is None

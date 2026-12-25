@@ -4,6 +4,8 @@
   inventory.py sync                      fill the Cases column from cases.tsv
   inventory.py check --help-file F       help output of the binaries, as `func.sh help-dump` prints it
         [--metrics-file F] [--defaults-file F]   served metrics and `spec --defaults` output
+        [--matrix-file F]                another page than case-matrix.md
+  inventory.py matrix [--matrix-file F]  check case-matrix.md alone
   inventory.py ops-coverage --results D  operations with at least one passing case
 """
 import argparse
@@ -14,6 +16,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 INVENTORY = ROOT / 'tests/docs/api-inventory.md'
+MATRIX = ROOT / 'tests/docs/case-matrix.md'
+CLASSES = ['ID', 'Success', 'Invalid input', 'Authorization', 'Boundary', 'Error response']
 FUNCTIONAL = ROOT / 'tests/functional'
 CASES = ROOT / 'tests/docs/cases.tsv'
 EXTRA = FUNCTIONAL / 'private/cases.tsv'  # cases that are not part of the published suite
@@ -107,8 +111,46 @@ def doc_fields():
     return out
 
 
+def matrix(path):
+    """(problems, open gaps) of the case matrix: every operation has a row, and every cell holds tests, `n/a: <reason>` or `gap: <what>`."""
+    problems, gaps, seen, known, inv = [], 0, set(), cases(published=True), rows()
+    lines = pathlib.Path(path).read_text().splitlines()
+    if '| ' + ' | '.join(CLASSES) + ' |' not in lines:
+        problems.append(f'matrix: no header {CLASSES}')
+    for line in lines:
+        if not ROW.match(line):
+            continue
+        op, *cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if op in seen:
+            problems.append(f'matrix {op}: listed twice')
+        seen.add(op)
+        if op not in inv:
+            problems.append(f'matrix {op}: unknown operation')
+        if len(cells) != len(CLASSES) - 1:
+            problems.append(f'matrix {op}: {len(cells)} classes instead of {len(CLASSES) - 1}')
+        for name, cell in zip(CLASSES[1:], cells):
+            tests = re.findall(r'`([^`]+)`', cell)
+            if re.match(r'^gap: \S', cell):
+                gaps += 1
+            elif not re.match(r'^n/a: \S', cell) and (not tests or re.sub(r'`[^`]+`', '', cell).strip(', ')):
+                problems.append(f'matrix {op}, {name}: no test, reason or gap: {cell!r}')
+            else:
+                for t in tests:
+                    case, _, params = t.rstrip(']').partition('[')
+                    if case not in known:
+                        problems.append(f'matrix {op}, {name}: no case {case}')
+                    elif op not in known[case]['ops']:
+                        problems.append(f'matrix {op}, {name}: cases.tsv does not list {op} for {case}')
+                    elif params and not (ROOT / f'tests/expected/{case}.{params}.json').exists():
+                        problems.append(f'matrix {op}, {name}: no expected result for {t}')
+    problems += [f'matrix: no row for {op}' for op in inv if op not in seen]
+    return problems, gaps
+
+
 def check(args):
     problems, inv, known = [], rows(), cases()
+    found, gaps = matrix(args.matrix_file)
+    problems += found
     names = {n for r in inv.values() for n in r['interfaces']}
     for op, r in inv.items():
         if not r['source']:
@@ -153,8 +195,16 @@ def check(args):
     for p in problems:
         print('FAIL', p)
     print(f'{len(inv)} operations, {len(names)} interfaces, {len(known)} cases ({len(unwritten)} not written), '
-          f'{len(without)} operations without a case ID, {len(problems)} problems')
+          f'{len(without)} operations without a case ID, {gaps} open gaps, {len(problems)} problems')
     return 1 if problems or without else 0
+
+
+def check_matrix(args):
+    problems, gaps = matrix(args.matrix_file)
+    for p in problems:
+        print('FAIL', p)
+    print(f'{gaps} open gaps, {len(problems)} problems')
+    return 1 if problems else 0
 
 
 def ops_coverage(args):
@@ -181,11 +231,14 @@ def main():
     c.add_argument('--metrics-file')
     c.add_argument('--defaults-file')
     c.add_argument('--complete', action='store_true')
+    m = sub.add_parser('matrix')
+    for x in (c, m):
+        x.add_argument('--matrix-file', default=MATRIX)
     o = sub.add_parser('ops-coverage')
     o.add_argument('--results', required=True)
     o.add_argument('--verbose', action='store_true')
     args = p.parse_args()
-    return {'sync': lambda a: sync(), 'check': check, 'ops-coverage': ops_coverage}[args.cmd](args) or 0
+    return {'sync': lambda a: sync(), 'check': check, 'matrix': check_matrix, 'ops-coverage': ops_coverage}[args.cmd](args) or 0
 
 
 if __name__ == '__main__':

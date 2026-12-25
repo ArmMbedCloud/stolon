@@ -1,0 +1,18 @@
+{
+ "case": "process_malformed_address",
+ "observations": {
+  "pg-port 70000": {
+   "value": {
+    "running": true
+   }
+  },
+  "pg-port x": {
+   "value": {
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "pg-port",
+ "target": "local"
+}

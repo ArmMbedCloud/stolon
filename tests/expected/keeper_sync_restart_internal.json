@@ -1,0 +1,24 @@
+{
+ "case": "keeper_sync_restart_internal",
+ "observations": {
+  "standby back": {
+   "value": {
+    "client": true,
+    "sync_state": [
+     [
+      "sync"
+     ]
+    ]
+   }
+  },
+  "standby down": {
+   "value": {
+    "client": "28000",
+    "superuser": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

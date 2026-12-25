@@ -2,33 +2,34 @@
 ctl_help	test_ctl.py	success	A01	given no store, when each command runs with --help, then it exits 0 and prints the recorded usage
 ctl_no_arguments	test_ctl.py	success	A01,A03	given no arguments, when stolonctl runs, then it prints the help and exits 0
 ctl_version	test_ctl.py	success	A02	given no store, when version, --version and register --version run, then each prints name and version and exits 0
-ctl_unknown_command	test_ctl.py	invalid	A03	given an unknown command or flag, when stolonctl runs, then it exits 1 and names it on stderr
-ctl_init_default	test_ctl.py	success	A04,H01	given an empty store, when init --yes runs without a specification, then clusterdata holds initMode new and phase initializing
+ctl_unknown_command	test_ctl.py	invalid	A03,A01	given an unknown command or flag, when stolonctl runs, then it exits 1 and names it on stderr
+ctl_init_default	test_ctl.py	success	A04,H01,A10,A21,B19	given an empty store, when init --yes runs without a specification, then clusterdata holds initMode new and phase initializing
 ctl_init_argument	test_ctl.py	success	A04	given an empty store, when init --yes runs with a JSON argument, then spec returns exactly those fields
 ctl_init_file	test_ctl.py	success	A05	given a specification file, when init --file runs, then spec returns its content
 ctl_init_stdin	test_ctl.py	success	A05	given a specification on stdin, when init --file - --yes runs, then spec returns its content
 ctl_init_answers_yes	test_ctl.py	success	A06	given an unknown answer and then yes, when init asks, then it asks again and initializes
 ctl_init_answers_no	test_ctl.py	negative	A06	given an initialized cluster, when init is answered no, then it exits 0 and the stored clusterdata is byte-identical
 ctl_init_no_input	test_ctl.py	interrupted	A06	given closed stdin, when init asks, then it exits 1 and the store stays empty
-ctl_init_replaces_cluster	test_ctl.py	restore	A06	given an initialized cluster, when init --yes runs again, then a new cluster UID replaces the old clusterdata
-ctl_init_rejects	test_ctl.py	invalid	A07	given malformed JSON, an invalid specification, a null specification, an extra argument or a missing file, when init runs, then it exits nonzero and the store stays empty
+ctl_init_replaces_cluster	test_ctl.py	restore	A06,A04	given an initialized cluster, when init --yes runs again, then a new cluster UID replaces the old clusterdata
+ctl_init_rejects	test_ctl.py	invalid	A07,A04,A05	given malformed JSON, an invalid specification, a null specification, an extra argument or a missing file, when init runs, then it exits nonzero and the store stays empty
 ctl_status_uninitialized	test_ctl.py	error	A09,A08	given no clusterdata, when status runs in each format, then text exits 1 with the reason and json records the current behavior
 ctl_status_without_components	test_ctl.py	success	A08,A09	given an initialized cluster without components, when status runs, then every list is empty and the cluster has no master
 ctl_status_healthy	test_ctl.py	success	A08,A09,F09	given a master and a standby, when status runs in text and json, then both name keeper0 as master, list the components, and the tree shows the standby
-ctl_status_unknown_format	test_ctl.py	invalid	A09	given --format yaml, when status runs, then it exits 1 and names the format
+ctl_status_tree	test_ctl.py	success	A08	given a master and two standbys, when status prints its tree, then each standby has a line under the master and the last one closes the tree
+ctl_status_unknown_format	test_ctl.py	invalid	A09,A08	given --format yaml, when status runs, then it exits 1 and names the format
 ctl_spec	test_ctl.py	success	A10	given a specification with some fields, when spec runs, then only those fields and the always-present ones are printed
 ctl_spec_defaults	test_ctl.py	success	A11,B01,B02,B03,B04,B05,B06,B07,B08,B09,B10,B11,B12,B13,B14,B15,B16,B18,B21,B22,B29,B32	given a minimal specification, when spec --defaults runs, then every field holds its documented default
-ctl_uninitialized	test_ctl.py	error	A10,A13,A16,A17,A18,A19	given no clusterdata, when a command that reads it runs, then it exits 1 with the reason
+ctl_uninitialized	test_ctl.py	error	A10,A13,A16,A17,A18,A19,A11,A12	given no clusterdata, when a command that reads it runs, then it exits 1 with the reason
 ctl_update_replace	test_ctl.py	success	A12	given a specification with a custom field, when update runs with another full specification, then the custom field is gone
 ctl_update_patch	test_ctl.py	success	A13	given a specification, when update --patch runs, then spec returns the merged value and the store holds it
 ctl_update_patch_null	test_ctl.py	success	A13	given pgParameters, when a patch sets one or all of them to null, then they are removed
 ctl_update_file	test_ctl.py	success	A14	given a patch in a file and on stdin, when update --patch --file runs, then each is applied
-ctl_update_rejects	test_ctl.py	invalid	A15,B19,B22	given both sources, no source, an extra argument, malformed JSON, a missing file, a changed initMode, a standby role or an invalid value, when update runs, then it exits nonzero and spec is unchanged
+ctl_update_rejects	test_ctl.py	invalid	A15,B19,B22,A12,A13,A14	given both sources, no source, an extra argument, malformed JSON, a missing file, a changed initMode, a standby role or an invalid value, when update runs, then it exits nonzero and spec is unchanged
 ctl_promote_master	test_ctl.py	negative	A16	given a master cluster, when promote --yes runs, then it reports the role is set, exits 0 and changes nothing
 ctl_promote_standby	test_ctl.py	success	A16,B22	given a standby specification, when promote is answered no and then yes, then the role stays standby and then becomes master
 ctl_promote_rejects	test_ctl.py	invalid	A16	given an extra argument or closed stdin, when promote runs, then it exits 1
 ctl_failkeeper	test_ctl.py	success	A17	given clusterdata with a keeper and no sentinel, when failkeeper names it, then its record carries the forced failure and nothing else changes
-ctl_failkeeper_rejects	test_ctl.py	invalid	A17	given no UID, an unknown UID or an extra argument, when failkeeper runs, then it exits 1 and clusterdata is unchanged
+ctl_failkeeper_rejects	test_ctl.py	invalid	A17,G05	given no UID, an unknown UID or an extra argument, when failkeeper runs, then it exits 1 and clusterdata is unchanged
 ctl_removekeeper	test_ctl.py	success	A18	given clusterdata with a master and a standby, when removekeeper names the standby, then its keeper and database records are gone
 ctl_removekeeper_rejects	test_ctl.py	invalid	A18	given the master's UID, no UID, an unknown UID or an extra argument, when removekeeper runs, then it exits 1 and clusterdata is unchanged
 ctl_clusterdata_read	test_ctl.py	success	A19,H01	given clusterdata, when read runs with and without --pretty, then both parse to the same object as the store record
@@ -37,19 +38,22 @@ ctl_clusterdata_write_existing	test_ctl.py	negative	A20	given existing clusterda
 ctl_clusterdata_write_rejects	test_ctl.py	invalid	A20	given malformed JSON or a missing file, when write runs, then it exits 1 and the store stays empty
 ctl_clusterdata_format_version	test_ctl.py	invalid	A20,H01	given clusterdata with an unknown formatVersion, when a command reads it, then it exits 1 and names the version
 ctl_store_options	test_ctl.py	invalid	A21	given a missing or unknown cluster name, backend or resource kind, when a command runs, then it exits 1 and names the option
-ctl_store_endpoints	test_ctl.py	error	A22	given an unreachable store, a mixed-scheme list or a bad scheme, when a command runs, then it exits 1 with the reason
+ctl_store_endpoints	test_ctl.py	error	A22,H04	given an unreachable store, a mixed-scheme list or a bad scheme, when a command runs, then it exits 1 with the reason
 ctl_environment	test_ctl.py	success	A23,A22,A24	given only STOLONCTL_ variables, when a command runs, then it uses them, and a flag overrides its variable
 ctl_environment_invalid	test_ctl.py	invalid	A23	given an unparsable boolean variable, when stolonctl runs, then it exits 1 and names the variable's flag
-spec_accepts	test_spec.py	boundary	B01,B02,B03,B04,B05,B06,B07,B08,B09,B10,B11,B12,B13,B14,B15,B16,B17,B18,B19,B20,B21,B22,B23,B24,B25,B26,B27,B28,B29,B30,B31,B32	given each field at its accepted boundary, when init runs, then spec returns the value
+ctl_store_unreachable	test_ctl.py	error	A04,A08,A09,A10,A12,A13,A16,A17,A18,A19,A20	given a store that does not answer, when each command runs, then it exits 1 without output on stdout and the records are unchanged
+ctl_store_refused	test_ctl.py	auth	A04,A08,A09,A10,A11,A12,A13,A16,A17,A18,A19,A20,G05,H07	given a client certificate that the store does not trust, when each command runs, then it exits 1 and the records are unchanged
+ctl_write_conflict	test_ctl.py	boundary	A12,A13,A16,A17,A18	given another client that writes between the read and the write of a command, when it does so once and then every time, then the command repeats its write or exits 1, and the other client's change stays
+spec_accepts	test_spec.py	boundary	B01,B02,B03,B04,B05,B06,B07,B08,B09,B10,B11,B12,B13,B14,B15,B16,B17,B18,B19,B20,B21,B22,B23,B24,B25,B26,B27,B28,B29,B30,B31,B32,A11	given each field at its accepted boundary, when init runs, then spec returns the value
 spec_rejects	test_spec.py	invalid	B01,B02,B03,B04,B05,B06,B07,B08,B09,B10,B11,B12,B13,B14,B15,B16,B17,B18,B19,B20,B21,B22,B23,B24,B25,B26,B27,B28,B29,B30,B31,B32	given each field below its boundary, contradictory or of the wrong type, when init runs, then it exits 1 with the recorded reason
 spec_unknown_field	test_spec.py	negative	B30	given a field that does not exist, when init runs, then it is accepted and dropped
 spec_field_name_case	test_spec.py	boundary	B27	given primaryConnInfo as the documentation spells it, when init runs, then the value is stored
 process_help_and_version	test_process.py	success	C01,C02	given no configuration, when each component runs with --help and --version, then it prints the recorded text and exits 0
-process_store_options	test_process.py	invalid	C03	given a missing or unknown cluster name, backend or resource kind, when each component starts, then it exits 1 and names the option
+process_store_options	test_process.py	invalid	C03,C04	given a missing or unknown cluster name, backend or resource kind, when each component starts, then it exits 1 and names the option
 process_log_level	test_process.py	boundary	C05	given each log level and an unknown one, when each component starts, then the known levels run and the unknown one exits 1
 process_log_color	test_process.py	success	C05	given --log-color, when a component starts, then its log carries color codes, and without it none
-process_environment	test_process.py	success	C06,C04	given only prefixed variables, when each component starts, then the cluster runs on them, and a flag overrides its variable
-process_environment_invalid	test_process.py	invalid	C06	given an unparsable variable, when each component starts, then it exits 1 and names the flag
+process_environment	test_process.py	success	C06,C04,C03	given only prefixed variables, when each component starts, then the cluster runs on them, and a flag overrides its variable
+process_environment_invalid	test_process.py	invalid	C06,C19	given an unparsable variable, when each component starts, then it exits 1 and names the flag
 process_deprecated_flags	test_process.py	success	C20	given --debug, or --id on the keeper, when a component starts, then stderr carries the deprecation notice and the process runs
 process_metrics_address_in_use	test_process.py	error	C07	given a metrics address in use, when each component starts, then the process ends with its recorded status
 process_signals	test_process.py	interrupted	C08,C09	given a running component, when SIGTERM or SIGINT arrives, then it ends with its recorded status, and the keeper leaves PostgreSQL stopped
@@ -61,20 +65,23 @@ process_keeper_password_files	test_process.py	success	C15,C16	given password fil
 process_keeper_password_file_rejects	test_process.py	invalid	C15,C16	given a missing or an effectively empty password file, when the keeper starts, then it exits 1
 process_keeper_bin_path	test_process.py	boundary	C14	given the real and a wrong --pg-bin-path, when the keeper starts, then the first runs PostgreSQL and the second ends or reports no database
 process_keeper_trust	test_process.py	success	C15,C16	given the trust methods without passwords, when the cluster starts, then the rules carry trust and a standby streams
-process_keeper_default_superuser	test_process.py	boundary	C15,C16	given no superuser name, and one role with the trust method for superuser and replication, when the cluster starts, then the role is the user the keeper runs as and it holds the replication attribute
+process_keeper_default_superuser	test_process.py	boundary	C15,C16,F04	given no superuser name, and one role with the trust method for superuser and replication, when the cluster starts, then the role is the user the keeper runs as and it holds the replication attribute
 process_sentinel_initial_spec_rejects	test_process.py	invalid	C17	given a missing, malformed or invalid initial specification, when the sentinel starts, then its recorded outcome holds
 process_proxy_keepalive	test_process.py	boundary	C19	given negative, zero and positive keepalive values, when the proxy starts, then negatives exit 1 and the socket carries the positive ones
 process_proxy_address	test_process.py	boundary	C18	given a listen address and port, a busy port and an unresolvable address, when the proxy starts, then it listens on the first and never on the others
+process_malformed_address	test_process.py	invalid	C07,C12,C18	given a port that is no number or out of range, or a metrics address without a port, when each component starts, then its recorded outcome holds and nothing listens
+process_store_unreachable	test_process.py	error	C04,H08	given a store that does not answer yet, when the components start, then they keep running, and the cluster works once the store answers
 metrics_identifier	test_metrics.py	success	D01,C07	given a running cluster, when /metrics is read on each component, then stolon_cluster_identifier is 1 with its cluster name and component
 metrics_families	test_metrics.py	success	D01,D02,D03,D04,D05,D06	given a running cluster, when /metrics is read, then exactly the inventoried stolon_ families, types, help texts and label names are served
 metrics_role_change	test_metrics.py	success	D02,D06	given a master and a standby, when the master fails, then local_role and target_role change on the standby and the sentinel stays leader
-metrics_reload_restart	test_metrics.py	success	D03,F06	given a restart-only parameter change without automatic restart, when it is applied, then needs_restart is 1 until the restart and needs_reload is 0
-metrics_times	test_metrics.py	boundary	D04,D05,D06	given a running cluster, when metrics are read twice, then the timestamps are current and advance, and sleep_interval equals the specification
+metrics_reload_restart	test_metrics.py	success	D03,F06,B32	given a restart-only parameter change without automatic restart, when it is applied, then needs_restart is 1 until the restart and needs_reload is 0
+metrics_times	test_metrics.py	boundary	D04,D05,D06,B01	given a running cluster, when metrics are read twice, then the timestamps are current and advance, and sleep_interval equals the specification
+metrics_shutdown	test_metrics.py	boundary	D05,C08	given a PostgreSQL that does not stop, when SIGTERM reaches the keeper, then shutdown_seconds holds the time of the signal until the keeper ends with status 0
 proxy_serves_master	test_proxy.py	success	E01,C18	given a master and a standby, when a session opens through the proxy, then it writes to keeper0
 proxy_master_change	test_proxy.py	restore	E02,G02	given an open session, when the master fails, then the session closes and a new session reaches the new master with the earlier row
-proxy_no_clusterdata	test_proxy.py	negative	E03	given an uninitialized cluster, when a client connects, then no session is served, and after initialization one is
+proxy_no_clusterdata	test_proxy.py	negative	E03,E01	given an uninitialized cluster, when a client connects, then no session is served, and after initialization one is
 proxy_waits_for_sentinel	test_proxy.py	negative	E04,G07	given a stopped sentinel, when a new proxy starts, then it serves no session until the sentinel runs again
-proxy_store_loss_stops	test_proxy.py	error	E05	given --stop-listening true, when the store is lost past proxyTimeout, then the session closes and connections are refused until the store returns
+proxy_store_loss_stops	test_proxy.py	error	E05,B09,B10	given --stop-listening true, when the store is lost past proxyTimeout, then the session closes and connections are refused until the store returns
 proxy_store_loss_listens	test_proxy.py	error	E05	given --stop-listening false, when the store is lost past proxyTimeout, then the session closes and the port still accepts connections
 proxy_wrong_password	test_proxy.py	auth	E01,F04	given a wrong password or an unknown role, when a client connects through the proxy, then PostgreSQL refuses it
 keeper_init_new	test_keeper.py	success	F01,B23	given newConfig with locale, encoding and checksums, when the cluster initializes, then PostgreSQL reports them and the data is in <data-dir>/postgres
@@ -101,52 +108,66 @@ keeper_senders	test_keeper.py	boundary	B11,B16,F06	given maxStandbys and additio
 keeper_max_standbys_per_sender	test_keeper.py	boundary	B12	given two standbys and a limit of one, when the limit applies, then only one standby has a database
 keeper_standby	test_keeper.py	success	F09	given a master with rows, when a standby joins, then it holds them, follows new ones and refuses writes
 keeper_sync_replication	test_keeper.py	success	F10,B14	given a standby, when synchronous replication turns on and off, then synchronous_standby_names and sync_state follow
-keeper_sync_replication_blocks	test_keeper.py	negative	F10,B15	given synchronous replication, when the only standby stops, then a commit waits until the standby returns
+keeper_sync_replication_blocks	test_keeper.py	negative	F10,B15,B14,G08	given synchronous replication, when the only standby stops, then a commit waits until the standby returns
 keeper_sync_bounds	test_keeper.py	boundary	B15,F10	given two standbys and bounds of two, when synchronous replication runs, then both are synchronous, and lower bounds leave one
 keeper_restart	test_keeper.py	restore	F01,C08	given a running cluster, when the keeper restarts, then the same UID, master and rows return
 keeper_advertise	test_keeper.py	success	C13	given advertised values that differ from the listen values, when the keeper runs, then status and the store carry the advertised ones
-keeper_changed_address	test_keeper.py	restore	F09,C13,E02	given a master with a standby, when it returns on another port, then the proxy and the standby follow the new address
-keeper_lost_data	test_keeper.py	interrupted	F11,G04	given a master that stopped, when it returns with an empty data directory, then the standby is master and the keeper joins as a new standby
+keeper_changed_address	test_keeper.py	restore	F09,C13,E02,C12	given a master with a standby, when it returns on another port, then the proxy and the standby follow the new address
+keeper_lost_data	test_keeper.py	interrupted	F11,G04,C10	given a master that stopped, when it returns with an empty data directory, then the standby is master and the keeper joins as a new standby
 keeper_pg_rewind	test_keeper.py	restore	F11,B18	given usePgrewind, when the old master returns, then it rejoins as a standby, keeps its system files and wal_log_hints is on
 keeper_pg_rewind_after_crash	test_keeper.py	interrupted	F11,B18	given usePgrewind, when the old master crashed before it returns, then it copies the new master in full
 keeper_standby_cluster	test_keeper.py	success	F12,B27	given a primary cluster, when a standby cluster is initialized from it, then it follows new rows, refuses writes, and promotion opens it
 keeper_standby_cluster_archive	test_keeper.py	success	F12,B28	given an archive without a streaming connection, when a standby cluster recovers from it, then it holds the archived rows
-sentinel_leader_change	test_sentinel.py	restore	G01,H03	given two sentinels, when the leader ends, then the other becomes leader and status shows one leader
-sentinel_failover_and_rejoin	test_sentinel.py	restore	G02,G04,F11	given a master and a standby, when the master is killed and returns, then the standby is master and the old master follows it with all rows
+keeper_init_existing_unknown	test_keeper.py	error	F02,B20	given existingConfig with a keeper that never registers, when another keeper runs, then no database is assigned
+keeper_init_pitr_unusable	test_keeper.py	error	F03,B25,B26	given an archive without the needed WAL or a recovery target that PostgreSQL cannot parse, when init runs with pitr, then no master becomes healthy
+keeper_start_limits	test_keeper.py	boundary	B05,B06	given a recovery longer than syncTimeout or a start longer than dbWaitReadyTimeout, when the cluster initializes, then the keeper begins again, and it succeeds once the start is fast enough
+keeper_hba_malformed	test_keeper.py	error	F05,B31	given a pgHBA line that PostgreSQL cannot parse, when it is applied, then the rules in force stay, and corrected rules apply
+keeper_standby_refused	test_keeper.py	auth	F09,F12,C15	given a wrong replication password, when a keeper or a standby cluster follows a master, then it gets no row, and it follows once the password is right
+keeper_sync_restart_internal	test_keeper.py	auth	F10,F05	given synchronous replication and a standby that is down, when the master restarts, then only the superuser logs in until the standby is synchronous again
+keeper_slots_exhausted	test_keeper.py	error	F08,B17	given more additional slots than maxStandbys allows, when they are applied, then the master holds as many as fit, and a smaller list applies
+sentinel_leader_change	test_sentinel.py	restore	G01,H03,D06	given two sentinels, when the leader ends, then the other becomes leader and status shows one leader
+sentinel_failover_and_rejoin	test_sentinel.py	restore	G02,G04,F11,B07	given a master and a standby, when the master is killed and returns, then the standby is master and the old master follows it with all rows
 sentinel_lag_limit	test_sentinel.py	boundary	G03,B13	given a standby behind by more than maxStandbyLag, when the master fails, then no new master is elected
-sentinel_choice_of_standby	test_sentinel.py	boundary	G02,G03	given a standby that is behind and one that is current, both within maxStandbyLag, when the master fails, then the recorded one becomes master
+sentinel_choice_of_standby	test_sentinel.py	boundary	G02,G03,B13	given a standby that is behind and one that is current, both within maxStandbyLag, when the master fails, then the recorded one becomes master
 sentinel_force_fail	test_sentinel.py	success	G05,A17	given a master and a standby, when failkeeper names the master, then the standby becomes master
 sentinel_force_fail_alone	test_sentinel.py	negative	G05,A17	given a single keeper, when failkeeper names it, then it is master again and serves its rows
-sentinel_dead_keeper_removal	test_sentinel.py	boundary	G06,B08	given a short removal interval and a spare keeper, when a standby stays silent, then the spare takes its place and its keeper leaves clusterdata
+sentinel_dead_keeper_removal	test_sentinel.py	boundary	G06,B08,B12	given a short removal interval and a spare keeper, when a standby stays silent, then the spare takes its place and its keeper leaves clusterdata
 sentinel_dead_keeper_kept	test_sentinel.py	boundary	G06,B08	given a short removal interval and no spare keeper, when a standby stays silent, then its keeper and database stay in clusterdata
 sentinel_remove_live_keeper	test_sentinel.py	restore	A18,G06	given a live standby, when removekeeper names it, then it registers again as a new standby
 sentinel_enabled_proxies	test_sentinel.py	success	G07,E04	given running proxies, when one is added and one ends, then the enabled list follows
 sentinel_initial_spec	test_sentinel.py	success	C17	given --initial-cluster-spec and an empty store, when the sentinel starts, then it initializes the cluster, and a later start with another file changes nothing
 sentinel_sync_failover	test_sentinel.py	success	G08	given synchronous replication with two standbys, when the master fails, then the synchronous standby becomes master
-sentinel_initial_election	test_sentinel.py	success	G02,F01	given three keepers and two sentinels started together, when the cluster initializes, then one keeper is master and the others are standbys
+sentinel_initial_election	test_sentinel.py	success	G02,F01,G01	given three keepers and two sentinels started together, when the cluster initializes, then one keeper is master and the others are standbys
 sentinel_partition	test_sentinel.py	interrupted	G02,G04,F11	given a master whose processes stop answering, when another keeper replaced it and it answers again, then it becomes a standby with the rows of the new master
 sentinel_standby_misses_wal	test_sentinel.py	boundary	G04,F11	given a standby whose WAL the new master no longer has, when it returns, then it gets a new database
 sentinel_standby_cluster_failover	test_sentinel.py	restore	G02,F12	given a standby cluster of two keepers, when its head fails, then the other keeper follows the primary cluster
+sentinel_convergence_timeout	test_sentinel.py	boundary	G02,B03	given a new master that does not finish its promotion, when convergenceTimeout passes, then the other standby becomes master and the first one follows it
+sentinel_postgres_frozen	test_sentinel.py	error	G02,B02,B07	given a PostgreSQL that stops answering while its keeper runs, when failInterval passes, then the standby is master, and the old master follows it once it answers
 stores_lifecycle	test_stores.py	restore	H04,H01,H02,H03	given each backend, when a cluster initializes, takes a standby and fails over, then rows survive and the store holds the recorded layout
 stores_records_expire	test_stores.py	boundary	H02,H03	given running components on each backend, when they end, then their records and the leader record leave the store within their lifetime
 stores_kubernetes_layout	test_stores.py	success	H05	given the kubernetes store, when a cluster runs, then the ConfigMap, its annotations and the pod annotations hold the recorded shape
 stores_kubernetes_pod_name	test_stores.py	invalid	H05	given the kubernetes store without POD_NAME or with a missing pod, when a component starts, then its recorded outcome holds
 stores_isolation	test_stores.py	negative	H06,A22	given two clusters and two prefixes in one store, when one changes, then the others are byte-identical
 stores_endpoints_list	test_stores.py	error	H04,C04,A22	given a dead and a live endpoint, when a command runs, then it succeeds
-stores_tls	test_stores.py	auth	H07	given a TLS store that requires client certificates, when options are complete, missing or wrong, then the command succeeds or exits 1 on each backend
-stores_tls_cluster	test_stores.py	auth	H07	given complete TLS options, when all components run on the TLS store, then the cluster becomes healthy
-stores_outage	test_stores.py	interrupted	H08	given a running cluster, when the store stops and returns, then PostgreSQL kept running and the master is unchanged
+stores_unusable_clusterdata	test_stores.py	error	H01,A08,A10,A13,A17,D01	given cluster data with an unknown version, an invalid specification or malformed JSON, when components read it, then they keep running and leave it as it is, the proxy refuses sessions, commands exit 1, and service returns with valid data
+stores_default_endpoints	test_stores.py	success	A22,H04	given no --store-endpoints, when a command runs on etcd or Consul, then it reaches the documented address on this machine, and it exits 1 when nothing listens there
+stores_tls	test_stores.py	auth	H07,H01	given a TLS store that requires client certificates, when options are complete, missing or wrong, then the command succeeds or exits 1 on each backend
+stores_tls_cluster	test_stores.py	auth	H07,H02,H03,H04	given complete TLS options, when all components run on the TLS store, then the cluster becomes healthy
+stores_outage	test_stores.py	interrupted	H08,H04	given a running cluster, when the store stops and returns, then PostgreSQL kept running and the master is unchanged
 stores_kubeconfig	test_stores.py	auth	H09	given kubeconfig, context and namespace options, when stolonctl runs, then it reads the selected cluster, and a wrong one exits 1
-register_standby	test_register.py	success	I01,I03	given a master and a standby, when register runs, then Consul lists only the standby with the default tag and address
+stores_kubernetes_credentials	test_stores.py	auth	H05,H09	given an account without rights, an unknown token or no credential, when a command or a sentinel runs, then it is refused and the ConfigMap is unchanged
+register_standby	test_register.py	success	I01,I03,I02,I04	given a master and a standby, when register runs, then Consul lists only the standby with the default tag and address
 register_master_and_tags	test_register.py	success	I02,I03	given --register-master and custom tags, when register runs, then Consul lists both with those tags
 register_follows_change	test_register.py	success	I03,I06	given a running register, when the master changes and a keeper leaves, then tags follow and the entry leaves
 register_ends	test_register.py	interrupted	I06	given a running register, when SIGTERM or SIGINT arrives, then it exits 0 and the recorded catalog state holds
-register_rejects	test_register.py	invalid	I04	given another register backend, a bad endpoint, a bad log level or missing common options, when register runs, then it exits 1
-register_tls	test_register.py	auth	I05	given a TLS Consul, when register runs with and without its certificates, then the entry appears or does not
+register_rejects	test_register.py	invalid	I04,I01	given another register backend, a bad endpoint, a bad log level or missing common options, when register runs, then it exits 1
+register_tls	test_register.py	auth	I05,I01	given a TLS Consul, when register runs with and without its certificates, then the entry appears or does not
+register_unreachable	test_register.py	error	I01,I02	given a Consul or a store that does not answer, when register runs, then it keeps running and follows the cluster once the answer comes
+register_malformed_options	test_register.py	invalid	I01,I02,I05	given an unparsable interval or boolean or a missing certificate file, when register runs, then it exits 1 with the reason
 e2e_kubernetes_pods	test_e2e.py	restore	H05,H04,C06,F01	given one keeper, sentinel and proxy pod composed as examples/kubernetes composes them, when the keeper and proxy pods restart, then rows remain readable through the proxy
 e2e_three_keepers	test_e2e.py	restore	G02,G04,G05,E02	given three keepers, when the master fails, returns and a switchover is forced, then every acknowledged row remains on every keeper
 e2e_synchronous	test_e2e.py	restore	G08,F10	given synchronous replication, when the standby is lost and returns, then waiting commits finish and no acknowledged row is lost
-e2e_standby_promotion	test_e2e.py	restore	F12,A16	given a primary and a standby cluster, when the primary ends and the standby is promoted, then clients write to it through its proxy
+e2e_standby_promotion	test_e2e.py	restore	F12,A16,B27	given a primary and a standby cluster, when the primary ends and the standby is promoted, then clients write to it through its proxy
 harness_version	test_harness.py	control	A02	given the harness, when stolonctl version runs, then a result file is written
 harness_lifecycle	test_harness.py	control	F01,E01	given the harness, when a one-keeper cluster runs, then a result file is written
 harness_normalizer	test_harness.py	control	A09	given wrong timestamps, UIDs and relationships, when they are recorded, then the normalizer refuses them

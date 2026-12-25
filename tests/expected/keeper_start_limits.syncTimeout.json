@@ -1,0 +1,18 @@
+{
+ "case": "keeper_start_limits",
+ "observations": {
+  "attempts": {
+   "value": "repeated"
+  },
+  "rows": {
+   "value": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "outcome": "passed",
+ "params": "syncTimeout",
+ "target": "local"
+}

@@ -7,6 +7,7 @@ import time
 
 import pytest
 
+from .harness import stores
 from .harness.cluster import run, wait
 from .test_keeper import rows, table
 
@@ -189,3 +190,82 @@ def test_stores_kubeconfig(clusters, rec):
         assert (r.rc == 0) is accepted, (name, r.err)
         assert not accepted or r.json()['maxStandbys'] == 21
     rec.record('exit codes', got)
+
+
+def test_stores_kubernetes_credentials(clusters, rec):
+    """A client without a valid credential, or without rights, neither reads nor writes the ConfigMap."""
+    c = clusters(backend='kubernetes', namespace=f'fn-{secrets.token_hex(4)}')
+    c.ok('init', '--yes', '{"initMode": "new", "maxStandbys": 21}')
+    before = c.configmap()
+    account = f'/api/v1/namespaces/{c.namespace}/serviceaccounts'
+    c.kube.call('POST', account, {'metadata': {'name': 'reader'}})
+    unprivileged = c.kube.call('POST', f'{account}/reader/token', {'apiVersion': 'authentication.k8s.io/v1', 'kind': 'TokenRequest', 'spec': {'expirationSeconds': 600}}).json()['status']['token']
+    got = {}
+    for name, user in (('unprivileged account', {'token': unprivileged}), ('unknown token', {'token': 'unknown'}), ('no credential', {})):
+        path = c.dir / 'refused'
+        cfg = json.loads(c.kubeconfig.read_text())
+        cfg['users'][0]['user'] = user
+        path.write_text(json.dumps(cfg))
+        for command in ('spec', 'init --yes'):
+            r = c.ctl(*command.split(), env={'KUBECONFIG': str(path)}, timeout=90)
+            got[f'{name}, {command}'] = {'exit': r.rc, 'reason': next(x for x in ('forbidden', 'Unauthorized', 'provide credentials') if x in r.err)}
+            assert r.rc == 1
+        assert c.configmap() == before
+    rec.record('commands', got)
+    s = c.sentinel(env={'KUBECONFIG': str(path)})
+    time.sleep(6)
+    rec.record('sentinel without a credential', {'running': s.alive(), 'records': sorted(c.records())})
+    assert c.configmap() == before
+
+
+@pytest.mark.parametrize('problem', ['version', 'specification', 'json'])
+def test_stores_unusable_clusterdata(clusters, rec, problem):
+    """Cluster data that a component cannot use: it changes nothing, the proxy lets no session through, and PostgreSQL stays in service."""
+    c = clusters(backend='consul')
+    c.start()
+    table(c.via_proxy, 1)
+    key = f'stolon/cluster/{c.name}/clusterdata'
+    put = lambda value: c.observer.s.put(f'{c.observer.url}/v1/kv/{key}', data=value.encode(), timeout=10).raise_for_status()
+    good = c.observer.read(key)[key]
+    cd = json.loads(good)
+    if problem == 'version':
+        cd['formatVersion'] = 99
+    elif problem == 'specification':
+        cd['cluster']['spec']['maxStandbys'] = 0
+    bad = '{"formatVersion": 1, ' if problem == 'json' else json.dumps(cd)
+    put(bad)
+
+    def refused():
+        try:
+            c.via_proxy('SELECT 1')
+        except (ConnectionError, OSError):
+            return True
+    wait(refused, 40, 'the proxy to refuse sessions')
+    c.keepers[0].sql('INSERT INTO t VALUES (2)')
+    commands = {x: c.ctl(*x.split()).rc for x in ('status', 'spec', 'update --patch {}', 'failkeeper keeper0')}
+    time.sleep(5)
+    processes = {p.name: p.alive() for p in (*c.sentinels, *c.keepers.values(), *c.proxies)}
+    rec.record('while it is unusable', {'running': processes, 'commands': commands, 'record unchanged': c.observer.read(key)[key] == bad})
+    assert all(processes.values()) and set(commands.values()) == {1} and c.observer.read(key)[key] == bad
+    put(good)
+    c.wait_healthy(1, 'keeper0')
+    wait(lambda: not refused(), 40, 'the proxy to serve again')
+    rec.record('once it is usable again', rows(c.via_proxy))
+    assert rows(c.via_proxy) == [1, 2]
+
+
+def test_stores_default_endpoints(clusters, rec, target):
+    """Without --store-endpoints a client uses the documented address of its store on this machine."""
+    for backend, port in (('etcdv2', 2379), ('etcdv3', 2379), ('consul', 8500)):
+        c = clusters(backend=backend)
+        gate = stores.Gate(('127.0.0.1', port), target.stores[backend])
+        try:
+            r = c.ctl('init', '--yes', '{"initMode": "new", "maxStandbys": 21}', options={'store-endpoints': None})
+            spec = c.ctl('spec', options={'store-endpoints': None})
+        finally:
+            gate.close()
+        rec.record(backend, {'init': r.rc, 'spec': spec.rc, 'maxStandbys in the store': c.clusterdata()['cluster']['spec']['maxStandbys']})
+        assert r.rc == spec.rc == 0 and spec.json()['maxStandbys'] == 21
+        refused = c.ctl('spec', options={'store-endpoints': None}, timeout=90)
+        rec.record(f'{backend}, nothing listens', {'exit': refused.rc, 'stdout': refused.out})
+        assert refused.rc == 1

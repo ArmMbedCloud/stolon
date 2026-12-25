@@ -158,6 +158,10 @@ class Keeper(Process):
     def freeze(self, sig):
         """SIGSTOP or SIGCONT to the keeper and to every process of its PostgreSQL."""
         self.send(sig)
+        self.freeze_postgres(sig)
+
+    def freeze_postgres(self, sig):
+        """SIGSTOP or SIGCONT to every process of the keeper's PostgreSQL."""
         pid = self.postmaster()
         children = subprocess.run(['pgrep', '-P', str(pid)], capture_output=True, text=True).stdout.split()
         for p in (pid, *map(int, children)):

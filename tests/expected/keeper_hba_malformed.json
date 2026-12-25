@@ -1,0 +1,19 @@
+{
+ "case": "keeper_hba_malformed",
+ "observations": {
+  "corrected": {
+   "value": {
+    "login": false
+   }
+  },
+  "malformed line": {
+   "value": {
+    "healthy": true,
+    "login": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

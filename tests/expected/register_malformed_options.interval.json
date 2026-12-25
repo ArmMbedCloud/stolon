@@ -1,0 +1,16 @@
+{
+ "case": "register_malformed_options",
+ "observations": {
+  "refusal": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Error: invalid argument \"x\" for \"--sleep-interval\" flag: <detail>"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "interval",
+ "target": "local"
+}

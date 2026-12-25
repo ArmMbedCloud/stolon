@@ -1,0 +1,14 @@
+{
+ "case": "ctl_store_unreachable",
+ "observations": {
+  "clusterdata-write": {
+   "value": {
+    "exit": 1,
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "clusterdata-write",
+ "target": "local"
+}

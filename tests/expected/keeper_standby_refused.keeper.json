@@ -1,0 +1,22 @@
+{
+ "case": "keeper_standby_refused",
+ "observations": {
+  "corrected": {
+   "value": {
+    "rows": [
+     1
+    ]
+   }
+  },
+  "refused": {
+   "value": {
+    "master": "keeper0",
+    "pg_healthy": false,
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "keeper",
+ "target": "local"
+}

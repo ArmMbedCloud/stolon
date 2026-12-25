@@ -1,0 +1,18 @@
+{
+ "case": "process_malformed_address",
+ "observations": {
+  "port 70000": {
+   "value": {
+    "running": true
+   }
+  },
+  "port x": {
+   "value": {
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "proxy-port",
+ "target": "local"
+}

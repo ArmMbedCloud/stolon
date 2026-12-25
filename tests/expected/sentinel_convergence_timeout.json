@@ -1,0 +1,17 @@
+{
+ "case": "sentinel_convergence_timeout",
+ "observations": {
+  "replaced": {
+   "value": {
+    "rows of the first choice": [
+     1,
+     2
+    ],
+    "second choice is master": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,5 +1,6 @@
 """Read-only observers of the store records, and a switchable path to a store."""
 import base64
+import http.server
 import json
 import re
 import select
@@ -155,13 +156,51 @@ class Gate:
         self._listen()
 
 
+class Interposer:
+    """An HTTP path to a store. It calls `before` when a client is about to write the clusterdata, between that client's read and its write."""
+
+    def __init__(self, address, target, key, before, session=None):
+        session, outer = session or requests.Session(), self
+        self.url, self.before, self.writes = f'http://{address[0]}:{address[1]}', before, 0
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            protocol_version = 'HTTP/1.1'
+
+            def forward(self):
+                body = self.rfile.read(int(self.headers.get('Content-Length') or 0))
+                if self.command == 'PUT' and key in self.path:
+                    outer.writes += 1
+                    outer.before(outer.writes)
+                keep = {k: v for k, v in self.headers.items() if k.lower() not in ('host', 'content-length', 'connection', 'accept-encoding')}
+                r = session.request(self.command, target + self.path, data=body, headers={**keep, 'Accept-Encoding': 'identity'}, timeout=30)
+                self.send_response(r.status_code)
+                for k, v in r.headers.items():
+                    if k.lower() not in ('content-length', 'transfer-encoding', 'connection', 'date', 'server'):
+                        self.send_header(k, v)
+                self.send_header('Content-Length', str(len(r.content)))
+                self.end_headers()
+                self.wfile.write(r.content)
+            do_GET = do_PUT = do_POST = do_DELETE = do_PATCH = forward
+
+            def log_message(self, *args):
+                pass
+        self.server = http.server.ThreadingHTTPServer(address, Handler)
+        self.server.daemon_threads = True
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
 def parse(records, prefix):
-    """{relative key: parsed JSON or text} of the records under prefix."""
+    """{relative key: parsed JSON object or text} of the records under prefix."""
     out = {}
     for key, value in records.items():
         name = re.sub(r'^(sentinel-leader)/[0-9a-f]{16}$', r'\1/<lease>', key[len(prefix):].lstrip('/'))
         try:
-            out[name] = json.loads(value)
+            parsed = json.loads(value)
         except ValueError:
-            out[name] = value
+            parsed = None
+        out[name] = parsed if isinstance(parsed, (dict, list)) else value  # a UID of digits alone is text, not a number
     return out

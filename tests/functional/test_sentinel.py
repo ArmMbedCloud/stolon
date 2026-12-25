@@ -1,12 +1,13 @@
 """Family G: the decisions of the sentinel."""
 import json
 import os
+import pathlib
 import signal
 import time
 
 import pytest
 
-from .harness.cluster import FAST, REPL, REPL_PASSWORD, gauge, wait
+from .harness.cluster import FAST, REPL, REPL_PASSWORD, gauge, run, wait
 from .test_keeper import rows, standby_of, table
 
 pytestmark = [pytest.mark.needs_offline]
@@ -271,3 +272,57 @@ def test_sentinel_standby_cluster_failover(clusters, rec):
     wait(lambda: rows(k.sql) == [1, 2], 60, 'the rows of the primary on the new head of the standby cluster')
     rec.record('new head', {'recovery': k.sql('SELECT pg_is_in_recovery()'), 'rows': rows(k.sql)})
     assert k.sql('SELECT pg_is_in_recovery()') == [[True]]
+
+
+def startup_process(k):
+    """The process of a standby's PostgreSQL that replays WAL and finishes a promotion."""
+    children = run(['pgrep', '-P', str(k.postmaster())]).out.split()
+    return next(int(p) for p in children if b'startup' in pathlib.Path(f'/proc/{p}/cmdline').read_bytes())
+
+
+def test_sentinel_convergence_timeout(cluster, rec):
+    """A new master that does not finish its promotion within convergenceTimeout is replaced by the other standby."""
+    cluster.start(keepers=3, proxies=0, spec={'convergenceTimeout': '8s'})
+    table(cluster.keepers[0].sql, 1)
+    wait(lambda: all(rows(cluster.keepers[i].sql) == [1] for i in (1, 2)), 30, 'replication')
+    held = {f'keeper{i}': startup_process(cluster.keepers[i]) for i in (1, 2)}
+    for pid in held.values():
+        os.kill(pid, signal.SIGSTOP)
+    try:
+        cluster.keepers[0].crash()
+        first = wait(lambda: cluster.status()['cluster']['master_keeper_uid'].replace('keeper0', ''), 40, 'the first election')
+        other = next(uid for uid in held if uid != first)
+        os.kill(held.pop(other), signal.SIGCONT)
+        wait(lambda: cluster.status()['cluster']['master_keeper_uid'] == other, 60, 'the second election')
+        cluster.wait_healthy(1, other)
+        k = cluster.keepers[int(other[-1])]
+        wait(lambda: k.sql('INSERT INTO t VALUES (2)') is not False, 30, 'a write on the second choice')
+    finally:
+        for pid in held.values():
+            os.kill(pid, signal.SIGCONT)
+    cluster.wait_healthy(2, other)
+    late = cluster.keepers[int(first[-1])]
+    wait(lambda: rows(late.sql) == [1, 2] and late.sql('SELECT pg_is_in_recovery()') == [[True]], 60, 'the first choice as a standby')
+    rec.record('replaced', {'second choice is master': True, 'rows of the first choice': rows(late.sql)})
+
+
+def test_sentinel_postgres_frozen(cluster, rec):
+    """PostgreSQL stops answering while its keeper runs: the sentinel elects the standby after failInterval."""
+    cluster.start(keepers=2, spec={'requestTimeout': '2s'})
+    table(cluster.via_proxy, 1)
+    old = cluster.keepers[0]
+    wait(lambda: rows(cluster.keepers[1].sql) == [1], 30, 'replication')
+    old.freeze_postgres(signal.SIGSTOP)
+    try:
+        cluster.wait_healthy(1, 'keeper1')
+        st = {k['uid']: [k['healthy'], k['pg_healthy']] for k in cluster.status()['keepers']}
+        # requestTimeout does not end the keeper's query, so the keeper reports nothing and counts as failed too.
+        rec.record('keeper and PostgreSQL healthy', st, discrepancy='D-030')
+        assert st['keeper0'][1] is False and st['keeper1'] == [True, True]
+        wait(lambda: cluster.served_by() == 'keeper1', 30, 'the new master through the proxy')
+        cluster.via_proxy('INSERT INTO t VALUES (2)')
+    finally:
+        old.freeze_postgres(signal.SIGCONT)
+    cluster.wait_healthy(2, 'keeper1')
+    wait(lambda: rows(old.sql) == [1, 2], 60, 'the rows on the old master')
+    rec.record('old master', {'recovery': old.sql('SELECT pg_is_in_recovery()'), 'rows': rows(old.sql)})

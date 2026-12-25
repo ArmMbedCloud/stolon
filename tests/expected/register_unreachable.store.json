@@ -1,0 +1,20 @@
+{
+ "case": "register_unreachable",
+ "observations": {
+  "after the outage": {
+   "value": {
+    "entries": 0,
+    "running": true
+   }
+  },
+  "during the outage": {
+   "value": {
+    "entries": 1,
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "store",
+ "target": "local"
+}

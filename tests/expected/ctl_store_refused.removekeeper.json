@@ -1,0 +1,14 @@
+{
+ "case": "ctl_store_refused",
+ "observations": {
+  "removekeeper": {
+   "value": {
+    "exit": 1,
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "removekeeper",
+ "target": "local"
+}

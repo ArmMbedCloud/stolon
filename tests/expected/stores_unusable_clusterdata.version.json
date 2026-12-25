@@ -1,0 +1,30 @@
+{
+ "case": "stores_unusable_clusterdata",
+ "observations": {
+  "once it is usable again": {
+   "value": [
+    1,
+    2
+   ]
+  },
+  "while it is unusable": {
+   "value": {
+    "commands": {
+     "failkeeper keeper0": 1,
+     "spec": 1,
+     "status": 1,
+     "update --patch {}": 1
+    },
+    "record unchanged": true,
+    "running": {
+     "keeper0": true,
+     "proxy0": true,
+     "sentinel0": true
+    }
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "version",
+ "target": "local"
+}

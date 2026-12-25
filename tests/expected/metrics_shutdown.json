@@ -1,0 +1,17 @@
+{
+ "case": "metrics_shutdown",
+ "observations": {
+  "during the shutdown": {
+   "value": {
+    "running": true,
+    "seconds after the signal": 0
+   }
+  },
+  "exit": {
+   "value": 0
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -1,0 +1,18 @@
+{
+ "case": "process_store_unreachable",
+ "observations": {
+  "running without the store": {
+   "value": {
+    "keeper0": true,
+    "proxy0": true,
+    "sentinel0": true
+   }
+  },
+  "with the store": {
+   "value": "keeper0"
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

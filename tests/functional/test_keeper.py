@@ -1,4 +1,5 @@
 """Family F: the PostgreSQL instances that keepers manage."""
+import pathlib
 import shutil
 import threading
 import time
@@ -569,3 +570,180 @@ def test_keeper_standby_cluster_archive(clusters, rec):
     wait(lambda: k.sql('SELECT pg_is_in_recovery()') == [[False]], 60, 'promotion')
     k.sql('INSERT INTO t VALUES (3)')
     rec.record('promoted', rows(k.sql))
+
+
+def test_keeper_init_existing_unknown(cluster, rec):
+    """The cluster waits for the keeper that existingConfig names and takes no other one."""
+    cluster.init({'initMode': 'existing', 'existingConfig': {'keeperUID': 'keeper9'}})
+    cluster.sentinel()
+    k = cluster.keeper(0)
+    wait(lambda: any('keepers/info/' in x for x in cluster.records()), 40, 'keeper0 to announce itself')
+    end = time.monotonic() + 8
+    while time.monotonic() < end:
+        assert not cluster.clusterdata()['dbs']
+        time.sleep(1)
+    cd = cluster.clusterdata()
+    rec.record('without the named keeper', {'phase': cd['cluster']['status']['phase'], 'master': cd['cluster']['status'].get('master', ''), 'databases': len(cd['dbs'])})
+    assert k.alive() and not (k.data / 'postgres').exists()
+
+
+@pytest.mark.parametrize('problem', ['archive', 'target'])
+def test_keeper_init_pitr_unusable(clusters, rec, problem):
+    """An archive without the WAL of the backup, or a target PostgreSQL cannot parse: no master becomes healthy."""
+    source, c = clusters(), clusters()
+    backup, d = backed_up(source)
+    if problem == 'archive':
+        d = c.dir / 'empty'
+        d.mkdir()
+    c.init(restore_spec(backup, d, **({'recoveryTargetTime': 'not a time'} if problem == 'target' else {})))
+    c.sentinel()
+    k = c.keeper(0)
+    wait(lambda: {'archive': 'could not locate required checkpoint record', 'target': 'recovery_target_time'}[problem] in k.text(), 60, 'PostgreSQL to refuse')
+    never_ready(c, rec)
+    assert k.alive()
+
+
+# A postgres that names itself in postmaster.pid and then takes its time, as one with much WAL to replay does.
+SLOW_POSTGRES = '''#!/bin/sh
+if [ "$1" = -D ] && [ -f {slow} ]; then
+    trap 'rm -f "$2/postmaster.pid"; exit 1' INT TERM
+    echo $$ >"$2/postmaster.pid"
+    echo start >>{attempts}
+    sleep 8 &
+    wait $!
+    rm -f "$2/postmaster.pid"
+fi
+exec {program} "$@"
+'''
+
+
+@pytest.mark.parametrize('limit', ['dbWaitReadyTimeout', 'syncTimeout'])
+def test_keeper_start_limits(clusters, rec, tmp_path, limit):
+    """A start or a recovery that exceeds its limit begins again, and it succeeds once it is fast enough."""
+    c = clusters()
+    slow, attempts = c.dir / 'slow', c.dir / 'attempts'
+    slow.touch()
+    attempts.touch()
+    options = {}
+    if limit == 'dbWaitReadyTimeout':
+        programs = tmp_path / 'bin'   # the directory of the cluster refuses to run programs
+        programs.mkdir()
+        for p in pathlib.Path(PG_BIN).iterdir():
+            if p.name != 'postgres':
+                (programs / p.name).symlink_to(p)
+        (programs / 'postgres').write_text(SLOW_POSTGRES.format(slow=slow, attempts=attempts, program=f'{PG_BIN}/postgres'))
+        (programs / 'postgres').chmod(0o755)
+        options, spec = {'pg-bin-path': programs}, {'dbWaitReadyTimeout': '2s'}
+    else:
+        backup, d = backed_up(clusters())
+        spec = restore_spec(backup, d)
+        spec['pitrConfig']['dataRestoreCommand'] = f'echo start >>{attempts}; ' + spec['pitrConfig']['dataRestoreCommand']
+        spec['pitrConfig']['archiveRecoverySettings']['restoreCommand'] = f'i=0; while [ -f {slow} ] && [ $i -lt 100 ]; do sleep 0.2; i=$((i+1)); done; cp {d}/%f "%p"'
+        spec['syncTimeout'] = '3s'
+    c.init(spec)
+    c.sentinel()
+    k = c.keeper(0, options=options)
+    wait(lambda: len(attempts.read_text().split()) >= 2, 60, 'a second attempt')
+    assert k.alive() and c.status()['keepers'][0]['pg_current_generation'] == 0
+    slow.unlink()
+    c.wait_healthy(1, 'keeper0')
+    rec.record('attempts', 'repeated')
+    if limit == 'syncTimeout':
+        rec.record('rows', rows(k.sql))
+        assert rows(k.sql) == [1, 2, 3]
+
+
+def test_keeper_hba_malformed(cluster, rec):
+    """PostgreSQL keeps its rules when the new ones hold a line that it cannot parse."""
+    cluster.start(proxies=0)
+    k = cluster.keepers[0]
+    k.sql("CREATE ROLE app LOGIN PASSWORD 'app-secret'")
+    login = lambda: k.sql('SELECT 1', user='app', password='app-secret') == [[1]]
+    assert login()
+    reject = 'host all app 0.0.0.0/0 reject'
+    cluster.patch({'pgHBA': [reject, 'not a rule']})
+    wait(lambda: 'not a rule' in hba(k) and 'pg_hba.conf was not reloaded' in k.text(), 40, 'PostgreSQL to refuse the file')
+    rec.record('malformed line', {'login': login(), 'healthy': cluster.status()['keepers'][0]['pg_healthy']})
+    cluster.patch({'pgHBA': [reject, 'host all all 0.0.0.0/0 md5']})
+
+    def refused():
+        try:
+            return not login()
+        except ConnectionError:
+            return True
+    wait(refused, 40, 'the corrected rules')
+    rec.record('corrected', {'login': False})
+
+
+@pytest.mark.parametrize('follower', ['keeper', 'standby-cluster'])
+def test_keeper_standby_refused(clusters, rec, follower):
+    """A follower with a wrong replication password gets no row, and it follows once the password is right."""
+    primary = clusters()
+    primary.start(proxies=0)
+    p = primary.keepers[0]
+    table(p.sql, 1)
+    if follower == 'keeper':
+        k = primary.keeper(1, options={'pg-repl-password': 'wrong'})
+        wait(lambda: 'password authentication failed' in k.text(), 60, 'the refusal')
+        st = primary.status()['keepers'][1]
+        rec.record('refused', {'running': k.alive(), 'pg_healthy': st['pg_healthy'], 'master': primary.status()['cluster']['master_keeper_uid']})
+        assert not st['pg_healthy'] and p.sql('SELECT count(*) FROM pg_stat_replication') == [[0]]
+        assert k.end() == 0
+        k = primary.keeper(1)
+        primary.wait_healthy(2, 'keeper0')
+    else:
+        c = clusters()
+        conninfo = f'host={p.address} port={p.port} user={REPL} password=%s sslmode=disable'
+        c.start(proxies=0, spec=standby_of(primary, c, standbySettings={'primaryConninfo': conninfo % 'wrong'}))
+        k = c.keepers[0]
+        wait(lambda: 'password authentication failed' in k.text(), 60, 'the refusal')
+        p.sql('INSERT INTO t VALUES (2)')
+        time.sleep(4)
+        rec.record('refused', {'running': k.alive(), 'rows': rows(k.sql)})
+        assert rows(k.sql) == [1]
+        c.patch({'standbyConfig': {'standbySettings': {'primaryConninfo': conninfo % REPL_PASSWORD}}})
+    want = rows(p.sql)
+    wait(lambda: rows(k.sql) == want, 60, 'the rows on the follower')
+    rec.record('corrected', {'rows': rows(k.sql)})
+
+
+def test_keeper_sync_restart_internal(cluster, rec):
+    """After a restart with synchronous replication, the master admits clients only when its standbys are synchronous (doc/syncrepl.md)."""
+    cluster.start(keepers=2, proxies=0, spec={'synchronousReplication': True})
+    k = cluster.keepers[0]
+    wait(lambda: k.sql('SELECT sync_state FROM pg_stat_replication') == [['sync']], 60, 'a synchronous standby')
+    synced = lambda: next(d for d in cluster.clusterdata()['dbs'].values() if d['spec']['role'] == 'master')['status'].get('synchronousStandbys')
+    wait(synced, 40, 'the store to list the synchronous standby')
+    k.sql("CREATE ROLE app LOGIN PASSWORD 'app-secret'")
+
+    def login():
+        try:
+            return k.sql('SELECT 1', user='app', password='app-secret') == [[1]]
+        except ConnectionError as e:
+            return next((x for x in ('28000', '28P01') if x in str(e)), 'no answer')
+    assert login() is True
+    cluster.keepers[1].crash()
+    assert k.end() == 0
+    k = cluster.keeper(0)
+    wait(lambda: k.sql('SELECT 1') == [[1]], 60, 'the superuser')
+    time.sleep(5)
+    rec.record('standby down', {'superuser': k.sql('SELECT 1') == [[1]], 'client': login()})
+    assert login() == '28000'
+    cluster.keeper(1)
+    wait(lambda: login() is True, 80, 'the client')
+    rec.record('standby back', {'client': login(), 'sync_state': k.sql('SELECT sync_state FROM pg_stat_replication')})
+
+
+def test_keeper_slots_exhausted(cluster, rec):
+    """More additional slots than maxStandbys allows: the master holds as many as fit and stays in service."""
+    cluster.start(proxies=0, spec={'maxStandbys': 2, 'additionalMasterReplicationSlots': ['a']})
+    k = cluster.keepers[0]
+    slots = lambda: k.sql("SELECT count(*) FROM pg_replication_slots WHERE slot_name LIKE 'stolon_%'")[0][0]
+    wait(lambda: slots() == 1, 30, 'the first slot')
+    cluster.patch({'additionalMasterReplicationSlots': ['a', 'b', 'c'], 'pgParameters': {'work_mem': '9MB'}})
+    wait(lambda: 'all replication slots are in use' in k.text(), 40, 'PostgreSQL to refuse a slot')
+    time.sleep(5)
+    rec.record('too many slots', {'slots': slots(), 'healthy': cluster.status()['keepers'][0]['pg_healthy'], 'work_mem': show(k, 'work_mem')}, discrepancy='D-029')
+    cluster.patch({'additionalMasterReplicationSlots': ['a', 'b']})
+    settles(k, 'work_mem', '9MB')
+    rec.record('slots that fit', {'slots': slots(), 'work_mem': show(k, 'work_mem')})

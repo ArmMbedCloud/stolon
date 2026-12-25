@@ -5,6 +5,7 @@ A black-box suite for stolon. It drives `stolonctl`, `stolon-keeper`, `stolon-se
 | Document | Content |
 |----------|---------|
 | [docs/api-inventory.md](docs/api-inventory.md) | Every public operation, its contract source and its cases |
+| [docs/case-matrix.md](docs/case-matrix.md) | For every operation, the cases that cover success, invalid input, authorization, boundaries and error responses |
 | [docs/cases.tsv](docs/cases.tsv) | The specification of every case |
 | [docs/discrepancies.md](docs/discrepancies.md) | Where the implementation departs from its contract |
 | [docs/coverage.md](docs/coverage.md) | How statement coverage is measured, and the figures |
@@ -36,7 +37,7 @@ make func-down
 | `make func-test K='pitr and not target'` | Runs the cases that match a pytest expression |
 | `make func-test WORKERS=2` | Runs two cases at a time |
 | `make func-ops-coverage` | Lists the operations without a passing case |
-| `make func-inventory-check` | Compares the inventory with the help output and `doc/cluster_spec.md`; `LIVE=1` adds the metrics and defaults that a cluster serves |
+| `make func-inventory-check` | Compares the inventory with the help output, `doc/cluster_spec.md` and the case matrix; `LIVE=1` adds the metrics and defaults that a cluster serves |
 | `make func-discrepancy-check` | Compares `discrepancies.md` with `tests/expected/` |
 
 Results go to `tests/results/<target>/<case>.json`; the logs of a failed case go to `tests/results/<target>/logs/<case>/`. The tests in `tests/integration/` belong to stolon's Go suite, and `./test` runs them.
@@ -77,7 +78,7 @@ What a library or the operating system says after a stolon error prefix is recor
 make func-coverage
 ```
 
-The command builds the same source with statement counters, runs every case on that build and writes `tests/reports/coverage/`: `packages.txt`, `functions.txt`, `coverage.html` and `profile.txt`. The results go to `tests/results/coverage`, so `make func-compare B=tests/results/coverage` compares the instrumented build with the baseline.
+The command builds the same source with statement counters, runs every case on that build and writes `tests/reports/coverage/`: `packages.txt`, `functions.txt`, `coverage.html` and `profile.txt`. The results go to `tests/results/coverage`, so `make func-compare B=tests/results/coverage` compares the instrumented build with the baseline. `COVERSET=<name>` keeps the counters of a run apart and writes the reports to `tests/reports/coverage-<name>/`.
 
 ## Layout
 
@@ -96,5 +97,6 @@ The command builds the same source with statement counters, runs every case on t
 
 1. Add a line to `docs/cases.tsv`: case, file, kind, operations, specification.
 2. Write `test_<case>` in that file. Record what a caller observes with `rec.record`.
-3. Run `make func-inventory-sync` and `make func-inventory-check`.
+3. Name the case in the cells of `docs/case-matrix.md` that it covers, and run `make func-inventory-sync`.
 4. Run the full suite with `make func-baseline UPDATE=1`, and review the change in `tests/expected/`.
+5. Run `make func-inventory-check` and `make func-discrepancy-check`.

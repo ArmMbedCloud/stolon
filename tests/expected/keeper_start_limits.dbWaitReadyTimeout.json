@@ -1,0 +1,11 @@
+{
+ "case": "keeper_start_limits",
+ "observations": {
+  "attempts": {
+   "value": "repeated"
+  }
+ },
+ "outcome": "passed",
+ "params": "dbWaitReadyTimeout",
+ "target": "local"
+}

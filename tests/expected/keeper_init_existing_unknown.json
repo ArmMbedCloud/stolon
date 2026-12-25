@@ -1,0 +1,15 @@
+{
+ "case": "keeper_init_existing_unknown",
+ "observations": {
+  "without the named keeper": {
+   "value": {
+    "databases": 0,
+    "master": "",
+    "phase": "initializing"
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

@@ -3,7 +3,7 @@
 # The proxy gets one file of its own in this image, because `go tool cover` reads no -overlay file.
 FROM --platform=linux/amd64 golang:1.20-bullseye AS build
 ARG STOLON_VERSION=v0.16.0
-ENV GO111MODULE=on GOFLAGS=-mod=mod
+ENV GO111MODULE=on GOFLAGS="-mod=mod -p=4"
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download

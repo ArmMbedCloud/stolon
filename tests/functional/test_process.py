@@ -2,6 +2,7 @@
 import re
 import signal
 import socket
+import time
 
 import pytest
 
@@ -302,3 +303,50 @@ def test_process_proxy_address(cluster, rec):
     line = wait(lambda: [x for x in wrong.text().splitlines() if 'error resolving tcp addr' in x], 40, 'the reason')[0]
     rec.record('unresolvable', {'running': wrong.alive(), 'address in message': re.search(r'error resolving tcp addr \\?"(.*?)\\?"', line).group(1)}, discrepancy='D-015')
     assert cluster.via_proxy('SELECT 1') == [[1]]
+
+
+@pytest.mark.parametrize('option', ['pg-port', 'proxy-port', 'metrics-listen-address'])
+def test_process_malformed_address(clusters, rec, option):
+    cluster = clusters()
+    cluster.init()
+    if option == 'pg-port':
+        for port, cluster in (('x', cluster), ('70000', clusters())):
+            if port != 'x':
+                cluster.init()
+            cluster.sentinel()
+            k = cluster.keeper(0, options={'pg-port': port})
+            wait(lambda: 'parameter "port"' in k.text(), 60, 'PostgreSQL to refuse the port')
+            # A database counts as healthy until failInterval ends.
+            wait(lambda: cluster.status()['keepers'] and not any(x['pg_healthy'] for x in cluster.status()['keepers']), 40, 'the database to count as failed')
+            rec.record(f'pg-port {port}', {'running': k.alive()})
+            assert k.alive()
+    elif option == 'proxy-port':
+        for port in ('x', '70000'):
+            p = cluster.proxy(options={'port': port})
+            wait(lambda: 'error resolving tcp addr' in p.text(), 30, 'the reason')
+            rec.record(f'port {port}', {'running': p.alive()})
+    else:
+        for component in COMPONENTS:
+            p = start(cluster, component, options={option: 'nosuchport'})
+            rc = wait(lambda: p.p.poll() is not None and [p.p.returncode], 60, 'the process to end')[0]
+            assert 'metrics http server error' in p.text()
+            rec.record(component, rc, discrepancy='D-010' if component != 'proxy' else None)
+            assert rc == (1 if component == 'proxy' else 0)
+
+
+def test_process_store_unreachable(clusters, rec):
+    """Components that start before their store wait for it."""
+    c = clusters(gate=True)
+    c.gate.close()
+    c.sentinel()
+    c.keeper(0)
+    c.proxy()
+    time.sleep(8)
+    alive = {p.name: p.alive() for p in (*c.sentinels, *c.keepers.values(), *c.proxies)}
+    rec.record('running without the store', alive)
+    assert all(alive.values())
+    c.gate.reopen()
+    c.init()
+    c.wait_healthy(1, 'keeper0', 120)
+    wait(lambda: c.via_proxy('SELECT 1') == [[1]], 60, 'a session through the proxy')
+    rec.record('with the store', c.status()['cluster']['master_keeper_uid'])

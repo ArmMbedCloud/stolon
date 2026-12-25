@@ -5,6 +5,7 @@ import re
 
 import pytest
 
+from .harness import stores
 from .harness.cluster import SU, run
 
 pytestmark = [pytest.mark.needs_offline]
@@ -180,6 +181,15 @@ def test_ctl_status_healthy(cluster, rec):
     rec.record('text', {'exit': text.rc, 'stdout': [re.sub(r'(true|false) \d+ \d+$', r'\1 <generation> <generation>', x) for x in lines], 'stderr': text.err})
     assert [k['uid'] for k in st['keepers']] == ['keeper0', 'keeper1'] and len(st['proxies']) == 1 and st['sentinels'][0]['leader'] is True
     assert 'Master Keeper: keeper0' in text.out and text.out.rstrip().endswith('keeper0 (master)\n└─keeper1')
+
+
+def test_ctl_status_tree(cluster, rec):
+    """The tree of the text report draws every standby under the master."""
+    cluster.start(keepers=3, proxies=0)
+    text = cluster.ok('status').out.rstrip()
+    tree = text[text.index('Keepers/DB tree ====='):].splitlines()[2:]
+    rec.record('tree', {'master': tree[0], 'lines': [x[:2] for x in tree[1:]], 'standbys': sorted(x[2:] for x in tree[1:])})
+    assert tree[0] == 'keeper0 (master)' and sorted(x[2:] for x in tree[1:]) == ['keeper1', 'keeper2']
 
 
 def test_ctl_status_unknown_format(cluster, rec):
@@ -428,3 +438,80 @@ def test_ctl_environment(clusters, rec):
 def test_ctl_environment_invalid(rec):
     r = run(['stolonctl', 'version'], env={'STOLONCTL_STORE_SKIP_TLS_VERIFY': 'maybe'})
     rejected(rec, 'output', r, 'invalid value "maybe" for STOLONCTL_STORE_SKIP_TLS_VERIFY')
+
+
+STORE_COMMANDS = {'init': ['init', '--yes'], 'status': ['status'], 'spec': ['spec'], 'update': ['update', '{"initMode": "new"}'], 'patch': ['update', '--patch', '{"maxStandbys": 6}'], 'promote': ['promote', '--yes'],
+                  'failkeeper': ['failkeeper', 'keeper0'], 'removekeeper': ['removekeeper', 'keeper1'], 'clusterdata-read': ['clusterdata', 'read'], 'clusterdata-write': ['clusterdata', 'write', '--yes']}
+
+
+def without_store(cluster, rec, command, options):
+    """The command exits 1 without output, and the records stay as they were."""
+    populate(cluster)
+    before = cluster.records()
+    r = cluster.ctl(*STORE_COMMANDS[command], options=options, timeout=90, input=json.dumps(before['clusterdata']) if command == 'clusterdata-write' else None)
+    rec.record(command, {'exit': r.rc, 'stdout': r.out.splitlines()})
+    assert r.rc == 1 and r.err.strip() and not r.out
+    if command == 'status':
+        # The JSON form prints the store's error in place of the status, and it exits 0.
+        r = cluster.ctl('status', '--format', 'json', options=options, timeout=90)
+        rec.record('status --format json', {'exit': r.rc, 'status': 'cluster' in (json.loads(r.out) if r.out else {})}, discrepancy='D-028')
+        assert 'keeper0' not in r.out
+    assert cluster.records() == before
+
+
+@pytest.mark.parametrize('command', STORE_COMMANDS)
+def test_ctl_store_unreachable(clusters, rec, command):
+    cluster = clusters(backend='consul')
+    without_store(cluster, rec, command, {'store-endpoints': f'http://{cluster.network}.250:1'})
+
+
+@pytest.mark.parametrize('command', STORE_COMMANDS)
+def test_ctl_store_refused(clusters, rec, command):
+    without_store(clusters(backend='consul', tls=True), rec, command, {'store-cert-file': '/certs/other-client.pem', 'store-key': '/certs/other-client.key'})
+
+
+def interposed(cluster, before):
+    """Options and variables that take stolonctl to the store through an Interposer."""
+    address = (f'{cluster.network}.201', 8500)
+    if cluster.kind == 'kubernetes':
+        path = stores.Interposer(address, cluster.kube.server, f'/configmaps/stolon-cluster-{cluster.name}', before, cluster.kube.s)
+        cluster.write_kubeconfig(cluster.dir / 'interposed', server=path.url)
+        return path, {}, {'KUBECONFIG': str(cluster.dir / 'interposed')}
+    path = stores.Interposer(address, cluster.options['store-endpoints'], f'/{cluster.name}/clusterdata', before)
+    return path, {'store-endpoints': path.url}, {}
+
+
+@pytest.mark.parametrize('command', ['update', 'patch', 'promote', 'failkeeper', 'removekeeper'])
+def test_ctl_write_conflict(clusters, rec, command):
+    """Another client changes maxStandbys between the command's read and its write: once, and then every time."""
+    standby = {'role': 'standby', 'initMode': 'pitr', 'pitrConfig': {'dataRestoreCommand': 'true'}, 'standbyConfig': {'standbySettings': {'primaryConninfo': 'host=192.0.2.1'}}}
+    args = {**STORE_COMMANDS, 'update': ['update', '{"initMode": "new", "sleepInterval": "7s"}'], 'patch': ['update', '--patch', '{"sleepInterval": "7s"}']}[command]
+    for backend in ('consul', 'kubernetes'):
+        for times in (1, 99):
+            cluster = clusters(backend=backend)
+            if command == 'promote':
+                cluster.ok('init', '--yes', json.dumps(standby))
+            else:
+                populate(cluster)
+
+            def other_client(n):
+                if n <= times:
+                    cluster.patch({'maxStandbys': 100 + n})
+            path, options, env = interposed(cluster, other_client)
+            try:
+                r = cluster.ctl(*args, options=options, env=env, timeout=90)
+            finally:
+                path.close()
+            cd = cluster.clusterdata()
+            spec = cd['cluster']['spec']
+            got = {'exit': r.rc, 'stderr': r.err.splitlines(), 'maxStandbys': spec.get('maxStandbys'), 'applied': {
+                'update': spec.get('sleepInterval') == '7s', 'patch': spec.get('sleepInterval') == '7s', 'promote': spec.get('role') == 'master',
+                'failkeeper': 'forceFail' in cd['keepers'].get('keeper0', {}).get('status', {}), 'removekeeper': 'keeper1' not in cd['keepers']}[command]}
+            retried = backend == 'consul' and command in ('update', 'patch', 'promote')
+            # The Kubernetes store wraps the error that the command looks for, so the command does not repeat its write.
+            known = 'D-027' if backend == 'kubernetes' and command in ('update', 'patch', 'promote') else None
+            rec.record(f'{backend}, {"one conflict" if times == 1 else "a conflict every time"}', got, discrepancy=known)
+            assert got['applied'] is (r.rc == 0) is (retried and times == 1)
+            assert r.rc in (0, 1) and (path.writes > 1) is retried
+            if not got['applied']:
+                assert spec['maxStandbys'] == 100 + path.writes

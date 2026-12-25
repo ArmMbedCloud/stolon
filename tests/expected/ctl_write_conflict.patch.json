@@ -1,0 +1,48 @@
+{
+ "case": "ctl_write_conflict",
+ "observations": {
+  "consul, a conflict every time": {
+   "value": {
+    "applied": false,
+    "exit": 1,
+    "maxStandbys": 103,
+    "stderr": [
+     "failed to update cluster data after 3 retries"
+    ]
+   }
+  },
+  "consul, one conflict": {
+   "value": {
+    "applied": true,
+    "exit": 0,
+    "maxStandbys": 101,
+    "stderr": []
+   }
+  },
+  "kubernetes, a conflict every time": {
+   "discrepancy": "D-027",
+   "value": {
+    "applied": false,
+    "exit": 1,
+    "maxStandbys": 101,
+    "stderr": [
+     "cannot update cluster data: update failed: Unable to complete atomic operation, key modified"
+    ]
+   }
+  },
+  "kubernetes, one conflict": {
+   "discrepancy": "D-027",
+   "value": {
+    "applied": false,
+    "exit": 1,
+    "maxStandbys": 101,
+    "stderr": [
+     "cannot update cluster data: update failed: Unable to complete atomic operation, key modified"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "patch",
+ "target": "local"
+}

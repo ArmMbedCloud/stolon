@@ -1,0 +1,14 @@
+{
+ "case": "ctl_store_refused",
+ "observations": {
+  "update": {
+   "value": {
+    "exit": 1,
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "update",
+ "target": "local"
+}

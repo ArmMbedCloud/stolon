@@ -1,0 +1,21 @@
+{
+ "case": "ctl_status_tree",
+ "observations": {
+  "tree": {
+   "value": {
+    "lines": [
+     "├─",
+     "└─"
+    ],
+    "master": "keeper0 (master)",
+    "standbys": [
+     "keeper1",
+     "keeper2"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

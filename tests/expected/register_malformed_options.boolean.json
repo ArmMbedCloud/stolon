@@ -1,0 +1,16 @@
+{
+ "case": "register_malformed_options",
+ "observations": {
+  "refusal": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Error: invalid argument \"maybe\" for \"--register-master\" flag: <detail>"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "boolean",
+ "target": "local"
+}

@@ -1,0 +1,16 @@
+{
+ "case": "register_malformed_options",
+ "observations": {
+  "refusal": {
+   "value": {
+    "exit": 1,
+    "stderr": [
+     "Error loading CA File: open /nonexistent: no such file or directory"
+    ]
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "certificate",
+ "target": "local"
+}

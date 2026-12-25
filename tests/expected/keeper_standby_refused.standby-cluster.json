@@ -1,0 +1,24 @@
+{
+ "case": "keeper_standby_refused",
+ "observations": {
+  "corrected": {
+   "value": {
+    "rows": [
+     1,
+     2
+    ]
+   }
+  },
+  "refused": {
+   "value": {
+    "rows": [
+     1
+    ],
+    "running": true
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "standby-cluster",
+ "target": "local"
+}

@@ -1,0 +1,47 @@
+{
+ "case": "stores_default_endpoints",
+ "observations": {
+  "consul": {
+   "value": {
+    "init": 0,
+    "maxStandbys in the store": 21,
+    "spec": 0
+   }
+  },
+  "consul, nothing listens": {
+   "value": {
+    "exit": 1,
+    "stdout": ""
+   }
+  },
+  "etcdv2": {
+   "value": {
+    "init": 0,
+    "maxStandbys in the store": 21,
+    "spec": 0
+   }
+  },
+  "etcdv2, nothing listens": {
+   "value": {
+    "exit": 1,
+    "stdout": ""
+   }
+  },
+  "etcdv3": {
+   "value": {
+    "init": 0,
+    "maxStandbys in the store": 21,
+    "spec": 0
+   }
+  },
+  "etcdv3, nothing listens": {
+   "value": {
+    "exit": 1,
+    "stdout": ""
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "",
+ "target": "local"
+}

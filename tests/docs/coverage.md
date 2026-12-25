@@ -4,10 +4,11 @@
 
 | Figure | Value |
 |--------|-------|
-| Functional suite | **82.6 %** (3739 of 4527 statements) |
+| Functional suite | **84.38 %** (3820 of 4527 statements, unrounded 84.3825933289154 %) |
 | Operations with a passing case | **122 of 122** |
-| Goal | 50 %, reached |
-| Stretch goal | 80 %, reached |
+| Tests | 422 passed, 0 failed, 0 skipped, 0 not run |
+| Floor | 65 % unrounded in one full run, met |
+| Goal | 80 %, met |
 
 ## Method
 
@@ -29,7 +30,7 @@ Each process writes its counters when it ends. A process that a case ends with S
 |----------|--------|
 | `internal/mock`, `cmd/stolonctl/cmd/internal/mock` | Test doubles |
 | `*_test.go` | Tests |
-| `internal/cluster/v0` | No binary imports it |
+| `internal/cluster/v0` | 174 statements. No binary imports it, so no black-box case can run it. With these statements in the scope, the figure is 81.26 % (3820 of 4701) |
 | `tests/integration`, `scripts/` | Test and release tooling |
 | Third-party modules | Not stolon's code |
 | `proxy_flush.go.txt` | Belongs to the instrumented build |
@@ -48,7 +49,7 @@ The unit tests link 4334 of the 4527 statements. The other 193 are in `cmd/proxy
 
 ## Reports
 
-`tests/reports/coverage/` holds the last full measurement:
+`tests/reports/coverage-iter8/` holds the last full measurement, and `tests/reports/coverage-iter7/` the one before it:
 
 | File | Content |
 |------|---------|
@@ -57,20 +58,22 @@ The unit tests link 4334 of the 4527 statements. The other 193 are in `cmd/proxy
 | `coverage.html` | The source with covered and uncovered blocks |
 | `profile.txt` | The merged profile |
 
+`tests/reports/coverage/` holds the measurement of pass 6. `make func-coverage` without `COVERSET` writes to that directory.
+
 ## What the suite does not run
 
 | Package | Covered | Not covered | In branches that handle a failed call |
 |---------|---------|-------------|-----------------------------------------|
-| `internal/postgresql` | 619 of 855 (72.4 %) | 236 | 105 |
-| `cmd/keeper/cmd` | 787 of 992 (79.3 %) | 205 | 137 |
-| `cmd/sentinel/cmd` | 841 of 939 (89.6 %) | 98 | 15 |
-| `internal/store` | 376 of 466 (80.7 %) | 90 | 40 |
-| `cmd/stolonctl/cmd` | 489 of 560 (87.3 %) | 71 | 42 |
-| `internal/cluster` | 186 of 217 (85.7 %) | 31 | 7 |
-| `cmd/proxy/cmd` | 164 of 189 (86.8 %) | 25 | 12 |
+| `internal/postgresql` | 625 of 855 (73.1 %) | 230 | 102 |
+| `cmd/keeper/cmd` | 815 of 992 (82.2 %) | 177 | 117 |
+| `cmd/sentinel/cmd` | 850 of 939 (90.5 %) | 89 | 11 |
+| `internal/store` | 389 of 466 (83.5 %) | 77 | 38 |
+| `cmd/stolonctl/cmd` | 509 of 560 (90.9 %) | 51 | 29 |
+| `internal/cluster` | 185 of 217 (85.3 %) | 32 | 7 |
+| `cmd/proxy/cmd` | 168 of 189 (88.9 %) | 21 | 10 |
 | `internal/util` | 40 of 51 (78.4 %) | 11 | 0 |
-| `cmd/stolonctl/cmd/register` | 72 of 79 (91.1 %) | 7 | 4 |
 | `cmd` | 79 of 85 (92.9 %) | 6 | 6 |
+| `cmd/stolonctl/cmd/register` | 74 of 79 (93.7 %) | 5 | 2 |
 | `internal/common` | 53 of 57 (93.0 %) | 4 | 4 |
 | `internal/log` | 14 of 17 (82.4 %) | 3 | 2 |
 | `internal/flagutil` | 10 of 11 (90.9 %) | 1 | 0 |
@@ -78,8 +81,9 @@ The unit tests link 4334 of the 4527 statements. The other 193 are in `cmd/proxy
 
 The remainder has these causes:
 
-- **A failed file, process or network call.** Nearly half of the uncovered statements return or log an error of the operating system, PostgreSQL or a store in the middle of an operation. The suite causes failures from outside only: wrong input, lost stores, ended or stopped processes, wrong paths.
+- **A failed file, process or network call.** Nearly half of the uncovered statements return or log an error of the operating system, PostgreSQL or a store in the middle of an operation. The suite causes failures from outside only: wrong input, lost stores, conflicting writes, ended or stopped processes, wrong paths.
 - **Code that the binaries never call.** `ParseConnString`, `URLToConnParams` and their helpers in `internal/postgresql/connstring.go`; `parseSynchronousStandbyNames`; `CompareStringSlice`; `Cluster.DeepCopy` and `KeeperInfo.DeepCopy`; `Delete` of both store clients. Only tests call them, or nothing does.
 - **Other PostgreSQL versions.** The stack runs PostgreSQL 12. `writeRecoveryConf` serves versions before 12, and `isRestartRequiredUsingPgSettingsContext` serves versions before 9.5.
-- **Write conflicts.** `stolonctl` and the Kubernetes store repeat a write when another client changed the record between their read and their write. No case forces such a conflict.
-- **Decisions after `convergenceTimeout`.** The sentinel replaces a running database that does not reach its wanted state in time. No case makes a healthy keeper that slow.
+- **Checks of the program's own state.** Several branches of the sentinel and the stores panic on a state that the code itself rules out.
+
+The profile depends on timing in a few statements: whether a pass of the sentinel or the keeper sees a short intermediate state. Two runs of the same cases differ by a few statements, not by a percentage point.

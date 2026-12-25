@@ -105,3 +105,44 @@ def test_register_tls(cluster, rec, target):
         for s in observer.services(cluster.name):
             assert observer.s.put(f"{url}/v1/agent/service/deregister/{s['id']}", timeout=10).status_code == 200
         rec.record(name, 'registered')
+
+
+@pytest.mark.parametrize('lost', ['consul', 'store'])
+def test_register_unreachable(clusters, rec, target, consul, lost):
+    """Register keeps running without Consul or without the store, and goes on when it returns."""
+    cluster = clusters(gate=lost == 'store')
+    cluster.start(keepers=2, proxies=0)
+    gate = cluster.gate or stores.Gate((f'{cluster.network}.202', 8500), target.stores['consul'])
+    entries = lambda: [s['address'] for s in consul(cluster.name)]
+    standby = [cluster.keepers[1].address]
+    try:
+        if lost == 'consul':
+            gate.close()
+        p = register(cluster, target, endpoint=gate.url if lost == 'consul' else None)
+        if lost == 'store':
+            wait(lambda: entries() == standby, 40, 'an entry')
+            gate.close()
+        reason = 'unable to get info about existing services' if lost == 'consul' else 'cannot get cluster data'
+        size = len(p.text()) if lost == 'store' else 0
+        wait(lambda: reason in p.text()[size:], 40, 'the reason')
+        rec.record('during the outage', {'running': p.alive(), 'entries': len(entries())})
+        assert p.alive()
+        gate.reopen()
+        if lost == 'store':  # a change after the outage shows that register works again
+            cluster.wait_healthy(2, 'keeper0', 120)
+            cluster.keepers[1].crash()
+        wait(lambda: entries() == ([] if lost == 'store' else standby), 60, 'the entries to follow the cluster')
+        rec.record('after the outage', {'running': p.alive(), 'entries': len(entries())})
+        assert p.end() == 0
+    finally:
+        if gate is not cluster.gate and gate.open:
+            gate.close()
+
+
+@pytest.mark.parametrize('problem', ['interval', 'boolean', 'certificate'])
+def test_register_malformed_options(cluster, rec, target, problem):
+    args = {'interval': ['--sleep-interval=x'], 'boolean': ['--register-master=maybe'], 'certificate': ['--register-ca-file=/nonexistent']}[problem]
+    p = register(cluster, target, *args, endpoint=target.stores['consul-tls'])
+    rc = wait(lambda: p.p.poll() is not None and [p.p.returncode], 30, 'register to refuse')[0]
+    rec.record('refusal', {'exit': rc, 'stderr': [x for x in reasons(p.text()) if 'rror' in x or 'nonexistent' in x or 'invalid' in x][:1]})
+    assert rc == 1

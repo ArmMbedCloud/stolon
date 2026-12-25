@@ -80,7 +80,7 @@ func-baseline: ## Run the suite and compare with tests/expected (UPDATE=1: repla
 func-discrepancy-check: ## Check tests/docs/discrepancies.md against tests/expected
 	python3 tests/tools/discrepancies.py
 
-func-coverage: ## Run the suite on the instrumented build and report statement coverage
+func-coverage: ## Run the suite on the instrumented build and report statement coverage (COVERSET=<name>: into its own report)
 	$(FUNC) coverage
 
 func-ops-coverage: ## Report operations with a passing case (RESULTS=<dir>)
@@ -89,6 +89,6 @@ func-ops-coverage: ## Report operations with a passing case (RESULTS=<dir>)
 func-inventory-sync: ## Fill the inventory's Cases column from tests/docs/cases.tsv
 	python3 tests/tools/inventory.py sync
 
-func-inventory-check: ## Check the inventory against the build and the documentation (LIVE=1: and a running cluster)
+func-inventory-check: ## Check the inventory against the build, the documentation and the case matrix (LIVE=1: and a running cluster)
 	$(FUNC) inventory-check
 endif

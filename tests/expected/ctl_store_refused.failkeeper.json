@@ -1,0 +1,14 @@
+{
+ "case": "ctl_store_refused",
+ "observations": {
+  "failkeeper": {
+   "value": {
+    "exit": 1,
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "failkeeper",
+ "target": "local"
+}

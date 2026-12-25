@@ -1,0 +1,14 @@
+{
+ "case": "ctl_store_unreachable",
+ "observations": {
+  "patch": {
+   "value": {
+    "exit": 1,
+    "stdout": []
+   }
+  }
+ },
+ "outcome": "passed",
+ "params": "patch",
+ "target": "local"
+}
