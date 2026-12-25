@@ -1,3 +1,19 @@
+## [birmingham] - 2026-12-24
+
+### Added
+
+* `tests/docs/case-matrix.md`: the tests of each of the 122 operations for success, invalid input, authorization, boundaries and error responses. `make func-inventory-check` verifies it.
+* 21 cases (53 tests) for stores that are unreachable or refuse the client, conflicting writes, malformed options, time limits, cluster data that a component cannot use, the `status` tree and the default store endpoints. The suite holds 422 tests and covers 84.38 % of statements (3820 of 4527).
+* D-027 to D-030 in `tests/docs/discrepancies.md`.
+
+### Changed
+
+* The instrumented build compiles at most 4 packages at a time.
+
+### Fixed
+
+* The suite's store reader keeps a sentinel UID of digits as text.
+
 ## [achernar] - 2026-12-24
 
 ### Added
